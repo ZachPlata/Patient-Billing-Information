@@ -30,12 +30,9 @@ namespace Patient_Info_and_Billing_System.Admin
         {
             components = new System.ComponentModel.Container();
             Header = new Panel();
-            panel7 = new Panel();
             timer = new Label();
-            panel6 = new Panel();
             date = new Label();
             label7 = new Label();
-            panel5 = new Panel();
             label6 = new Label();
             SideNavBar = new Panel();
             label8 = new Label();
@@ -53,39 +50,29 @@ namespace Patient_Info_and_Billing_System.Admin
             btnUserManagement = new Button();
             timer1 = new System.Windows.Forms.Timer(components);
             panelContent = new Panel();
-            panel2 = new Panel();
+            label2 = new Label();
+            label9 = new Label();
             Header.SuspendLayout();
             SideNavBar.SuspendLayout();
             panel1.SuspendLayout();
-            panelContent.SuspendLayout();
             SuspendLayout();
             // 
             // Header
             // 
             Header.BackColor = Color.FromArgb(250, 249, 246);
-            Header.Controls.Add(panel7);
+            Header.Controls.Add(label9);
+            Header.Controls.Add(label2);
             Header.Controls.Add(timer);
-            Header.Controls.Add(panel6);
             Header.Controls.Add(date);
             Header.Controls.Add(label7);
-            Header.Controls.Add(panel5);
             Header.Controls.Add(label6);
             Header.Dock = DockStyle.Top;
             Header.ImeMode = ImeMode.Off;
             Header.Location = new Point(233, 0);
             Header.Margin = new Padding(3, 2, 3, 2);
             Header.Name = "Header";
-            Header.Size = new Size(1451, 94);
+            Header.Size = new Size(1647, 94);
             Header.TabIndex = 2;
-            // 
-            // panel7
-            // 
-            panel7.BackColor = Color.FromArgb(17, 34, 64);
-            panel7.Location = new Point(1458, 56);
-            panel7.Margin = new Padding(3, 2, 3, 2);
-            panel7.Name = "panel7";
-            panel7.Size = new Size(22, 17);
-            panel7.TabIndex = 11;
             // 
             // timer
             // 
@@ -95,15 +82,6 @@ namespace Patient_Info_and_Billing_System.Admin
             timer.Size = new Size(149, 17);
             timer.TabIndex = 3;
             timer.Text = "Time";
-            // 
-            // panel6
-            // 
-            panel6.BackColor = Color.FromArgb(17, 34, 64);
-            panel6.Location = new Point(1218, 56);
-            panel6.Margin = new Padding(3, 2, 3, 2);
-            panel6.Name = "panel6";
-            panel6.Size = new Size(22, 17);
-            panel6.TabIndex = 10;
             // 
             // date
             // 
@@ -124,15 +102,6 @@ namespace Patient_Info_and_Billing_System.Admin
             label7.Size = new Size(405, 19);
             label7.TabIndex = 9;
             label7.Text = " User Management / Access Control / System Configuration";
-            // 
-            // panel5
-            // 
-            panel5.BackColor = Color.FromArgb(17, 34, 64);
-            panel5.Location = new Point(12, 23);
-            panel5.Margin = new Padding(3, 2, 3, 2);
-            panel5.Name = "panel5";
-            panel5.Size = new Size(46, 31);
-            panel5.TabIndex = 8;
             // 
             // label6
             // 
@@ -348,7 +317,6 @@ namespace Patient_Info_and_Billing_System.Admin
             // 
             panelContent.AutoSize = true;
             panelContent.BackColor = Color.FromArgb(250, 249, 246);
-            panelContent.Controls.Add(panel2);
             panelContent.Location = new Point(271, 128);
             panelContent.Margin = new Padding(3, 2, 3, 2);
             panelContent.Name = "panelContent";
@@ -356,19 +324,29 @@ namespace Patient_Info_and_Billing_System.Admin
             panelContent.TabIndex = 4;
             panelContent.Paint += panelContent_Paint;
             // 
-            // panel2
+            // label2
             // 
-            panel2.Location = new Point(188, 433);
-            panel2.Name = "panel2";
-            panel2.Size = new Size(250, 125);
-            panel2.TabIndex = 0;
-            panel2.Paint += panel2_Paint;
+            label2.Font = new Font("Segoe UI Light", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label2.Location = new Point(1453, 56);
+            label2.Name = "label2";
+            label2.Size = new Size(26, 17);
+            label2.TabIndex = 18;
+            label2.Text = "🕒";
+            // 
+            // label9
+            // 
+            label9.Font = new Font("Segoe UI Light", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label9.Location = new Point(1213, 54);
+            label9.Name = "label9";
+            label9.Size = new Size(26, 17);
+            label9.TabIndex = 20;
+            label9.Text = "📅";
             // 
             // AdminForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1684, 791);
+            ClientSize = new Size(1880, 791);
             Controls.Add(panelContent);
             Controls.Add(Header);
             Controls.Add(SideNavBar);
@@ -383,7 +361,6 @@ namespace Patient_Info_and_Billing_System.Admin
             SideNavBar.PerformLayout();
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
-            panelContent.ResumeLayout(false);
             ResumeLayout(false);
             PerformLayout();
         }
@@ -416,5 +393,8 @@ namespace Patient_Info_and_Billing_System.Admin
         private Label label8;
         public Label userLabel;
         private Button LogOut;
+        private Label label2;
+        private Label label10;
+        private Label label9;
     }
 }

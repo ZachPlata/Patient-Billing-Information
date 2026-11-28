@@ -50,12 +50,12 @@
             LABEL = new Label();
             panel1 = new Panel();
             panel5 = new Panel();
-            panel7 = new Panel();
             timer = new Label();
-            panel6 = new Panel();
             date = new Label();
             label2 = new Label();
             timer1 = new System.Windows.Forms.Timer(components);
+            label7 = new Label();
+            label9 = new Label();
             pnlsidebar.SuspendLayout();
             panel2.SuspendLayout();
             panelContent.SuspendLayout();
@@ -322,18 +322,19 @@
             // panel1
             // 
             panel1.BackColor = Color.FromArgb(250, 249, 246);
+            panel1.Controls.Add(label9);
+            panel1.Controls.Add(label7);
             panel1.Controls.Add(panel5);
-            panel1.Controls.Add(panel7);
             panel1.Controls.Add(timer);
-            panel1.Controls.Add(panel6);
             panel1.Controls.Add(date);
             panel1.Controls.Add(label2);
             panel1.Controls.Add(LABEL);
             panel1.Dock = DockStyle.Top;
             panel1.Location = new Point(233, 0);
             panel1.Name = "panel1";
-            panel1.Size = new Size(1451, 94);
+            panel1.Size = new Size(1607, 94);
             panel1.TabIndex = 2;
+            panel1.Tag = "🕒";
             // 
             // panel5
             // 
@@ -344,15 +345,6 @@
             panel5.Size = new Size(46, 31);
             panel5.TabIndex = 16;
             // 
-            // panel7
-            // 
-            panel7.BackColor = Color.FromArgb(17, 34, 64);
-            panel7.Location = new Point(1459, 56);
-            panel7.Margin = new Padding(3, 2, 3, 2);
-            panel7.Name = "panel7";
-            panel7.Size = new Size(22, 17);
-            panel7.TabIndex = 15;
-            // 
             // timer
             // 
             timer.Font = new Font("Segoe UI Light", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
@@ -361,15 +353,6 @@
             timer.Size = new Size(149, 17);
             timer.TabIndex = 13;
             timer.Text = "Time";
-            // 
-            // panel6
-            // 
-            panel6.BackColor = Color.FromArgb(17, 34, 64);
-            panel6.Location = new Point(1219, 56);
-            panel6.Margin = new Padding(3, 2, 3, 2);
-            panel6.Name = "panel6";
-            panel6.Size = new Size(22, 17);
-            panel6.TabIndex = 14;
             // 
             // date
             // 
@@ -398,12 +381,30 @@
             timer1.Interval = 1000;
             timer1.Tick += timer1_Tick;
             // 
+            // label7
+            // 
+            label7.Font = new Font("Segoe UI Light", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label7.Location = new Point(1459, 56);
+            label7.Name = "label7";
+            label7.Size = new Size(26, 17);
+            label7.TabIndex = 17;
+            label7.Text = "🕒";
+            // 
+            // label9
+            // 
+            label9.Font = new Font("Segoe UI Light", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label9.Location = new Point(1214, 56);
+            label9.Name = "label9";
+            label9.Size = new Size(26, 17);
+            label9.TabIndex = 18;
+            label9.Text = "📅";
+            // 
             // Nurse
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.ButtonHighlight;
-            ClientSize = new Size(1684, 791);
+            ClientSize = new Size(1840, 791);
             Controls.Add(panel1);
             Controls.Add(panelContent);
             Controls.Add(pnlsidebar);
@@ -456,5 +457,7 @@
         private Label label5;
         private Label label6;
         private Button LogOut;
+        private Label label7;
+        private Label label9;
     }
 }

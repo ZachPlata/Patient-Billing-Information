@@ -30,6 +30,7 @@
         {
             components = new System.ComponentModel.Container();
             SideNavBar = new Panel();
+            LogOut = new Button();
             label8 = new Label();
             label9 = new Label();
             userLabel = new Label();
@@ -43,16 +44,15 @@
             btnHlthCheckup = new Button();
             btnPatientRecord = new Button();
             Header = new Panel();
-            panel7 = new Panel();
             timer = new Label();
-            panel6 = new Panel();
             date = new Label();
             label7 = new Label();
             panel5 = new Panel();
             label6 = new Label();
             timer1 = new System.Windows.Forms.Timer(components);
             panelContent = new Panel();
-            LogOut = new Button();
+            label2 = new Label();
+            label3 = new Label();
             SideNavBar.SuspendLayout();
             panel1.SuspendLayout();
             Header.SuspendLayout();
@@ -78,6 +78,26 @@
             SideNavBar.Size = new Size(233, 775);
             SideNavBar.TabIndex = 0;
             SideNavBar.Paint += SideNavBar_Paint;
+            // 
+            // LogOut
+            // 
+            LogOut.BackColor = Color.DarkRed;
+            LogOut.Dock = DockStyle.Bottom;
+            LogOut.FlatAppearance.BorderSize = 0;
+            LogOut.FlatAppearance.MouseDownBackColor = Color.FromArgb(30, 64, 175);
+            LogOut.FlatAppearance.MouseOverBackColor = Color.FromArgb(37, 99, 235);
+            LogOut.FlatStyle = FlatStyle.Flat;
+            LogOut.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            LogOut.ForeColor = SystemColors.ButtonHighlight;
+            LogOut.Location = new Point(0, 735);
+            LogOut.Name = "LogOut";
+            LogOut.Size = new Size(233, 40);
+            LogOut.TabIndex = 16;
+            LogOut.Text = "➜] Log Out";
+            LogOut.TextAlign = ContentAlignment.MiddleLeft;
+            LogOut.TextImageRelation = TextImageRelation.TextAboveImage;
+            LogOut.UseVisualStyleBackColor = false;
+            LogOut.Click += LogOut_Click;
             // 
             // label8
             // 
@@ -237,9 +257,9 @@
             // Header
             // 
             Header.BackColor = Color.FromArgb(250, 249, 246);
-            Header.Controls.Add(panel7);
+            Header.Controls.Add(label3);
+            Header.Controls.Add(label2);
             Header.Controls.Add(timer);
-            Header.Controls.Add(panel6);
             Header.Controls.Add(date);
             Header.Controls.Add(label7);
             Header.Controls.Add(panel5);
@@ -248,18 +268,9 @@
             Header.Location = new Point(233, 0);
             Header.Margin = new Padding(3, 2, 3, 2);
             Header.Name = "Header";
-            Header.Size = new Size(1431, 94);
+            Header.Size = new Size(1648, 94);
             Header.TabIndex = 1;
             Header.Paint += panel2_Paint;
-            // 
-            // panel7
-            // 
-            panel7.BackColor = Color.FromArgb(17, 34, 64);
-            panel7.Location = new Point(1458, 56);
-            panel7.Margin = new Padding(3, 2, 3, 2);
-            panel7.Name = "panel7";
-            panel7.Size = new Size(22, 17);
-            panel7.TabIndex = 11;
             // 
             // timer
             // 
@@ -270,15 +281,6 @@
             timer.TabIndex = 3;
             timer.Text = "Time";
             timer.Click += label8_Click;
-            // 
-            // panel6
-            // 
-            panel6.BackColor = Color.FromArgb(17, 34, 64);
-            panel6.Location = new Point(1218, 56);
-            panel6.Margin = new Padding(3, 2, 3, 2);
-            panel6.Name = "panel6";
-            panel6.Size = new Size(22, 17);
-            panel6.TabIndex = 10;
             // 
             // date
             // 
@@ -339,31 +341,29 @@
             panelContent.TabIndex = 2;
             panelContent.Paint += panel8_Paint;
             // 
-            // LogOut
+            // label2
             // 
-            LogOut.BackColor = Color.DarkRed;
-            LogOut.Dock = DockStyle.Bottom;
-            LogOut.FlatAppearance.BorderSize = 0;
-            LogOut.FlatAppearance.MouseDownBackColor = Color.FromArgb(30, 64, 175);
-            LogOut.FlatAppearance.MouseOverBackColor = Color.FromArgb(37, 99, 235);
-            LogOut.FlatStyle = FlatStyle.Flat;
-            LogOut.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            LogOut.ForeColor = SystemColors.ButtonHighlight;
-            LogOut.Location = new Point(0, 735);
-            LogOut.Name = "LogOut";
-            LogOut.Size = new Size(233, 40);
-            LogOut.TabIndex = 16;
-            LogOut.Text = "➜] Log Out";
-            LogOut.TextAlign = ContentAlignment.MiddleLeft;
-            LogOut.TextImageRelation = TextImageRelation.TextAboveImage;
-            LogOut.UseVisualStyleBackColor = false;
-            LogOut.Click += LogOut_Click;
+            label2.Font = new Font("Segoe UI Light", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label2.Location = new Point(1213, 54);
+            label2.Name = "label2";
+            label2.Size = new Size(26, 17);
+            label2.TabIndex = 19;
+            label2.Text = "📅";
+            // 
+            // label3
+            // 
+            label3.Font = new Font("Segoe UI Light", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label3.Location = new Point(1453, 54);
+            label3.Name = "label3";
+            label3.Size = new Size(26, 17);
+            label3.TabIndex = 20;
+            label3.Text = "🕒";
             // 
             // DoctorForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1664, 775);
+            ClientSize = new Size(1881, 775);
             Controls.Add(panelContent);
             Controls.Add(Header);
             Controls.Add(SideNavBar);
@@ -407,5 +407,7 @@
         public Label userLabel;
         private Panel panel2;
         private Button LogOut;
+        private Label label2;
+        private Label label3;
     }
 }
