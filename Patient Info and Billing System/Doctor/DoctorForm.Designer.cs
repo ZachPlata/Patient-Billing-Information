@@ -1,4 +1,4 @@
-﻿namespace Patient_Info_and_Billing_System.Doctor
+namespace Patient_Info_and_Billing_System.Doctor
 {
     partial class DoctorForm
     {
@@ -31,7 +31,7 @@
             components = new System.ComponentModel.Container();
             SideNavBar = new Panel();
             LogOut = new Button();
-            label8 = new Label();
+            specializ_label = new Label();
             label9 = new Label();
             userLabel = new Label();
             panel2 = new Panel();
@@ -39,22 +39,24 @@
             label1 = new Label();
             panel1 = new Panel();
             panel4 = new Panel();
+            label10 = new Label();
             label5 = new Label();
             label4 = new Label();
             btnHlthCheckup = new Button();
             btnPatientRecord = new Button();
             Header = new Panel();
+            label11 = new Label();
+            label3 = new Label();
+            label2 = new Label();
             timer = new Label();
             date = new Label();
             label7 = new Label();
-            panel5 = new Panel();
             label6 = new Label();
             timer1 = new System.Windows.Forms.Timer(components);
             panelContent = new Panel();
-            label2 = new Label();
-            label3 = new Label();
             SideNavBar.SuspendLayout();
             panel1.SuspendLayout();
+            panel4.SuspendLayout();
             Header.SuspendLayout();
             SuspendLayout();
             // 
@@ -62,7 +64,7 @@
             // 
             SideNavBar.BackColor = Color.FromArgb(17, 34, 64);
             SideNavBar.Controls.Add(LogOut);
-            SideNavBar.Controls.Add(label8);
+            SideNavBar.Controls.Add(specializ_label);
             SideNavBar.Controls.Add(label9);
             SideNavBar.Controls.Add(userLabel);
             SideNavBar.Controls.Add(panel2);
@@ -99,16 +101,17 @@
             LogOut.UseVisualStyleBackColor = false;
             LogOut.Click += LogOut_Click;
             // 
-            // label8
+            // specializ_label
             // 
-            label8.AutoSize = true;
-            label8.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label8.ForeColor = Color.White;
-            label8.Location = new Point(71, 40);
-            label8.Name = "label8";
-            label8.Size = new Size(83, 15);
-            label8.TabIndex = 12;
-            label8.Text = "Specialization";
+            specializ_label.AutoSize = true;
+            specializ_label.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            specializ_label.ForeColor = Color.White;
+            specializ_label.Location = new Point(71, 40);
+            specializ_label.Name = "specializ_label";
+            specializ_label.Size = new Size(83, 15);
+            specializ_label.TabIndex = 12;
+            specializ_label.Text = "Specialization";
+            specializ_label.Click += specializ_label_Click;
             // 
             // label9
             // 
@@ -131,6 +134,7 @@
             userLabel.Size = new Size(77, 15);
             userLabel.TabIndex = 9;
             userLabel.Text = "User's Name";
+            userLabel.Click += userLabel_Click;
             // 
             // panel2
             // 
@@ -178,7 +182,7 @@
             panel1.Controls.Add(panel4);
             panel1.Controls.Add(label5);
             panel1.Controls.Add(label4);
-            panel1.Location = new Point(3, 98);
+            panel1.Location = new Point(0, 98);
             panel1.Margin = new Padding(3, 2, 3, 2);
             panel1.Name = "panel1";
             panel1.Size = new Size(233, 57);
@@ -187,11 +191,24 @@
             // panel4
             // 
             panel4.BackColor = Color.FromArgb(17, 34, 64);
+            panel4.Controls.Add(label10);
             panel4.Location = new Point(12, 12);
             panel4.Margin = new Padding(3, 2, 3, 2);
             panel4.Name = "panel4";
             panel4.Size = new Size(46, 35);
             panel4.TabIndex = 7;
+            // 
+            // label10
+            // 
+            label10.AutoSize = true;
+            label10.Font = new Font("Segoe UI", 20.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label10.ForeColor = SystemColors.ButtonHighlight;
+            label10.Location = new Point(-4, -1);
+            label10.Name = "label10";
+            label10.Size = new Size(54, 37);
+            label10.TabIndex = 23;
+            label10.Text = "⚕️";
+            label10.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // label5
             // 
@@ -257,12 +274,12 @@
             // Header
             // 
             Header.BackColor = Color.FromArgb(250, 249, 246);
+            Header.Controls.Add(label11);
             Header.Controls.Add(label3);
             Header.Controls.Add(label2);
             Header.Controls.Add(timer);
             Header.Controls.Add(date);
             Header.Controls.Add(label7);
-            Header.Controls.Add(panel5);
             Header.Controls.Add(label6);
             Header.Dock = DockStyle.Top;
             Header.Location = new Point(233, 0);
@@ -271,6 +288,34 @@
             Header.Size = new Size(1648, 94);
             Header.TabIndex = 1;
             Header.Paint += panel2_Paint;
+            // 
+            // label11
+            // 
+            label11.AutoSize = true;
+            label11.Font = new Font("Segoe UI", 18F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label11.Location = new Point(24, 23);
+            label11.Name = "label11";
+            label11.Size = new Size(47, 32);
+            label11.TabIndex = 22;
+            label11.Text = "\U0001fa7a";
+            // 
+            // label3
+            // 
+            label3.Font = new Font("Segoe UI Light", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label3.Location = new Point(1453, 54);
+            label3.Name = "label3";
+            label3.Size = new Size(26, 17);
+            label3.TabIndex = 20;
+            label3.Text = "🕒";
+            // 
+            // label2
+            // 
+            label2.Font = new Font("Segoe UI Light", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label2.Location = new Point(1213, 54);
+            label2.Name = "label2";
+            label2.Size = new Size(26, 17);
+            label2.TabIndex = 19;
+            label2.Text = "📅";
             // 
             // timer
             // 
@@ -304,15 +349,6 @@
             label7.Text = "Health Check Up / Clinical Diagnosis / Medical Presicriptions";
             label7.Click += label7_Click;
             // 
-            // panel5
-            // 
-            panel5.BackColor = Color.FromArgb(17, 34, 64);
-            panel5.Location = new Point(12, 23);
-            panel5.Margin = new Padding(3, 2, 3, 2);
-            panel5.Name = "panel5";
-            panel5.Size = new Size(46, 31);
-            panel5.TabIndex = 8;
-            // 
             // label6
             // 
             label6.AutoSize = true;
@@ -341,24 +377,6 @@
             panelContent.TabIndex = 2;
             panelContent.Paint += panel8_Paint;
             // 
-            // label2
-            // 
-            label2.Font = new Font("Segoe UI Light", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label2.Location = new Point(1213, 54);
-            label2.Name = "label2";
-            label2.Size = new Size(26, 17);
-            label2.TabIndex = 19;
-            label2.Text = "📅";
-            // 
-            // label3
-            // 
-            label3.Font = new Font("Segoe UI Light", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label3.Location = new Point(1453, 54);
-            label3.Name = "label3";
-            label3.Size = new Size(26, 17);
-            label3.TabIndex = 20;
-            label3.Text = "🕒";
-            // 
             // DoctorForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -376,6 +394,8 @@
             SideNavBar.PerformLayout();
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
+            panel4.ResumeLayout(false);
+            panel4.PerformLayout();
             Header.ResumeLayout(false);
             Header.PerformLayout();
             ResumeLayout(false);
@@ -394,7 +414,6 @@
         private Panel panel4;
         private Label label5;
         private Label label6;
-        private Panel panel5;
         private Label label7;
         private Label date;
         private System.Windows.Forms.Timer timer1;
@@ -402,12 +421,14 @@
         private Label timer;
         private Panel panel7;
         private Panel panelContent;
-        private Label label8;
         private Label label9;
         public Label userLabel;
         private Panel panel2;
         private Button LogOut;
         private Label label2;
         private Label label3;
+        private Label label10;
+        private Label label11;
+        public Label specializ_label;
     }
 }

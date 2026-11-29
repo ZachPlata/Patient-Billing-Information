@@ -47,7 +47,7 @@ namespace Patient_Info_and_Billing_System.LogIn
             try
             {
                 conn.Open();
-                cmd.CommandText = "SELECT username, password_hash, role " +
+                cmd.CommandText = "SELECT username, password_hash, role, full_name, COALESCE(specialty, role) AS specialty " +
                           "FROM users " +
                           "WHERE username = '" + txtUser.Text + "' " +
                           "AND password_hash = '" + txtPassword.Text + "'";
@@ -59,9 +59,10 @@ namespace Patient_Info_and_Billing_System.LogIn
                     txtHidePw.Text = dr[1].ToString();
                     txtHideType.Text = dr[2].ToString();
                     string role = dr[2].ToString();
-                    
+                    string fullName = dr["full_name"].ToString();
+                    string specialty = dr["specialty"].ToString();
 
-                    if(role != selectedRole)
+                    if (role != selectedRole)
                     {
                         MessageBox.Show("Access Denied. The selected role does not match your account", "Role Mismatch",
                      MessageBoxButtons.OK, MessageBoxIcon.Error);
@@ -71,17 +72,20 @@ namespace Patient_Info_and_Billing_System.LogIn
                     if (role == "Admin")
                     {
                         AdminForm adminForm = new AdminForm();
-                        adminForm.userLabel.Text = txtHideUser.Text;
+                        adminForm.userLabel.Text = fullName;
                         adminForm.Show();
                     }
                     else if (role == "Nurse")
                     {
                         Nurse nurseForm = new Nurse();
+                        nurseForm.userLabel.Text = fullName;
                         nurseForm.Show();
                     }
                     else if (role == "Doctor")
                     {
                         DoctorForm doctorForm = new DoctorForm();
+                        doctorForm.userLabel.Text = fullName;
+                        doctorForm.specializ_label.Text = specialty;
                         doctorForm.Show();
                     }
                     else

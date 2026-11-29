@@ -1,4 +1,5 @@
 using Patient_Info_and_Billing_System;
+using Patient_Info_and_Billing_System.Admin;
 using Patient_Info_and_Billing_System.Doctor;
 using Patient_Info_and_Billing_System.LogIn;
 using System;
@@ -148,5 +149,12 @@ namespace NurseDashBoard
             frm.Show();
             this.Close();
         }
+
+        private void label11_Click(object sender, EventArgs e)
+        {
+
+        }
+
+
     }
 }

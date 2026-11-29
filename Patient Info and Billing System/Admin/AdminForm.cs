@@ -104,5 +104,20 @@ namespace Patient_Info_and_Billing_System.Admin
             frm.Show();
             this.Close();
         }
+
+        private void label11_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label10_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void userLabel_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

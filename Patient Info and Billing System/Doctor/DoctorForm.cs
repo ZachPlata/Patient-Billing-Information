@@ -136,5 +136,15 @@ namespace Patient_Info_and_Billing_System.Doctor
             frm.Show();
             this.Close();
         }
+
+        private void userLabel_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void specializ_label_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

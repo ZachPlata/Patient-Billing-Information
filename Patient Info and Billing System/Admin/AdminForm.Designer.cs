@@ -30,12 +30,14 @@ namespace Patient_Info_and_Billing_System.Admin
         {
             components = new System.ComponentModel.Container();
             Header = new Panel();
+            label11 = new Label();
+            label9 = new Label();
+            label2 = new Label();
             timer = new Label();
             date = new Label();
             label7 = new Label();
             label6 = new Label();
             SideNavBar = new Panel();
-            label8 = new Label();
             btnALAT = new Button();
             label3 = new Label();
             userLabel = new Label();
@@ -44,22 +46,24 @@ namespace Patient_Info_and_Billing_System.Admin
             label1 = new Label();
             panel1 = new Panel();
             panel4 = new Panel();
+            label12 = new Label();
+            label10 = new Label();
             label5 = new Label();
             label4 = new Label();
             btnClncDtSet = new Button();
             btnUserManagement = new Button();
             timer1 = new System.Windows.Forms.Timer(components);
             panelContent = new Panel();
-            label2 = new Label();
-            label9 = new Label();
             Header.SuspendLayout();
             SideNavBar.SuspendLayout();
             panel1.SuspendLayout();
+            panel4.SuspendLayout();
             SuspendLayout();
             // 
             // Header
             // 
             Header.BackColor = Color.FromArgb(250, 249, 246);
+            Header.Controls.Add(label11);
             Header.Controls.Add(label9);
             Header.Controls.Add(label2);
             Header.Controls.Add(timer);
@@ -73,6 +77,35 @@ namespace Patient_Info_and_Billing_System.Admin
             Header.Name = "Header";
             Header.Size = new Size(1647, 94);
             Header.TabIndex = 2;
+            // 
+            // label11
+            // 
+            label11.AutoSize = true;
+            label11.Font = new Font("Segoe UI", 18F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label11.Location = new Point(19, 20);
+            label11.Name = "label11";
+            label11.Size = new Size(47, 32);
+            label11.TabIndex = 21;
+            label11.Text = "🛡️";
+            label11.Click += label11_Click;
+            // 
+            // label9
+            // 
+            label9.Font = new Font("Segoe UI Light", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label9.Location = new Point(1213, 54);
+            label9.Name = "label9";
+            label9.Size = new Size(26, 17);
+            label9.TabIndex = 20;
+            label9.Text = "📅";
+            // 
+            // label2
+            // 
+            label2.Font = new Font("Segoe UI Light", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label2.Location = new Point(1453, 56);
+            label2.Name = "label2";
+            label2.Size = new Size(26, 17);
+            label2.TabIndex = 18;
+            label2.Text = "🕒";
             // 
             // timer
             // 
@@ -108,7 +141,7 @@ namespace Patient_Info_and_Billing_System.Admin
             label6.AutoSize = true;
             label6.Font = new Font("Segoe UI", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label6.ForeColor = Color.FromArgb(15, 23, 42);
-            label6.Location = new Point(63, 23);
+            label6.Location = new Point(61, 23);
             label6.Name = "label6";
             label6.Size = new Size(322, 32);
             label6.TabIndex = 6;
@@ -117,7 +150,6 @@ namespace Patient_Info_and_Billing_System.Admin
             // SideNavBar
             // 
             SideNavBar.BackColor = Color.FromArgb(17, 34, 64);
-            SideNavBar.Controls.Add(label8);
             SideNavBar.Controls.Add(btnALAT);
             SideNavBar.Controls.Add(label3);
             SideNavBar.Controls.Add(userLabel);
@@ -134,17 +166,6 @@ namespace Patient_Info_and_Billing_System.Admin
             SideNavBar.Size = new Size(233, 791);
             SideNavBar.TabIndex = 3;
             SideNavBar.Paint += SideNavBar_Paint;
-            // 
-            // label8
-            // 
-            label8.AutoSize = true;
-            label8.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label8.ForeColor = Color.White;
-            label8.Location = new Point(71, 40);
-            label8.Name = "label8";
-            label8.Size = new Size(83, 15);
-            label8.TabIndex = 8;
-            label8.Text = "Specialization";
             // 
             // btnALAT
             // 
@@ -170,7 +191,7 @@ namespace Patient_Info_and_Billing_System.Admin
             label3.AutoSize = true;
             label3.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label3.ForeColor = Color.FromArgb(16, 185, 129);
-            label3.Location = new Point(74, 60);
+            label3.Location = new Point(74, 54);
             label3.Name = "label3";
             label3.Size = new Size(50, 15);
             label3.TabIndex = 6;
@@ -181,11 +202,12 @@ namespace Patient_Info_and_Billing_System.Admin
             userLabel.AutoSize = true;
             userLabel.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             userLabel.ForeColor = Color.White;
-            userLabel.Location = new Point(74, 23);
+            userLabel.Location = new Point(74, 34);
             userLabel.Name = "userLabel";
             userLabel.Size = new Size(77, 15);
             userLabel.TabIndex = 5;
             userLabel.Text = "User's Name";
+            userLabel.Click += userLabel_Click;
             // 
             // panel3
             // 
@@ -241,11 +263,38 @@ namespace Patient_Info_and_Billing_System.Admin
             // panel4
             // 
             panel4.BackColor = Color.FromArgb(17, 34, 64);
+            panel4.Controls.Add(label12);
+            panel4.Controls.Add(label10);
             panel4.Location = new Point(12, 12);
             panel4.Margin = new Padding(3, 2, 3, 2);
             panel4.Name = "panel4";
             panel4.Size = new Size(46, 35);
             panel4.TabIndex = 7;
+            // 
+            // label12
+            // 
+            label12.AutoSize = true;
+            label12.Font = new Font("Segoe UI", 20.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label12.ForeColor = SystemColors.ButtonHighlight;
+            label12.Location = new Point(-4, -1);
+            label12.Name = "label12";
+            label12.Size = new Size(54, 37);
+            label12.TabIndex = 23;
+            label12.Text = "⚕️";
+            label12.TextAlign = ContentAlignment.MiddleCenter;
+            // 
+            // label10
+            // 
+            label10.AutoSize = true;
+            label10.Font = new Font("Segoe UI", 20.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label10.ForeColor = SystemColors.ButtonHighlight;
+            label10.Location = new Point(-6, -2);
+            label10.Name = "label10";
+            label10.Size = new Size(54, 37);
+            label10.TabIndex = 22;
+            label10.Text = "⚕️";
+            label10.TextAlign = ContentAlignment.MiddleCenter;
+            label10.Click += label10_Click;
             // 
             // label5
             // 
@@ -324,24 +373,6 @@ namespace Patient_Info_and_Billing_System.Admin
             panelContent.TabIndex = 4;
             panelContent.Paint += panelContent_Paint;
             // 
-            // label2
-            // 
-            label2.Font = new Font("Segoe UI Light", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label2.Location = new Point(1453, 56);
-            label2.Name = "label2";
-            label2.Size = new Size(26, 17);
-            label2.TabIndex = 18;
-            label2.Text = "🕒";
-            // 
-            // label9
-            // 
-            label9.Font = new Font("Segoe UI Light", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label9.Location = new Point(1213, 54);
-            label9.Name = "label9";
-            label9.Size = new Size(26, 17);
-            label9.TabIndex = 20;
-            label9.Text = "📅";
-            // 
             // AdminForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -361,6 +392,8 @@ namespace Patient_Info_and_Billing_System.Admin
             SideNavBar.PerformLayout();
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
+            panel4.ResumeLayout(false);
+            panel4.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -381,7 +414,6 @@ namespace Patient_Info_and_Billing_System.Admin
         private Button btnAdminDashboard;
         private Label label1;
         private Panel panel1;
-        private Panel panel4;
         private Label label5;
         private Label label4;
         private Button btnClncDtSet;
@@ -390,11 +422,13 @@ namespace Patient_Info_and_Billing_System.Admin
         private System.Windows.Forms.Timer timer1;
         private Panel panelContent;
         private Panel panel2;
-        private Label label8;
         public Label userLabel;
         private Button LogOut;
         private Label label2;
         private Label label10;
         private Label label9;
+        private Label label11;
+        private Panel panel4;
+        private Label label12;
     }
 }

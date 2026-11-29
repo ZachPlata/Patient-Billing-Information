@@ -1,4 +1,4 @@
-﻿namespace NurseDashBoard
+namespace NurseDashBoard
 {
     partial class Nurse
     {
@@ -31,10 +31,6 @@
             components = new System.ComponentModel.Container();
             pnlsidebar = new Panel();
             LogOut = new Button();
-            label8 = new Label();
-            label1 = new Label();
-            userLabel = new Label();
-            panel3 = new Panel();
             label3 = new Label();
             btn_shiftlog = new Button();
             btn_util = new Button();
@@ -43,21 +39,27 @@
             btn_nursedash = new Button();
             panel2 = new Panel();
             panel4 = new Panel();
+            label10 = new Label();
             label5 = new Label();
             label6 = new Label();
             panelContent = new Panel();
             label4 = new Label();
             LABEL = new Label();
             panel1 = new Panel();
-            panel5 = new Panel();
+            label11 = new Label();
+            label9 = new Label();
+            label7 = new Label();
             timer = new Label();
             date = new Label();
             label2 = new Label();
             timer1 = new System.Windows.Forms.Timer(components);
-            label7 = new Label();
-            label9 = new Label();
+            label8 = new Label();
+            label1 = new Label();
+            userLabel = new Label();
+            panel3 = new Panel();
             pnlsidebar.SuspendLayout();
             panel2.SuspendLayout();
+            panel4.SuspendLayout();
             panelContent.SuspendLayout();
             panel1.SuspendLayout();
             SuspendLayout();
@@ -65,11 +67,11 @@
             // pnlsidebar
             // 
             pnlsidebar.BackColor = Color.FromArgb(17, 34, 64);
-            pnlsidebar.Controls.Add(LogOut);
             pnlsidebar.Controls.Add(label8);
             pnlsidebar.Controls.Add(label1);
             pnlsidebar.Controls.Add(userLabel);
             pnlsidebar.Controls.Add(panel3);
+            pnlsidebar.Controls.Add(LogOut);
             pnlsidebar.Controls.Add(label3);
             pnlsidebar.Controls.Add(btn_shiftlog);
             pnlsidebar.Controls.Add(btn_util);
@@ -103,48 +105,6 @@
             LogOut.TextImageRelation = TextImageRelation.TextAboveImage;
             LogOut.UseVisualStyleBackColor = false;
             LogOut.Click += LogOut_Click;
-            // 
-            // label8
-            // 
-            label8.AutoSize = true;
-            label8.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label8.ForeColor = Color.White;
-            label8.Location = new Point(87, 48);
-            label8.Name = "label8";
-            label8.Size = new Size(83, 15);
-            label8.TabIndex = 13;
-            label8.Text = "Specialization";
-            // 
-            // label1
-            // 
-            label1.AutoSize = true;
-            label1.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.ForeColor = Color.FromArgb(16, 185, 129);
-            label1.Location = new Point(90, 68);
-            label1.Name = "label1";
-            label1.Size = new Size(50, 15);
-            label1.TabIndex = 12;
-            label1.Text = "STATUS";
-            // 
-            // userLabel
-            // 
-            userLabel.AutoSize = true;
-            userLabel.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            userLabel.ForeColor = Color.White;
-            userLabel.Location = new Point(90, 31);
-            userLabel.Name = "userLabel";
-            userLabel.Size = new Size(77, 15);
-            userLabel.TabIndex = 10;
-            userLabel.Text = "User's Name";
-            // 
-            // panel3
-            // 
-            panel3.BackColor = Color.FromArgb(37, 99, 235);
-            panel3.Location = new Point(28, 31);
-            panel3.Margin = new Padding(3, 2, 3, 2);
-            panel3.Name = "panel3";
-            panel3.Size = new Size(56, 48);
-            panel3.TabIndex = 11;
             // 
             // label3
             // 
@@ -250,7 +210,7 @@
             panel2.Controls.Add(panel4);
             panel2.Controls.Add(label5);
             panel2.Controls.Add(label6);
-            panel2.Location = new Point(0, 100);
+            panel2.Location = new Point(0, 99);
             panel2.Name = "panel2";
             panel2.Size = new Size(236, 57);
             panel2.TabIndex = 0;
@@ -258,11 +218,24 @@
             // panel4
             // 
             panel4.BackColor = Color.FromArgb(17, 34, 64);
+            panel4.Controls.Add(label10);
             panel4.Location = new Point(12, 12);
             panel4.Margin = new Padding(3, 2, 3, 2);
             panel4.Name = "panel4";
             panel4.Size = new Size(46, 35);
             panel4.TabIndex = 10;
+            // 
+            // label10
+            // 
+            label10.AutoSize = true;
+            label10.Font = new Font("Segoe UI", 20.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label10.ForeColor = SystemColors.ButtonHighlight;
+            label10.Location = new Point(-4, -1);
+            label10.Name = "label10";
+            label10.Size = new Size(54, 37);
+            label10.TabIndex = 23;
+            label10.Text = "⚕️";
+            label10.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // label5
             // 
@@ -312,7 +285,7 @@
             LABEL.AutoSize = true;
             LABEL.Font = new Font("Segoe UI", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
             LABEL.ForeColor = Color.FromArgb(15, 23, 42);
-            LABEL.Location = new Point(64, 31);
+            LABEL.Location = new Point(72, 25);
             LABEL.Name = "LABEL";
             LABEL.Size = new Size(311, 32);
             LABEL.TabIndex = 0;
@@ -322,9 +295,9 @@
             // panel1
             // 
             panel1.BackColor = Color.FromArgb(250, 249, 246);
+            panel1.Controls.Add(label11);
             panel1.Controls.Add(label9);
             panel1.Controls.Add(label7);
-            panel1.Controls.Add(panel5);
             panel1.Controls.Add(timer);
             panel1.Controls.Add(date);
             panel1.Controls.Add(label2);
@@ -336,14 +309,36 @@
             panel1.TabIndex = 2;
             panel1.Tag = "🕒";
             // 
-            // panel5
+            // label11
             // 
-            panel5.BackColor = Color.FromArgb(17, 34, 64);
-            panel5.Location = new Point(12, 31);
-            panel5.Margin = new Padding(3, 2, 3, 2);
-            panel5.Name = "panel5";
-            panel5.Size = new Size(46, 31);
-            panel5.TabIndex = 16;
+            label11.AutoSize = true;
+            label11.Font = new Font("Segoe UI", 20.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label11.ForeColor = SystemColors.ActiveCaptionText;
+            label11.Location = new Point(12, 20);
+            label11.Name = "label11";
+            label11.Size = new Size(54, 37);
+            label11.TabIndex = 24;
+            label11.Text = "\U0001fa79";
+            label11.TextAlign = ContentAlignment.MiddleCenter;
+            label11.Click += label11_Click;
+            // 
+            // label9
+            // 
+            label9.Font = new Font("Segoe UI Light", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label9.Location = new Point(1214, 56);
+            label9.Name = "label9";
+            label9.Size = new Size(26, 17);
+            label9.TabIndex = 18;
+            label9.Text = "📅";
+            // 
+            // label7
+            // 
+            label7.Font = new Font("Segoe UI Light", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label7.Location = new Point(1459, 56);
+            label7.Name = "label7";
+            label7.Size = new Size(26, 17);
+            label7.TabIndex = 17;
+            label7.Text = "🕒";
             // 
             // timer
             // 
@@ -381,23 +376,48 @@
             timer1.Interval = 1000;
             timer1.Tick += timer1_Tick;
             // 
-            // label7
+            // label8
             // 
-            label7.Font = new Font("Segoe UI Light", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label7.Location = new Point(1459, 56);
-            label7.Name = "label7";
-            label7.Size = new Size(26, 17);
-            label7.TabIndex = 17;
-            label7.Text = "🕒";
+            label8.AutoSize = true;
+            label8.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label8.ForeColor = Color.White;
+            label8.Location = new Point(71, 42);
+            label8.Name = "label8";
+            label8.Size = new Size(83, 15);
+            label8.TabIndex = 18;
+            label8.Text = "Specialization";
             // 
-            // label9
+            // label1
             // 
-            label9.Font = new Font("Segoe UI Light", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label9.Location = new Point(1214, 56);
-            label9.Name = "label9";
-            label9.Size = new Size(26, 17);
-            label9.TabIndex = 18;
-            label9.Text = "📅";
+            label1.AutoSize = true;
+            label1.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label1.ForeColor = Color.FromArgb(16, 185, 129);
+            label1.Location = new Point(74, 62);
+            label1.Name = "label1";
+            label1.Size = new Size(50, 15);
+            label1.TabIndex = 17;
+            label1.Text = "STATUS";
+            // 
+            // userLabel
+            // 
+            userLabel.AutoSize = true;
+            userLabel.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            userLabel.ForeColor = Color.White;
+            userLabel.Location = new Point(74, 25);
+            userLabel.Name = "userLabel";
+            userLabel.Size = new Size(77, 15);
+            userLabel.TabIndex = 15;
+            userLabel.Text = "User's Name";
+
+            // 
+            // panel3
+            // 
+            panel3.BackColor = Color.FromArgb(37, 99, 235);
+            panel3.Location = new Point(12, 25);
+            panel3.Margin = new Padding(3, 2, 3, 2);
+            panel3.Name = "panel3";
+            panel3.Size = new Size(56, 48);
+            panel3.TabIndex = 16;
             // 
             // Nurse
             // 
@@ -416,6 +436,8 @@
             pnlsidebar.PerformLayout();
             panel2.ResumeLayout(false);
             panel2.PerformLayout();
+            panel4.ResumeLayout(false);
+            panel4.PerformLayout();
             panelContent.ResumeLayout(false);
             panelContent.PerformLayout();
             panel1.ResumeLayout(false);
@@ -448,16 +470,17 @@
         private System.Windows.Forms.Timer timer1;
         private Label label4;
         private Label label3;
-        private Label label8;
-        private Label label1;
-        public Label userLabel;
-        private Panel panel3;
-        private Panel panel5;
         private Panel panel4;
         private Label label5;
         private Label label6;
         private Button LogOut;
         private Label label7;
         private Label label9;
+        private Label label10;
+        private Label label11;
+        private Label label8;
+        private Label label1;
+        public Label userLabel;
+        private Panel panel3;
     }
 }
