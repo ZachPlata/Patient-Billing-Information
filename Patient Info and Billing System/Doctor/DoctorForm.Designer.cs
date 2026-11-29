@@ -373,7 +373,7 @@ namespace Patient_Info_and_Billing_System.Doctor
             panelContent.Location = new Point(257, 112);
             panelContent.Margin = new Padding(3, 2, 3, 2);
             panelContent.Name = "panelContent";
-            panelContent.Size = new Size(1387, 645);
+            panelContent.Size = new Size(1585, 860);
             panelContent.TabIndex = 2;
             panelContent.Paint += panel8_Paint;
             // 

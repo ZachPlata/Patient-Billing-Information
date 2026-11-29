@@ -47,7 +47,7 @@ namespace Patient_Info_and_Billing_System.LogIn
             try
             {
                 conn.Open();
-                cmd.CommandText = "SELECT username, password_hash, role, full_name, COALESCE(specialty, role) AS specialty " +
+                cmd.CommandText = "SELECT user_id, username, password_hash, role, full_name, COALESCE(specialty, role) AS specialty " +
                           "FROM users " +
                           "WHERE username = '" + txtUser.Text + "' " +
                           "AND password_hash = '" + txtPassword.Text + "'";
@@ -55,10 +55,10 @@ namespace Patient_Info_and_Billing_System.LogIn
                 dr = cmd.ExecuteReader();
                 if (dr.Read())
                 {
-                    txtHideUser.Text = dr[0].ToString();
-                    txtHidePw.Text = dr[1].ToString();
-                    txtHideType.Text = dr[2].ToString();
-                    string role = dr[2].ToString();
+                    txtHideUser.Text = dr["username"].ToString();
+                    txtHidePw.Text = dr["password_hash"].ToString();
+                    txtHideType.Text = dr["role"].ToString();
+                    string role = dr["role"].ToString();
                     string fullName = dr["full_name"].ToString();
                     string specialty = dr["specialty"].ToString();
 
@@ -85,6 +85,8 @@ namespace Patient_Info_and_Billing_System.LogIn
                     else if (role == "Doctor")
                     {
                         DoctorForm doctorForm = new DoctorForm();
+                        doctorForm.currentDoctorID = dr["user_id"].ToString();
+                        doctorForm.currentDoctorName = fullName;
                         doctorForm.userLabel.Text = fullName;
                         doctorForm.specializ_label.Text = specialty;
                         doctorForm.Show();

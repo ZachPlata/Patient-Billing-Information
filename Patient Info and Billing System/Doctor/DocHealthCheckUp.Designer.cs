@@ -1,4 +1,4 @@
-﻿namespace Patient_Info_and_Billing_System.Doctor
+namespace Patient_Info_and_Billing_System.Doctor
 {
     partial class DocHealthCheckUp
     {
@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            components = new System.ComponentModel.Container();
             patientidLabel = new Label();
             weightLabel = new Label();
             prLabel = new Label();
@@ -44,7 +45,6 @@
             label2 = new Label();
             label1 = new Label();
             panel2 = new Panel();
-            dataGridView1 = new DataGridView();
             groupBox1 = new GroupBox();
             label22 = new Label();
             label6 = new Label();
@@ -73,23 +73,34 @@
             label17 = new Label();
             label16 = new Label();
             groupBox4 = new GroupBox();
+            button2 = new Button();
             label19 = new Label();
             label21 = new Label();
             label23 = new Label();
-            button2 = new Button();
             textBox8 = new TextBox();
             comboBox3 = new ComboBox();
             comboBox4 = new ComboBox();
             dataGridView3 = new DataGridView();
-            label20 = new Label();
             button5 = new Button();
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
+            groupBox5 = new GroupBox();
+            button7 = new Button();
+            button6 = new Button();
+            searchText = new TextBox();
+            dgvQueue = new DataGridView();
+            lblTitle = new Label();
+            timer1 = new System.Windows.Forms.Timer(components);
+            printDialog1 = new PrintDialog();
+            printDocument1 = new System.Drawing.Printing.PrintDocument();
+            errorProvider1 = new ErrorProvider(components);
             groupBox1.SuspendLayout();
             groupBox2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridView2).BeginInit();
             groupBox3.SuspendLayout();
             groupBox4.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridView3).BeginInit();
+            groupBox5.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)dgvQueue).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)errorProvider1).BeginInit();
             SuspendLayout();
             // 
             // patientidLabel
@@ -97,7 +108,7 @@
             patientidLabel.AutoSize = true;
             patientidLabel.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             patientidLabel.ForeColor = Color.FromArgb(17, 34, 64);
-            patientidLabel.Location = new Point(256, 30);
+            patientidLabel.Location = new Point(254, 30);
             patientidLabel.Name = "patientidLabel";
             patientidLabel.Size = new Size(60, 15);
             patientidLabel.TabIndex = 15;
@@ -107,7 +118,7 @@
             // 
             weightLabel.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             weightLabel.ForeColor = Color.FromArgb(17, 34, 64);
-            weightLabel.Location = new Point(829, 55);
+            weightLabel.Location = new Point(827, 55);
             weightLabel.Name = "weightLabel";
             weightLabel.Size = new Size(60, 15);
             weightLabel.TabIndex = 14;
@@ -117,7 +128,7 @@
             // 
             prLabel.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             prLabel.ForeColor = Color.FromArgb(17, 34, 64);
-            prLabel.Location = new Point(704, 55);
+            prLabel.Location = new Point(702, 55);
             prLabel.Name = "prLabel";
             prLabel.Size = new Size(60, 15);
             prLabel.TabIndex = 13;
@@ -126,7 +137,7 @@
             // 
             ageLabel.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             ageLabel.ForeColor = Color.FromArgb(17, 34, 64);
-            ageLabel.Location = new Point(297, 55);
+            ageLabel.Location = new Point(295, 55);
             ageLabel.Name = "ageLabel";
             ageLabel.Size = new Size(60, 15);
             ageLabel.TabIndex = 12;
@@ -136,7 +147,7 @@
             label11.AutoSize = true;
             label11.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label11.ForeColor = Color.FromArgb(17, 34, 64);
-            label11.Location = new Point(769, 55);
+            label11.Location = new Point(767, 55);
             label11.Name = "label11";
             label11.Size = new Size(49, 15);
             label11.TabIndex = 11;
@@ -147,7 +158,7 @@
             label10.AutoSize = true;
             label10.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label10.ForeColor = Color.FromArgb(17, 34, 64);
-            label10.Location = new Point(656, 55);
+            label10.Location = new Point(654, 55);
             label10.Name = "label10";
             label10.Size = new Size(38, 15);
             label10.TabIndex = 10;
@@ -157,7 +168,7 @@
             // 
             bpLabel.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             bpLabel.ForeColor = Color.FromArgb(17, 34, 64);
-            bpLabel.Location = new Point(574, 55);
+            bpLabel.Location = new Point(572, 55);
             bpLabel.Name = "bpLabel";
             bpLabel.Size = new Size(60, 15);
             bpLabel.TabIndex = 9;
@@ -166,7 +177,7 @@
             // 
             btLabel.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btLabel.ForeColor = Color.FromArgb(17, 34, 64);
-            btLabel.Location = new Point(469, 55);
+            btLabel.Location = new Point(467, 55);
             btLabel.Name = "btLabel";
             btLabel.Size = new Size(60, 15);
             btLabel.TabIndex = 8;
@@ -176,7 +187,7 @@
             label7.AutoSize = true;
             label7.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label7.ForeColor = Color.FromArgb(17, 34, 64);
-            label7.Location = new Point(542, 55);
+            label7.Location = new Point(540, 55);
             label7.Name = "label7";
             label7.Size = new Size(24, 15);
             label7.TabIndex = 7;
@@ -188,7 +199,7 @@
             label5.AutoSize = true;
             label5.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label5.ForeColor = Color.FromArgb(17, 34, 64);
-            label5.Location = new Point(386, 55);
+            label5.Location = new Point(384, 55);
             label5.Name = "label5";
             label5.Size = new Size(69, 15);
             label5.TabIndex = 6;
@@ -198,7 +209,7 @@
             // 
             label4.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label4.ForeColor = Color.FromArgb(17, 34, 64);
-            label4.Location = new Point(321, 55);
+            label4.Location = new Point(319, 55);
             label4.Name = "label4";
             label4.Size = new Size(60, 15);
             label4.TabIndex = 5;
@@ -208,7 +219,7 @@
             label3.AutoSize = true;
             label3.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label3.ForeColor = Color.FromArgb(17, 34, 64);
-            label3.Location = new Point(256, 55);
+            label3.Location = new Point(254, 55);
             label3.Name = "label3";
             label3.Size = new Size(31, 15);
             label3.TabIndex = 4;
@@ -219,7 +230,7 @@
             // 
             genderLabel.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             genderLabel.ForeColor = Color.FromArgb(17, 34, 64);
-            genderLabel.Location = new Point(179, 55);
+            genderLabel.Location = new Point(177, 55);
             genderLabel.Name = "genderLabel";
             genderLabel.Size = new Size(60, 15);
             genderLabel.TabIndex = 3;
@@ -229,7 +240,7 @@
             label2.AutoSize = true;
             label2.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label2.ForeColor = Color.FromArgb(17, 34, 64);
-            label2.Location = new Point(115, 55);
+            label2.Location = new Point(113, 55);
             label2.Name = "label2";
             label2.Size = new Size(51, 15);
             label2.TabIndex = 2;
@@ -242,7 +253,7 @@
             label1.BackColor = Color.Transparent;
             label1.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label1.ForeColor = Color.FromArgb(17, 34, 64);
-            label1.Location = new Point(115, 23);
+            label1.Location = new Point(113, 23);
             label1.Name = "label1";
             label1.Size = new Size(132, 25);
             label1.TabIndex = 1;
@@ -252,22 +263,11 @@
             // 
             panel2.BackColor = Color.FromArgb(17, 34, 64);
             panel2.ForeColor = Color.Coral;
-            panel2.Location = new Point(17, 23);
+            panel2.Location = new Point(15, 23);
             panel2.Margin = new Padding(3, 2, 3, 2);
             panel2.Name = "panel2";
             panel2.Size = new Size(85, 72);
             panel2.TabIndex = 0;
-            // 
-            // dataGridView1
-            // 
-            dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView1.Location = new Point(3, 23);
-            dataGridView1.Margin = new Padding(3, 2, 3, 2);
-            dataGridView1.Name = "dataGridView1";
-            dataGridView1.RowHeadersWidth = 51;
-            dataGridView1.Size = new Size(1379, 90);
-            dataGridView1.TabIndex = 2;
-            dataGridView1.CellContentClick += dataGridView1_CellContentClick;
             // 
             // groupBox1
             // 
@@ -293,11 +293,11 @@
             groupBox1.FlatStyle = FlatStyle.Flat;
             groupBox1.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             groupBox1.ForeColor = Color.FromArgb(17, 34, 64);
-            groupBox1.Location = new Point(3, 118);
+            groupBox1.Location = new Point(532, 13);
             groupBox1.Margin = new Padding(3, 2, 3, 2);
             groupBox1.Name = "groupBox1";
             groupBox1.Padding = new Padding(3, 2, 3, 2);
-            groupBox1.Size = new Size(1379, 106);
+            groupBox1.Size = new Size(1041, 106);
             groupBox1.TabIndex = 11;
             groupBox1.TabStop = false;
             groupBox1.Text = "Patient Details";
@@ -317,7 +317,7 @@
             label6.AutoSize = true;
             label6.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label6.ForeColor = Color.FromArgb(17, 34, 64);
-            label6.Location = new Point(924, 55);
+            label6.Location = new Point(922, 55);
             label6.Name = "label6";
             label6.Size = new Size(47, 15);
             label6.TabIndex = 16;
@@ -336,11 +336,11 @@
             groupBox2.Controls.Add(label8);
             groupBox2.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             groupBox2.ForeColor = Color.FromArgb(17, 34, 64);
-            groupBox2.Location = new Point(853, 228);
+            groupBox2.Location = new Point(532, 126);
             groupBox2.Margin = new Padding(3, 2, 3, 2);
             groupBox2.Name = "groupBox2";
             groupBox2.Padding = new Padding(3, 2, 3, 2);
-            groupBox2.Size = new Size(528, 370);
+            groupBox2.Size = new Size(1041, 248);
             groupBox2.TabIndex = 0;
             groupBox2.TabStop = false;
             groupBox2.Text = "Clinical Diagnosis";
@@ -349,7 +349,7 @@
             // 
             label13.AutoSize = true;
             label13.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label13.Location = new Point(15, 278);
+            label13.Location = new Point(530, 124);
             label13.Name = "label13";
             label13.Size = new Size(92, 15);
             label13.TabIndex = 7;
@@ -359,7 +359,7 @@
             // 
             label9.AutoSize = true;
             label9.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label9.Location = new Point(15, 195);
+            label9.Location = new Point(15, 124);
             label9.Name = "label9";
             label9.Size = new Size(76, 15);
             label9.TabIndex = 3;
@@ -368,18 +368,18 @@
             // textBox3
             // 
             textBox3.BackColor = SystemColors.Window;
-            textBox3.Location = new Point(15, 296);
+            textBox3.Location = new Point(530, 144);
             textBox3.Margin = new Padding(3, 2, 3, 2);
             textBox3.Multiline = true;
             textBox3.Name = "textBox3";
-            textBox3.Size = new Size(498, 66);
+            textBox3.Size = new Size(498, 73);
             textBox3.TabIndex = 2;
             // 
             // label12
             // 
             label12.AutoSize = true;
             label12.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label12.Location = new Point(18, 104);
+            label12.Location = new Point(530, 29);
             label12.Name = "label12";
             label12.Size = new Size(52, 15);
             label12.TabIndex = 5;
@@ -387,7 +387,7 @@
             // 
             // textBox4
             // 
-            textBox4.Location = new Point(15, 121);
+            textBox4.Location = new Point(529, 46);
             textBox4.Margin = new Padding(3, 2, 3, 2);
             textBox4.Multiline = true;
             textBox4.Name = "textBox4";
@@ -400,23 +400,23 @@
             textBox2.Margin = new Padding(3, 2, 3, 2);
             textBox2.Multiline = true;
             textBox2.Name = "textBox2";
-            textBox2.Size = new Size(498, 56);
+            textBox2.Size = new Size(498, 73);
             textBox2.TabIndex = 1;
             // 
             // textBox5
             // 
-            textBox5.Location = new Point(15, 212);
+            textBox5.Location = new Point(15, 141);
             textBox5.Margin = new Padding(3, 2, 3, 2);
             textBox5.Multiline = true;
             textBox5.Name = "textBox5";
-            textBox5.Size = new Size(498, 65);
+            textBox5.Size = new Size(498, 73);
             textBox5.TabIndex = 6;
             // 
             // label8
             // 
             label8.AutoSize = true;
             label8.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label8.Location = new Point(18, 28);
+            label8.Location = new Point(15, 29);
             label8.Name = "label8";
             label8.Size = new Size(65, 15);
             label8.TabIndex = 0;
@@ -428,13 +428,14 @@
             button3.FlatStyle = FlatStyle.Flat;
             button3.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             button3.ForeColor = Color.White;
-            button3.Location = new Point(1120, 602);
+            button3.Location = new Point(1311, 824);
             button3.Margin = new Padding(3, 2, 3, 2);
             button3.Name = "button3";
             button3.Size = new Size(262, 31);
             button3.TabIndex = 18;
             button3.Text = "Save Health Record";
             button3.UseVisualStyleBackColor = false;
+            button3.Click += button3_Click;
             // 
             // button4
             // 
@@ -443,27 +444,28 @@
             button4.FlatStyle = FlatStyle.Flat;
             button4.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             button4.ForeColor = Color.White;
-            button4.Location = new Point(992, 602);
+            button4.Location = new Point(1183, 824);
             button4.Margin = new Padding(3, 2, 3, 2);
             button4.Name = "button4";
             button4.Size = new Size(115, 31);
             button4.TabIndex = 19;
             button4.Text = "Print RX";
             button4.UseVisualStyleBackColor = false;
+            button4.Click += button4_Click;
             // 
             // dataGridView2
             // 
             dataGridView2.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView2.Location = new Point(5, 65);
+            dataGridView2.Location = new Point(9, 80);
             dataGridView2.Margin = new Padding(3, 2, 3, 2);
             dataGridView2.Name = "dataGridView2";
             dataGridView2.RowHeadersWidth = 51;
-            dataGridView2.Size = new Size(827, 130);
+            dataGridView2.Size = new Size(1026, 129);
             dataGridView2.TabIndex = 0;
             // 
             // textBox1
             // 
-            textBox1.Location = new Point(174, 38);
+            textBox1.Location = new Point(186, 39);
             textBox1.Margin = new Padding(3, 2, 3, 2);
             textBox1.Name = "textBox1";
             textBox1.Size = new Size(128, 26);
@@ -471,8 +473,10 @@
             // 
             // comboBox1
             // 
+            comboBox1.AutoCompleteMode = AutoCompleteMode.SuggestAppend;
+            comboBox1.AutoCompleteSource = AutoCompleteSource.ListItems;
             comboBox1.FormattingEnabled = true;
-            comboBox1.Location = new Point(5, 38);
+            comboBox1.Location = new Point(9, 39);
             comboBox1.Margin = new Padding(3, 2, 3, 2);
             comboBox1.Name = "comboBox1";
             comboBox1.Size = new Size(164, 27);
@@ -481,7 +485,7 @@
             // comboBox2
             // 
             comboBox2.FormattingEnabled = true;
-            comboBox2.Location = new Point(307, 38);
+            comboBox2.Location = new Point(324, 39);
             comboBox2.Margin = new Padding(3, 2, 3, 2);
             comboBox2.Name = "comboBox2";
             comboBox2.Size = new Size(155, 27);
@@ -489,7 +493,7 @@
             // 
             // textBox6
             // 
-            textBox6.Location = new Point(467, 39);
+            textBox6.Location = new Point(496, 40);
             textBox6.Margin = new Padding(3, 2, 3, 2);
             textBox6.Name = "textBox6";
             textBox6.Size = new Size(97, 26);
@@ -497,7 +501,7 @@
             // 
             // textBox7
             // 
-            textBox7.Location = new Point(569, 38);
+            textBox7.Location = new Point(602, 40);
             textBox7.Margin = new Padding(3, 2, 3, 2);
             textBox7.Name = "textBox7";
             textBox7.Size = new Size(176, 26);
@@ -509,13 +513,14 @@
             button1.FlatAppearance.BorderSize = 0;
             button1.FlatStyle = FlatStyle.Flat;
             button1.ForeColor = Color.White;
-            button1.Location = new Point(750, 39);
+            button1.Location = new Point(945, 38);
             button1.Margin = new Padding(3, 2, 3, 2);
             button1.Name = "button1";
-            button1.Size = new Size(82, 22);
+            button1.Size = new Size(82, 28);
             button1.TabIndex = 6;
             button1.Text = "Add";
             button1.UseVisualStyleBackColor = false;
+            button1.Click += button1_Click;
             // 
             // label14
             // 
@@ -533,7 +538,7 @@
             label15.AutoSize = true;
             label15.Font = new Font("Segoe UI Semilight", 9F);
             label15.ForeColor = Color.FromArgb(17, 34, 64);
-            label15.Location = new Point(174, 21);
+            label15.Location = new Point(186, 22);
             label15.Name = "label15";
             label15.Size = new Size(74, 15);
             label15.TabIndex = 8;
@@ -556,11 +561,11 @@
             groupBox3.Controls.Add(dataGridView2);
             groupBox3.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             groupBox3.ForeColor = Color.FromArgb(17, 34, 64);
-            groupBox3.Location = new Point(3, 228);
+            groupBox3.Location = new Point(532, 378);
             groupBox3.Margin = new Padding(3, 2, 3, 2);
             groupBox3.Name = "groupBox3";
             groupBox3.Padding = new Padding(3, 2, 3, 2);
-            groupBox3.Size = new Size(837, 200);
+            groupBox3.Size = new Size(1041, 223);
             groupBox3.TabIndex = 12;
             groupBox3.TabStop = false;
             groupBox3.Text = "Medical Prescription";
@@ -570,7 +575,7 @@
             label18.AutoSize = true;
             label18.Font = new Font("Segoe UI Semilight", 9F);
             label18.ForeColor = Color.FromArgb(17, 34, 64);
-            label18.Location = new Point(569, 20);
+            label18.Location = new Point(602, 22);
             label18.Name = "label18";
             label18.Size = new Size(66, 15);
             label18.TabIndex = 11;
@@ -581,7 +586,7 @@
             label17.AutoSize = true;
             label17.Font = new Font("Segoe UI Semilight", 9F);
             label17.ForeColor = Color.FromArgb(17, 34, 64);
-            label17.Location = new Point(467, 20);
+            label17.Location = new Point(496, 21);
             label17.Name = "label17";
             label17.Size = new Size(56, 15);
             label17.TabIndex = 10;
@@ -592,7 +597,7 @@
             label16.AutoSize = true;
             label16.Font = new Font("Segoe UI Semilight", 9F);
             label16.ForeColor = Color.FromArgb(17, 34, 64);
-            label16.Location = new Point(307, 20);
+            label16.Location = new Point(324, 21);
             label16.Name = "label16";
             label16.Size = new Size(64, 15);
             label16.TabIndex = 9;
@@ -602,32 +607,47 @@
             // groupBox4
             // 
             groupBox4.BackColor = Color.FromArgb(250, 249, 246);
+            groupBox4.Controls.Add(button2);
             groupBox4.Controls.Add(label19);
             groupBox4.Controls.Add(label21);
             groupBox4.Controls.Add(label23);
-            groupBox4.Controls.Add(button2);
             groupBox4.Controls.Add(textBox8);
             groupBox4.Controls.Add(comboBox3);
             groupBox4.Controls.Add(comboBox4);
             groupBox4.Controls.Add(dataGridView3);
             groupBox4.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             groupBox4.ForeColor = Color.FromArgb(17, 34, 64);
-            groupBox4.Location = new Point(6, 432);
+            groupBox4.Location = new Point(536, 605);
             groupBox4.Margin = new Padding(3, 2, 3, 2);
             groupBox4.Name = "groupBox4";
             groupBox4.Padding = new Padding(3, 2, 3, 2);
-            groupBox4.Size = new Size(834, 201);
+            groupBox4.Size = new Size(1037, 215);
             groupBox4.TabIndex = 13;
             groupBox4.TabStop = false;
             groupBox4.Text = "Laboratory Request";
             groupBox4.Enter += groupBox4_Enter_1;
+            // 
+            // button2
+            // 
+            button2.BackColor = Color.FromArgb(37, 99, 235);
+            button2.FlatAppearance.BorderSize = 0;
+            button2.FlatStyle = FlatStyle.Flat;
+            button2.ForeColor = Color.White;
+            button2.Location = new Point(941, 31);
+            button2.Margin = new Padding(3, 2, 3, 2);
+            button2.Name = "button2";
+            button2.Size = new Size(82, 28);
+            button2.TabIndex = 31;
+            button2.Text = "Add";
+            button2.UseVisualStyleBackColor = false;
+            button2.Click += button2_Click;
             // 
             // label19
             // 
             label19.AutoSize = true;
             label19.Font = new Font("Segoe UI Semilight", 9F);
             label19.ForeColor = Color.FromArgb(17, 34, 64);
-            label19.Location = new Point(438, 18);
+            label19.Location = new Point(471, 16);
             label19.Name = "label19";
             label19.Size = new Size(151, 15);
             label19.TabIndex = 30;
@@ -638,7 +658,7 @@
             label21.AutoSize = true;
             label21.Font = new Font("Segoe UI Semilight", 9F);
             label21.ForeColor = Color.FromArgb(17, 34, 64);
-            label21.Location = new Point(284, 18);
+            label21.Location = new Point(300, 16);
             label21.Name = "label21";
             label21.Size = new Size(51, 15);
             label21.TabIndex = 29;
@@ -655,23 +675,9 @@
             label23.TabIndex = 28;
             label23.Text = "Diagnostic Test:";
             // 
-            // button2
-            // 
-            button2.BackColor = Color.FromArgb(37, 99, 235);
-            button2.FlatAppearance.BorderSize = 0;
-            button2.FlatStyle = FlatStyle.Flat;
-            button2.ForeColor = Color.White;
-            button2.Location = new Point(746, 35);
-            button2.Margin = new Padding(3, 2, 3, 2);
-            button2.Name = "button2";
-            button2.Size = new Size(82, 22);
-            button2.TabIndex = 27;
-            button2.Text = "Add";
-            button2.UseVisualStyleBackColor = false;
-            // 
             // textBox8
             // 
-            textBox8.Location = new Point(438, 35);
+            textBox8.Location = new Point(471, 33);
             textBox8.Margin = new Padding(3, 2, 3, 2);
             textBox8.Name = "textBox8";
             textBox8.Size = new Size(303, 26);
@@ -680,7 +686,7 @@
             // comboBox3
             // 
             comboBox3.FormattingEnabled = true;
-            comboBox3.Location = new Point(287, 35);
+            comboBox3.Location = new Point(303, 33);
             comboBox3.Margin = new Padding(3, 2, 3, 2);
             comboBox3.Name = "comboBox3";
             comboBox3.Size = new Size(147, 27);
@@ -688,6 +694,7 @@
             // 
             // comboBox4
             // 
+            comboBox4.DropDownStyle = ComboBoxStyle.DropDownList;
             comboBox4.FormattingEnabled = true;
             comboBox4.Location = new Point(5, 35);
             comboBox4.Margin = new Padding(3, 2, 3, 2);
@@ -698,23 +705,12 @@
             // dataGridView3
             // 
             dataGridView3.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView3.Location = new Point(5, 63);
+            dataGridView3.Location = new Point(6, 76);
             dataGridView3.Margin = new Padding(3, 2, 3, 2);
             dataGridView3.Name = "dataGridView3";
             dataGridView3.RowHeadersWidth = 51;
-            dataGridView3.Size = new Size(823, 128);
+            dataGridView3.Size = new Size(1026, 135);
             dataGridView3.TabIndex = 23;
-            // 
-            // label20
-            // 
-            label20.AutoSize = true;
-            label20.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label20.ForeColor = Color.FromArgb(17, 34, 64);
-            label20.Location = new Point(3, 4);
-            label20.Name = "label20";
-            label20.Size = new Size(190, 19);
-            label20.TabIndex = 14;
-            label20.Text = "Patient Consultation Queue";
             // 
             // button5
             // 
@@ -722,33 +718,116 @@
             button5.FlatAppearance.BorderSize = 0;
             button5.FlatStyle = FlatStyle.Flat;
             button5.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            button5.Location = new Point(853, 602);
+            button5.Location = new Point(1044, 824);
             button5.Margin = new Padding(3, 2, 3, 2);
             button5.Name = "button5";
             button5.Size = new Size(134, 31);
             button5.TabIndex = 20;
             button5.Text = "Preview Print";
             button5.UseVisualStyleBackColor = false;
+            button5.Click += button5_Click;
+            // 
+            // groupBox5
+            // 
+            groupBox5.Controls.Add(button7);
+            groupBox5.Controls.Add(button6);
+            groupBox5.Controls.Add(searchText);
+            groupBox5.Controls.Add(dgvQueue);
+            groupBox5.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            groupBox5.ForeColor = Color.FromArgb(17, 34, 64);
+            groupBox5.Location = new Point(18, 68);
+            groupBox5.Name = "groupBox5";
+            groupBox5.Size = new Size(499, 752);
+            groupBox5.TabIndex = 21;
+            groupBox5.TabStop = false;
+            groupBox5.Text = "Consultation Queue";
+            // 
+            // button7
+            // 
+            button7.BackColor = Color.FromArgb(250, 249, 246);
+            button7.FlatStyle = FlatStyle.Flat;
+            button7.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            button7.ForeColor = Color.Black;
+            button7.Location = new Point(398, 26);
+            button7.Name = "button7";
+            button7.Size = new Size(95, 27);
+            button7.TabIndex = 3;
+            button7.Text = "Reload";
+            button7.UseVisualStyleBackColor = false;
+            // 
+            // button6
+            // 
+            button6.BackColor = Color.FromArgb(37, 99, 235);
+            button6.FlatStyle = FlatStyle.Flat;
+            button6.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            button6.ForeColor = Color.White;
+            button6.Location = new Point(296, 27);
+            button6.Name = "button6";
+            button6.Size = new Size(96, 27);
+            button6.TabIndex = 2;
+            button6.Text = "Search";
+            button6.UseVisualStyleBackColor = false;
+            button6.Click += button6_Click;
+            // 
+            // searchText
+            // 
+            searchText.Location = new Point(6, 26);
+            searchText.Name = "searchText";
+            searchText.PlaceholderText = "Search Patients...";
+            searchText.Size = new Size(284, 27);
+            searchText.TabIndex = 1;
+            // 
+            // dgvQueue
+            // 
+            dgvQueue.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvQueue.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvQueue.Location = new Point(6, 60);
+            dgvQueue.Name = "dgvQueue";
+            dgvQueue.Size = new Size(487, 686);
+            dgvQueue.TabIndex = 0;
+            dgvQueue.CellClick += dgvQueue_CellClick;
+            // 
+            // lblTitle
+            // 
+            lblTitle.AutoSize = true;
+            lblTitle.Font = new Font("Segoe UI", 15F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblTitle.ForeColor = Color.FromArgb(15, 23, 42);
+            lblTitle.Location = new Point(24, 13);
+            lblTitle.Name = "lblTitle";
+            lblTitle.Size = new Size(233, 28);
+            lblTitle.TabIndex = 22;
+            lblTitle.Text = "𝙍𝙭Patient Consultation";
+            // 
+            // printDialog1
+            // 
+            printDialog1.UseEXDialog = true;
+            // 
+            // printDocument1
+            // 
+            printDocument1.PrintPage += printDocument1_PrintPage;
+            // 
+            // errorProvider1
+            // 
+            errorProvider1.ContainerControl = this;
             // 
             // DocHealthCheckUp
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.Control;
+            Controls.Add(lblTitle);
+            Controls.Add(groupBox5);
             Controls.Add(button5);
             Controls.Add(button3);
-            Controls.Add(label20);
             Controls.Add(groupBox4);
             Controls.Add(groupBox3);
             Controls.Add(groupBox2);
             Controls.Add(button4);
             Controls.Add(groupBox1);
-            Controls.Add(dataGridView1);
             Margin = new Padding(3, 2, 3, 2);
             Name = "DocHealthCheckUp";
-            Size = new Size(1387, 645);
+            Size = new Size(1585, 860);
             Load += DocHealthCheckUp_Load;
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
             groupBox1.ResumeLayout(false);
             groupBox1.PerformLayout();
             groupBox2.ResumeLayout(false);
@@ -759,6 +838,10 @@
             groupBox4.ResumeLayout(false);
             groupBox4.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridView3).EndInit();
+            groupBox5.ResumeLayout(false);
+            groupBox5.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)dgvQueue).EndInit();
+            ((System.ComponentModel.ISupportInitialize)errorProvider1).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -780,7 +863,6 @@
         private Label label13;
         private Label patientidLabel;
         private Label weightLabel;
-        private DataGridView dataGridView1;
         private GroupBox groupBox1;
         private Label label6;
         private GroupBox groupBox2;
@@ -810,16 +892,25 @@
         private Label label19;
         private Label label21;
         private Label label23;
-        private Button button2;
         private TextBox textBox8;
         private ComboBox comboBox3;
         private ComboBox comboBox4;
         private DataGridView dataGridView3;
-        private Label label20;
         private Label label22;
         private Button button3;
         private Button button4;
         private Button button5;
+        private Button button2;
+        private GroupBox groupBox5;
+        private Button button6;
+        private TextBox searchText;
+        private DataGridView dgvQueue;
+        private Label lblTitle;
+        private System.Windows.Forms.Timer timer1;
+        private Button button7;
+        private PrintDialog printDialog1;
+        private System.Drawing.Printing.PrintDocument printDocument1;
+        private ErrorProvider errorProvider1;
     }
         
 }

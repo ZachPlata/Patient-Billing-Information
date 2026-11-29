@@ -12,6 +12,9 @@ namespace Patient_Info_and_Billing_System.Doctor
 {
     public partial class DoctorForm : Form
     {
+        public string currentDoctorID = "";
+        public string currentDoctorName = "";
+
         public DoctorForm()
         {
             InitializeComponent();
@@ -55,6 +58,8 @@ namespace Patient_Info_and_Billing_System.Doctor
         public void OpenHealthCheckup()
         {
             DocHealthCheckUp doccheckupform = new DocHealthCheckUp();
+            doccheckupform.currentDoctorID = currentDoctorID;
+            doccheckupform.currentDoctorName = currentDoctorName;
             doccheckupform.Dock = DockStyle.Fill;
             panelContent.Controls.Clear();
             panelContent.Controls.Add(doccheckupform);

@@ -619,5 +619,10 @@ namespace Patient_Info_and_Billing_System.Doctor
         {
 
         }
+
+        private void PatientForm_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }
