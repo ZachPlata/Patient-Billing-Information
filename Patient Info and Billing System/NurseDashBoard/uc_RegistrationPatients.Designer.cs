@@ -28,6 +28,9 @@ namespace NurseDashBoard
         /// </summary>
         private void InitializeComponent()
         {
+            components = new System.ComponentModel.Container();
+            errorProvider1 = new ErrorProvider(components);
+            ((System.ComponentModel.ISupportInitialize)errorProvider1).BeginInit();
             panel1 = new Panel();
             panel2 = new Panel();
             label12 = new Label();
@@ -499,6 +502,10 @@ namespace NurseDashBoard
             label15.TabIndex = 0;
             label15.Text = "👤";
             // 
+            // errorProvider1
+            // 
+            errorProvider1.ContainerControl = this;
+            // 
             // uc_RegistrationPatients
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -516,6 +523,7 @@ namespace NurseDashBoard
             panel4.PerformLayout();
             panel5.ResumeLayout(false);
             panel5.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)errorProvider1).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -561,5 +569,6 @@ namespace NurseDashBoard
         private TextBox textBox2;
         private Panel panel5;
         private Label label15;
+        private ErrorProvider errorProvider1;
     }
 }

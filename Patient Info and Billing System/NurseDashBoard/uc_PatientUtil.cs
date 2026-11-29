@@ -190,6 +190,51 @@ namespace Patient_Info_and_Billing_System
 
         private void util_BtnAdd_Click(object sender, EventArgs e)
         {
+            if (string.IsNullOrWhiteSpace(PatUtil_PatIdTxtBox.Text))
+            {
+                errorProvider1.SetError(PatUtil_PatIdTxtBox, "Patient ID is required.");
+                PatUtil_PatIdTxtBox.Focus();
+                return;
+            }
+            else
+            {
+                errorProvider1.Clear();
+            }
+
+            if (PatUtil_EqCatComboBox.SelectedIndex == -1 && string.IsNullOrWhiteSpace(PatUtil_EqCatComboBox.Text))
+            {
+                errorProvider1.SetError(PatUtil_EqCatComboBox, "Category is required.");
+                PatUtil_EqCatComboBox.Focus();
+                return;
+            }
+            else
+            {
+                errorProvider1.Clear();
+            }
+
+            if (string.IsNullOrWhiteSpace(PatUtil_EqDrgComboBox.Text))
+            {
+                errorProvider1.SetError(PatUtil_EqDrgComboBox, "Item / Drug / Room is required.");
+                PatUtil_EqDrgComboBox.Focus();
+                return;
+            }
+            else
+            {
+                errorProvider1.Clear();
+            }
+
+            int qty;
+            if (!int.TryParse(PatUtil_QtTextBox.Text.Trim(), out qty) || qty <= 0)
+            {
+                errorProvider1.SetError(PatUtil_QtTextBox, "Please enter a valid quantity.");
+                PatUtil_QtTextBox.Focus();
+                return;
+            }
+            else
+            {
+                errorProvider1.Clear();
+            }
+
             DialogResult answer;
             answer = MessageBox.Show("Do you want to save records?", "Saving Records", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
 
@@ -198,24 +243,7 @@ namespace Patient_Info_and_Billing_System
                 return;
             }
 
-            if (PatUtil_PatIdTxtBox.Text.Trim() == "")
-            {
-                MessageBox.Show("Please enter or search a Patient ID first.", "Missing Patient", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            if (PatUtil_EqDrgComboBox.Text.Trim() == "")
-            {
-                MessageBox.Show("Please select an item.", "Missing Item", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
             string category = PatUtil_EqCatComboBox.Text;
-            if (category == "")
-            {
-                MessageBox.Show("Please select a valid category.", "Invalid Selection", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
 
             MySqlConnection conn = new MySqlConnection("server=localhost; database=metro_care_db; uid=root");
             MySqlCommand cmd = new MySqlCommand();
@@ -304,6 +332,7 @@ namespace Patient_Info_and_Billing_System
 
         private void RegPat_BtnClr_Click(object sender, EventArgs e)
         {
+            errorProvider1.Clear();
             PatUtil_PatIdTxtBox.Clear();
             PatUtil_PatNameTxtBox.Clear();
             PatUtil_PatStatus.Clear();
@@ -320,6 +349,17 @@ namespace Patient_Info_and_Billing_System
 
         private void patUtil_Search_Click(object sender, EventArgs e)
         {
+            if (string.IsNullOrWhiteSpace(PatUtil_PatIdTxtBox.Text))
+            {
+                errorProvider1.SetError(PatUtil_PatIdTxtBox, "Patient ID is required.");
+                PatUtil_PatIdTxtBox.Focus();
+                return;
+            }
+            else
+            {
+                errorProvider1.Clear();
+            }
+
             MySqlConnection conn = new MySqlConnection("server=localhost; database=metro_care_db; uid=root");
             MySqlCommand cmd = new MySqlCommand();
             MySqlDataReader reader;

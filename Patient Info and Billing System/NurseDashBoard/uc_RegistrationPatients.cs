@@ -39,6 +39,82 @@ namespace NurseDashBoard
 
         private void RegPat_BtnAdd_Click(object sender, EventArgs e)
         {
+            if (string.IsNullOrWhiteSpace(PatReg_NameTxtBox.Text))
+            {
+                errorProvider1.SetError(PatReg_NameTxtBox, "Patient name is required.");
+                PatReg_NameTxtBox.Focus();
+                return;
+            }
+            else
+            {
+                errorProvider1.Clear();
+            }
+
+            if (PatReg_GenderCbox.SelectedIndex == -1)
+            {
+                errorProvider1.SetError(PatReg_GenderCbox, "Gender is required.");
+                PatReg_GenderCbox.Focus();
+                return;
+            }
+            else
+            {
+                errorProvider1.Clear();
+            }
+
+            if (string.IsNullOrWhiteSpace(PatReg_ConNoTxtBox.Text))
+            {
+                errorProvider1.SetError(PatReg_ConNoTxtBox, "Contact number is required.");
+                PatReg_ConNoTxtBox.Focus();
+                return;
+            }
+            else
+            {
+                errorProvider1.Clear();
+            }
+
+            if (string.IsNullOrWhiteSpace(PatReg_HomeAdTxtBox.Text))
+            {
+                errorProvider1.SetError(PatReg_HomeAdTxtBox, "Home address is required.");
+                PatReg_HomeAdTxtBox.Focus();
+                return;
+            }
+            else
+            {
+                errorProvider1.Clear();
+            }
+
+            if (string.IsNullOrWhiteSpace(PatReg_ConPerTxtBox.Text))
+            {
+                errorProvider1.SetError(PatReg_ConPerTxtBox, "Emergency contact person is required.");
+                PatReg_ConPerTxtBox.Focus();
+                return;
+            }
+            else
+            {
+                errorProvider1.Clear();
+            }
+
+            if (string.IsNullOrWhiteSpace(PatReg_ConRelTxtBox.Text))
+            {
+                errorProvider1.SetError(PatReg_ConRelTxtBox, "Emergency contact number is required.");
+                PatReg_ConRelTxtBox.Focus();
+                return;
+            }
+            else
+            {
+                errorProvider1.Clear();
+            }
+
+            if (PatReg_BloodTypeComboBox.SelectedIndex == -1 && string.IsNullOrWhiteSpace(PatReg_BloodTypeComboBox.Text))
+            {
+                errorProvider1.SetError(PatReg_BloodTypeComboBox, "Blood type is required.");
+                PatReg_BloodTypeComboBox.Focus();
+                return;
+            }
+            else
+            {
+                errorProvider1.Clear();
+            }
 
             DialogResult answer;
             answer = MessageBox.Show("Do you want to save records?", "Saving Records", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
@@ -46,16 +122,6 @@ namespace NurseDashBoard
             if (answer == DialogResult.No)
             {
                 return;
-            }
-
-            if (string.IsNullOrWhiteSpace(PatReg_NameTxtBox.Text))
-            {
-
-                MessageBox.Show("Please enter the patient's name.", "Missing Information", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                PatReg_NameTxtBox.Focus();
-                return;
-
-
             }
  
             string gender = "Other";
@@ -142,6 +208,7 @@ namespace NurseDashBoard
 
         private void ClearFields()
         {
+            errorProvider1.Clear();
             PatReg_NameTxtBox.Clear();
             PatReg_HomeAdTxtBox.Clear();
             PatReg_ConPerTxtBox.Clear();

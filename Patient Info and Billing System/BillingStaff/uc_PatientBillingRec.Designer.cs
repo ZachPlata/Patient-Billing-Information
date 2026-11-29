@@ -28,6 +28,9 @@ namespace Patient_Info_and_Billing_System
         /// </summary>
         private void InitializeComponent()
         {
+            components = new System.ComponentModel.Container();
+            errorProvider1 = new ErrorProvider(components);
+            ((System.ComponentModel.ISupportInitialize)errorProvider1).BeginInit();
             DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
             panelHeader = new Panel();
@@ -436,6 +439,10 @@ namespace Patient_Info_and_Billing_System
             PatBillRec_DGV.TabIndex = 0;
             PatBillRec_DGV.CellClick += PatBillRec_DGV_CellClick;
             // 
+            // errorProvider1
+            // 
+            errorProvider1.ContainerControl = this;
+            // 
             // uc_PatientBillingRec
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -456,6 +463,7 @@ namespace Patient_Info_and_Billing_System
             panelTableCard.ResumeLayout(false);
             panelTableCard.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)PatBillRec_DGV).EndInit();
+            ((System.ComponentModel.ISupportInitialize)errorProvider1).EndInit();
             ResumeLayout(false);
         }
 
@@ -488,5 +496,6 @@ namespace Patient_Info_and_Billing_System
         private DataGridView PatBillRec_DGV;
         private Label lblFooterLeft;
         private Label lblFooterRight;
+        private ErrorProvider errorProvider1;
     }
 }

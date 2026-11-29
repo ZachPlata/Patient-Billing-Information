@@ -28,6 +28,9 @@ namespace Patient_Info_and_Billing_System
         /// </summary>
         private void InitializeComponent()
         {
+            components = new System.ComponentModel.Container();
+            errorProvider1 = new ErrorProvider(components);
+            ((System.ComponentModel.ISupportInitialize)errorProvider1).BeginInit();
             panel1 = new Panel();
             PatUtil_AdmittedTxtBox = new TextBox();
             PatUtil_DoctorTxtBox = new TextBox();
@@ -477,6 +480,10 @@ namespace Patient_Info_and_Billing_System
             button2.Text = "Save";
             button2.UseVisualStyleBackColor = true;
             // 
+            // errorProvider1
+            // 
+            errorProvider1.ContainerControl = this;
+            // 
             // uc_PatientUtil
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -499,6 +506,7 @@ namespace Patient_Info_and_Billing_System
             ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
             panel4.ResumeLayout(false);
             panel4.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)errorProvider1).EndInit();
             ResumeLayout(false);
         }
 
@@ -541,5 +549,6 @@ namespace Patient_Info_and_Billing_System
         private TextBox PatUtil_RoomTxtBox;
         private TextBox PatUtil_PatStatus;
         private TextBox PatUtil_PatNameTxtBox;
+        private ErrorProvider errorProvider1;
     }
 }

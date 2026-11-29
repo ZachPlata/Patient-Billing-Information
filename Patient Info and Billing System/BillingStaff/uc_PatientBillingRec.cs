@@ -131,6 +131,17 @@ namespace Patient_Info_and_Billing_System
 
         private void btnSearch_Click(object sender, EventArgs e)
         {
+            if (string.IsNullOrWhiteSpace(txtSearch.Text))
+            {
+                errorProvider1.SetError(txtSearch, "Please enter a Patient ID or Name.");
+                txtSearch.Focus();
+                return;
+            }
+            else
+            {
+                errorProvider1.Clear();
+            }
+
             MySqlConnection conn = new MySqlConnection("server=localhost; database=metro_care_db; uid=root");
             MySqlCommand cmd = new MySqlCommand();
             DataSet ds = new DataSet();
@@ -169,6 +180,7 @@ namespace Patient_Info_and_Billing_System
 
         private void btnClearSearch_Click(object sender, EventArgs e)
         {
+            errorProvider1.Clear();
             txtSearch.Clear();
             loaddata();
         }
@@ -179,6 +191,8 @@ namespace Patient_Info_and_Billing_System
             {
                 return;
             }
+
+            errorProvider1.Clear();
 
             selectedPatientId = PatBillRec_DGV.Rows[e.RowIndex].Cells[0].Value.ToString();
             txtPatientName.Text = PatBillRec_DGV.Rows[e.RowIndex].Cells[1].Value.ToString();
@@ -237,8 +251,13 @@ namespace Patient_Info_and_Billing_System
         {
             if (selectedPatientId == "")
             {
-                MessageBox.Show("Please select a patient first.");
+                errorProvider1.SetError(txtPatientName, "Please select a patient first.");
+                txtPatientName.Focus();
                 return;
+            }
+            else
+            {
+                errorProvider1.Clear();
             }
 
             lstVisitHistory.SelectedIndex = -1;
@@ -247,6 +266,7 @@ namespace Patient_Info_and_Billing_System
 
         private void btnClearSelection_Click(object sender, EventArgs e)
         {
+            errorProvider1.Clear();
             selectedPatientId = "";
             txtPatientName.Clear();
             lstVisitHistory.Items.Clear();
