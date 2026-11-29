@@ -30,6 +30,10 @@ namespace NurseDashBoard
         {
             components = new System.ComponentModel.Container();
             pnlsidebar = new Panel();
+            specializ_label = new Label();
+            label1 = new Label();
+            userLabel = new Label();
+            panel3 = new Panel();
             LogOut = new Button();
             label3 = new Label();
             btn_shiftlog = new Button();
@@ -53,10 +57,6 @@ namespace NurseDashBoard
             date = new Label();
             label2 = new Label();
             timer1 = new System.Windows.Forms.Timer(components);
-            label8 = new Label();
-            label1 = new Label();
-            userLabel = new Label();
-            panel3 = new Panel();
             pnlsidebar.SuspendLayout();
             panel2.SuspendLayout();
             panel4.SuspendLayout();
@@ -67,7 +67,7 @@ namespace NurseDashBoard
             // pnlsidebar
             // 
             pnlsidebar.BackColor = Color.FromArgb(17, 34, 64);
-            pnlsidebar.Controls.Add(label8);
+            pnlsidebar.Controls.Add(specializ_label);
             pnlsidebar.Controls.Add(label1);
             pnlsidebar.Controls.Add(userLabel);
             pnlsidebar.Controls.Add(panel3);
@@ -85,6 +85,48 @@ namespace NurseDashBoard
             pnlsidebar.Size = new Size(233, 791);
             pnlsidebar.TabIndex = 0;
             pnlsidebar.Paint += pnlsidebar_Paint;
+            // 
+            // specializ_label
+            // 
+            specializ_label.AutoSize = true;
+            specializ_label.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            specializ_label.ForeColor = Color.White;
+            specializ_label.Location = new Point(71, 42);
+            specializ_label.Name = "specializ_label";
+            specializ_label.Size = new Size(83, 15);
+            specializ_label.TabIndex = 18;
+            specializ_label.Text = "Specialization";
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label1.ForeColor = Color.FromArgb(16, 185, 129);
+            label1.Location = new Point(74, 62);
+            label1.Name = "label1";
+            label1.Size = new Size(50, 15);
+            label1.TabIndex = 17;
+            label1.Text = "STATUS";
+            // 
+            // userLabel
+            // 
+            userLabel.AutoSize = true;
+            userLabel.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            userLabel.ForeColor = Color.White;
+            userLabel.Location = new Point(74, 25);
+            userLabel.Name = "userLabel";
+            userLabel.Size = new Size(77, 15);
+            userLabel.TabIndex = 15;
+            userLabel.Text = "User's Name";
+            // 
+            // panel3
+            // 
+            panel3.BackColor = Color.FromArgb(37, 99, 235);
+            panel3.Location = new Point(12, 25);
+            panel3.Margin = new Padding(3, 2, 3, 2);
+            panel3.Name = "panel3";
+            panel3.Size = new Size(56, 48);
+            panel3.TabIndex = 16;
             // 
             // LogOut
             // 
@@ -376,49 +418,6 @@ namespace NurseDashBoard
             timer1.Interval = 1000;
             timer1.Tick += timer1_Tick;
             // 
-            // label8
-            // 
-            label8.AutoSize = true;
-            label8.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label8.ForeColor = Color.White;
-            label8.Location = new Point(71, 42);
-            label8.Name = "label8";
-            label8.Size = new Size(83, 15);
-            label8.TabIndex = 18;
-            label8.Text = "Specialization";
-            // 
-            // label1
-            // 
-            label1.AutoSize = true;
-            label1.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.ForeColor = Color.FromArgb(16, 185, 129);
-            label1.Location = new Point(74, 62);
-            label1.Name = "label1";
-            label1.Size = new Size(50, 15);
-            label1.TabIndex = 17;
-            label1.Text = "STATUS";
-            // 
-            // userLabel
-            // 
-            userLabel.AutoSize = true;
-            userLabel.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            userLabel.ForeColor = Color.White;
-            userLabel.Location = new Point(74, 25);
-            userLabel.Name = "userLabel";
-            userLabel.Size = new Size(77, 15);
-            userLabel.TabIndex = 15;
-            userLabel.Text = "User's Name";
-
-            // 
-            // panel3
-            // 
-            panel3.BackColor = Color.FromArgb(37, 99, 235);
-            panel3.Location = new Point(12, 25);
-            panel3.Margin = new Padding(3, 2, 3, 2);
-            panel3.Name = "panel3";
-            panel3.Size = new Size(56, 48);
-            panel3.TabIndex = 16;
-            // 
             // Nurse
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -478,9 +477,9 @@ namespace NurseDashBoard
         private Label label9;
         private Label label10;
         private Label label11;
-        private Label label8;
         private Label label1;
         public Label userLabel;
         private Panel panel3;
+        public Label specializ_label;
     }
 }

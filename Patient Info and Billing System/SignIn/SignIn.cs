@@ -79,6 +79,7 @@ namespace Patient_Info_and_Billing_System.LogIn
                     {
                         Nurse nurseForm = new Nurse();
                         nurseForm.userLabel.Text = fullName;
+                        nurseForm.specializ_label.Text = specialty;
                         nurseForm.Show();
                     }
                     else if (role == "Doctor")
