@@ -22,6 +22,8 @@ namespace Patient_Info_and_Billing_System.Admin
         private void uc_RoomDoctors_Load(object sender, EventArgs e)
         {
             LoadDoctors();
+            LoadRoomTypes();
+            LoadRoomStatuses();
             LoadRooms();
         }
 
@@ -42,6 +44,94 @@ namespace Patient_Info_and_Billing_System.Admin
             catch (Exception ex)
             {
                 MessageBox.Show(ex.Message);
+            }
+        }
+
+        private void LoadRoomTypes()
+        {
+            MySqlConnection conn = new MySqlConnection(connString);
+            MySqlCommand cmd = new MySqlCommand();
+            MySqlDataReader reader;
+
+            try
+            {
+                conn.Open();
+                cmd.Connection = conn;
+                cmd.CommandText = "SELECT DISTINCT room_type FROM rooms ORDER BY room_type ASC";
+                reader = cmd.ExecuteReader();
+
+                cboRoomType.Items.Clear();
+                while (reader.Read())
+                {
+                    cboRoomType.Items.Add(reader["room_type"].ToString());
+                }
+                reader.Close();
+                conn.Close();
+
+                if (cboRoomType.Items.Count > 0)
+                {
+                    cboRoomType.SelectedIndex = 0;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+            finally
+            {
+                if (conn.State == ConnectionState.Open)
+                {
+                    conn.Close();
+                }
+            }
+        }
+
+        private void LoadRoomStatuses()
+        {
+            MySqlConnection conn = new MySqlConnection(connString);
+            MySqlCommand cmd = new MySqlCommand();
+            MySqlDataReader reader;
+
+            try
+            {
+                conn.Open();
+                cmd.Connection = conn;
+                cmd.CommandText = "SHOW COLUMNS FROM rooms LIKE 'status'";
+                reader = cmd.ExecuteReader();
+
+                cboStatus.Items.Clear();
+                if (reader.Read())
+                {
+                    string typeDef = reader["Type"].ToString();
+                    if (typeDef.StartsWith("enum(") && typeDef.EndsWith(")"))
+                    {
+                        string inner = typeDef.Substring(5, typeDef.Length - 6);
+                        string[] parts = inner.Split(',');
+                        for (int i = 0; i < parts.Length; i++)
+                        {
+                            string val = parts[i].Trim().Trim('\'');
+                            cboStatus.Items.Add(val);
+                        }
+                    }
+                }
+                reader.Close();
+                conn.Close();
+
+                if (cboStatus.Items.Count > 0)
+                {
+                    cboStatus.SelectedIndex = 0;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+            finally
+            {
+                if (conn.State == ConnectionState.Open)
+                {
+                    conn.Close();
+                }
             }
         }
 
@@ -92,6 +182,28 @@ namespace Patient_Info_and_Billing_System.Admin
             }
         }
 
+        private void ClearRoomFields()
+        {
+            errorProvider1.Clear();
+            selectedRoomID = 0;
+            lblSelectedRoom.Text = "Selected Room: None";
+            txtRoomName.Clear();
+            if (cboRoomType.Items.Count > 0)
+            {
+                cboRoomType.SelectedIndex = 0;
+            }
+            else
+            {
+                cboRoomType.Text = "";
+            }
+            if (cboStatus.Items.Count > 0)
+            {
+                cboStatus.SelectedIndex = 0;
+            }
+            cboDoctor.SelectedIndex = -1;
+            txtRoomName.Focus();
+        }
+
         private void dgvRooms_CellClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0)
@@ -104,6 +216,10 @@ namespace Patient_Info_and_Billing_System.Admin
                 DataGridViewRow objRow = dgvRooms.Rows[e.RowIndex];
                 selectedRoomID = Convert.ToInt32(objRow.Cells["room_id"].Value);
                 lblSelectedRoom.Text = "Selected Room: " + objRow.Cells["room_name"].Value.ToString();
+
+                txtRoomName.Text = objRow.Cells["room_name"].Value.ToString();
+                cboRoomType.Text = objRow.Cells["room_type"].Value.ToString();
+                cboStatus.Text = objRow.Cells["status"].Value.ToString();
 
                 if (objRow.Cells["doctor_id"].Value != DBNull.Value)
                 {
@@ -118,6 +234,226 @@ namespace Patient_Info_and_Billing_System.Admin
             {
                 MessageBox.Show(ex.Message);
             }
+        }
+
+        private void btnAddRoom_Click(object sender, EventArgs e)
+        {
+            errorProvider1.Clear();
+
+            if (txtRoomName.Text.Trim() == "")
+            {
+                errorProvider1.SetError(txtRoomName, "Room Name is required.");
+                txtRoomName.Focus();
+                return;
+            }
+            else
+            {
+                errorProvider1.Clear();
+            }
+
+            if (cboRoomType.Text.Trim() == "")
+            {
+                errorProvider1.SetError(cboRoomType, "Room Type is required.");
+                cboRoomType.Focus();
+                return;
+            }
+            else
+            {
+                errorProvider1.Clear();
+            }
+
+            if (cboStatus.SelectedIndex == -1)
+            {
+                errorProvider1.SetError(cboStatus, "Status is required.");
+                cboStatus.Focus();
+                return;
+            }
+            else
+            {
+                errorProvider1.Clear();
+            }
+
+            DialogResult answer;
+            answer = MessageBox.Show("Do you want to save this room?", "Add Room",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question);
+
+            if (answer == DialogResult.No)
+            {
+                return;
+            }
+
+            MySqlConnection conn = new MySqlConnection(connString);
+            MySqlCommand cmd = new MySqlCommand();
+
+            try
+            {
+                conn.Open();
+                cmd.Connection = conn;
+                cmd.CommandText = "INSERT INTO rooms (room_name, room_type, status) VALUES (@room_name, @room_type, @status)";
+                cmd.Parameters.AddWithValue("@room_name", txtRoomName.Text.Trim());
+                cmd.Parameters.AddWithValue("@room_type", cboRoomType.Text.Trim());
+                cmd.Parameters.AddWithValue("@status", cboStatus.Text);
+                cmd.ExecuteNonQuery();
+                conn.Close();
+
+                MessageBox.Show("Room added successfully.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                LoadRoomTypes();
+                ClearRoomFields();
+                LoadRooms();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+            finally
+            {
+                if (conn.State == ConnectionState.Open)
+                {
+                    conn.Close();
+                }
+            }
+        }
+
+        private void btnUpdateRoom_Click(object sender, EventArgs e)
+        {
+            errorProvider1.Clear();
+
+            if (selectedRoomID == 0)
+            {
+                MessageBox.Show("Please select a room first.", "No Room Selected", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            if (txtRoomName.Text.Trim() == "")
+            {
+                errorProvider1.SetError(txtRoomName, "Room Name is required.");
+                txtRoomName.Focus();
+                return;
+            }
+            else
+            {
+                errorProvider1.Clear();
+            }
+
+            if (cboRoomType.Text.Trim() == "")
+            {
+                errorProvider1.SetError(cboRoomType, "Room Type is required.");
+                cboRoomType.Focus();
+                return;
+            }
+            else
+            {
+                errorProvider1.Clear();
+            }
+
+            if (cboStatus.SelectedIndex == -1)
+            {
+                errorProvider1.SetError(cboStatus, "Status is required.");
+                cboStatus.Focus();
+                return;
+            }
+            else
+            {
+                errorProvider1.Clear();
+            }
+
+            DialogResult answer;
+            answer = MessageBox.Show("Do you want to update this room?", "Update Room",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question);
+
+            if (answer == DialogResult.No)
+            {
+                return;
+            }
+
+            MySqlConnection conn = new MySqlConnection(connString);
+            MySqlCommand cmd = new MySqlCommand();
+
+            try
+            {
+                conn.Open();
+                cmd.Connection = conn;
+                cmd.CommandText = "UPDATE rooms SET room_name = @room_name, room_type = @room_type, status = @status WHERE room_id = @room_id";
+                cmd.Parameters.AddWithValue("@room_name", txtRoomName.Text.Trim());
+                cmd.Parameters.AddWithValue("@room_type", cboRoomType.Text.Trim());
+                cmd.Parameters.AddWithValue("@status", cboStatus.Text);
+                cmd.Parameters.AddWithValue("@room_id", selectedRoomID);
+                cmd.ExecuteNonQuery();
+                conn.Close();
+
+                MessageBox.Show("Room updated successfully.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                LoadRoomTypes();
+                ClearRoomFields();
+                LoadRooms();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+            finally
+            {
+                if (conn.State == ConnectionState.Open)
+                {
+                    conn.Close();
+                }
+            }
+        }
+
+        private void btnDeleteRoom_Click(object sender, EventArgs e)
+        {
+            errorProvider1.Clear();
+
+            if (selectedRoomID == 0)
+            {
+                MessageBox.Show("Please select a room first.", "No Room Selected", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            DialogResult answer;
+            answer = MessageBox.Show("Do you want to delete this room?", "Delete Room",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question);
+
+            if (answer == DialogResult.No)
+            {
+                return;
+            }
+
+            MySqlConnection conn = new MySqlConnection(connString);
+            MySqlCommand cmd = new MySqlCommand();
+
+            try
+            {
+                conn.Open();
+                cmd.Connection = conn;
+                cmd.CommandText = "DELETE FROM rooms WHERE room_id = @room_id";
+                cmd.Parameters.AddWithValue("@room_id", selectedRoomID);
+                cmd.ExecuteNonQuery();
+                conn.Close();
+
+                MessageBox.Show("Room deleted successfully.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                LoadRoomTypes();
+                ClearRoomFields();
+                LoadRooms();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+            finally
+            {
+                if (conn.State == ConnectionState.Open)
+                {
+                    conn.Close();
+                }
+            }
+        }
+
+        private void btnClearRoom_Click(object sender, EventArgs e)
+        {
+            ClearRoomFields();
         }
 
         private void btnAssignDoctor_Click(object sender, EventArgs e)
@@ -214,6 +550,16 @@ namespace Patient_Info_and_Billing_System.Admin
             {
                 MessageBox.Show(ex.Message);
             }
+        }
+
+        private void lblTitle_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label1_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

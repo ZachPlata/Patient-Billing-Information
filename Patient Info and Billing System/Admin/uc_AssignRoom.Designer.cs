@@ -30,7 +30,6 @@ namespace Patient_Info_and_Billing_System.Admin
         {
             components = new System.ComponentModel.Container();
             errorProvider1 = new ErrorProvider(components);
-            lblTitle = new Label();
             dgvAppointments = new DataGridView();
             lblSelected = new Label();
             lblRoom = new Label();
@@ -38,39 +37,20 @@ namespace Patient_Info_and_Billing_System.Admin
             btnSelectRoom = new Button();
             btnAssign = new Button();
             btnRefresh = new Button();
+            panelHeader = new Panel();
+            lblBreadcrumb1 = new Label();
+            lblBreadcrumb2 = new Label();
+            lblActiveBadge = new Label();
+            lblTitleIcon = new Label();
+            label1 = new Label();
             ((System.ComponentModel.ISupportInitialize)errorProvider1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dgvAppointments).BeginInit();
+            panelHeader.SuspendLayout();
             SuspendLayout();
             // 
             // errorProvider1
             // 
             errorProvider1.ContainerControl = this;
-            // 
-            // lblTitle
-            // 
-            lblTitle.AutoSize = true;
-            lblTitle.Font = new Font("Segoe UI", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblTitle.ForeColor = Color.FromArgb(15, 23, 42);
-            lblTitle.Location = new Point(24, 20);
-            lblTitle.Name = "lblTitle";
-            lblTitle.Size = new Size(276, 25);
-            lblTitle.TabIndex = 0;
-            lblTitle.Text = "Assign Room to Appointment";
-            // 
-            // btnRefresh
-            // 
-            btnRefresh.BackColor = Color.FromArgb(100, 116, 139);
-            btnRefresh.FlatAppearance.BorderSize = 0;
-            btnRefresh.FlatStyle = FlatStyle.Flat;
-            btnRefresh.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnRefresh.ForeColor = Color.White;
-            btnRefresh.Location = new Point(784, 18);
-            btnRefresh.Name = "btnRefresh";
-            btnRefresh.Size = new Size(110, 30);
-            btnRefresh.TabIndex = 1;
-            btnRefresh.Text = "Refresh";
-            btnRefresh.UseVisualStyleBackColor = false;
-            btnRefresh.Click += btnRefresh_Click;
             // 
             // dgvAppointments
             // 
@@ -78,34 +58,34 @@ namespace Patient_Info_and_Billing_System.Admin
             dgvAppointments.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvAppointments.BackgroundColor = Color.White;
             dgvAppointments.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvAppointments.Location = new Point(24, 60);
+            dgvAppointments.Location = new Point(24, 80);
             dgvAppointments.MultiSelect = false;
             dgvAppointments.Name = "dgvAppointments";
             dgvAppointments.ReadOnly = true;
             dgvAppointments.RowHeadersVisible = false;
             dgvAppointments.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvAppointments.Size = new Size(870, 340);
+            dgvAppointments.Size = new Size(1543, 591);
             dgvAppointments.TabIndex = 2;
             dgvAppointments.CellClick += dgvAppointments_CellClick;
             // 
             // lblSelected
             // 
             lblSelected.AutoSize = true;
-            lblSelected.Font = new Font("Segoe UI Semibold", 10.5F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblSelected.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold);
             lblSelected.ForeColor = Color.FromArgb(15, 23, 42);
-            lblSelected.Location = new Point(24, 418);
+            lblSelected.Location = new Point(24, 688);
             lblSelected.Name = "lblSelected";
-            lblSelected.Size = new Size(115, 19);
+            lblSelected.Size = new Size(113, 20);
             lblSelected.TabIndex = 3;
             lblSelected.Text = "Selected: None";
             // 
             // lblRoom
             // 
             lblRoom.AutoSize = true;
-            lblRoom.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblRoom.Location = new Point(24, 458);
+            lblRoom.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold);
+            lblRoom.Location = new Point(24, 728);
             lblRoom.Name = "lblRoom";
-            lblRoom.Size = new Size(49, 17);
+            lblRoom.Size = new Size(55, 20);
             lblRoom.TabIndex = 4;
             lblRoom.Text = "Room:";
             // 
@@ -113,11 +93,11 @@ namespace Patient_Info_and_Billing_System.Admin
             // 
             cboRoom.DisplayMember = "room_display";
             cboRoom.DropDownStyle = ComboBoxStyle.DropDownList;
-            cboRoom.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            cboRoom.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold);
             cboRoom.FormattingEnabled = true;
-            cboRoom.Location = new Point(84, 454);
+            cboRoom.Location = new Point(84, 724);
             cboRoom.Name = "cboRoom";
-            cboRoom.Size = new Size(300, 25);
+            cboRoom.Size = new Size(300, 28);
             cboRoom.TabIndex = 5;
             cboRoom.ValueMember = "room_id";
             // 
@@ -126,9 +106,9 @@ namespace Patient_Info_and_Billing_System.Admin
             btnSelectRoom.BackColor = Color.FromArgb(14, 116, 144);
             btnSelectRoom.FlatAppearance.BorderSize = 0;
             btnSelectRoom.FlatStyle = FlatStyle.Flat;
-            btnSelectRoom.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnSelectRoom.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold);
             btnSelectRoom.ForeColor = Color.White;
-            btnSelectRoom.Location = new Point(400, 452);
+            btnSelectRoom.Location = new Point(400, 722);
             btnSelectRoom.Name = "btnSelectRoom";
             btnSelectRoom.Size = new Size(150, 30);
             btnSelectRoom.TabIndex = 6;
@@ -141,9 +121,9 @@ namespace Patient_Info_and_Billing_System.Admin
             btnAssign.BackColor = Color.FromArgb(37, 99, 235);
             btnAssign.FlatAppearance.BorderSize = 0;
             btnAssign.FlatStyle = FlatStyle.Flat;
-            btnAssign.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnAssign.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold);
             btnAssign.ForeColor = Color.White;
-            btnAssign.Location = new Point(564, 452);
+            btnAssign.Location = new Point(564, 722);
             btnAssign.Name = "btnAssign";
             btnAssign.Size = new Size(140, 30);
             btnAssign.TabIndex = 7;
@@ -151,24 +131,109 @@ namespace Patient_Info_and_Billing_System.Admin
             btnAssign.UseVisualStyleBackColor = false;
             btnAssign.Click += btnAssign_Click;
             // 
+            // btnRefresh
+            // 
+            btnRefresh.BackColor = Color.FromArgb(100, 116, 139);
+            btnRefresh.FlatAppearance.BorderSize = 0;
+            btnRefresh.FlatStyle = FlatStyle.Flat;
+            btnRefresh.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnRefresh.ForeColor = Color.White;
+            btnRefresh.Location = new Point(1421, 21);
+            btnRefresh.Name = "btnRefresh";
+            btnRefresh.Size = new Size(110, 30);
+            btnRefresh.TabIndex = 1;
+            btnRefresh.Text = "Refresh";
+            btnRefresh.UseVisualStyleBackColor = false;
+            btnRefresh.Click += btnRefresh_Click;
+            // 
+            // panelHeader
+            // 
+            panelHeader.BackColor = Color.FromArgb(248, 250, 252);
+            panelHeader.Controls.Add(lblBreadcrumb1);
+            panelHeader.Controls.Add(lblBreadcrumb2);
+            panelHeader.Controls.Add(lblActiveBadge);
+            panelHeader.Controls.Add(lblTitleIcon);
+            panelHeader.Controls.Add(label1);
+            panelHeader.Controls.Add(btnRefresh);
+            panelHeader.Location = new Point(21, 3);
+            panelHeader.Name = "panelHeader";
+            panelHeader.Size = new Size(1543, 62);
+            panelHeader.TabIndex = 15;
+            // 
+            // lblBreadcrumb1
+            // 
+            lblBreadcrumb1.AutoSize = true;
+            lblBreadcrumb1.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblBreadcrumb1.ForeColor = Color.FromArgb(100, 116, 139);
+            lblBreadcrumb1.Location = new Point(0, 2);
+            lblBreadcrumb1.Name = "lblBreadcrumb1";
+            lblBreadcrumb1.Size = new Size(163, 15);
+            lblBreadcrumb1.TabIndex = 0;
+            lblBreadcrumb1.Text = "Administrative Workspaces   ›";
+            // 
+            // lblBreadcrumb2
+            // 
+            lblBreadcrumb2.AutoSize = true;
+            lblBreadcrumb2.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblBreadcrumb2.ForeColor = Color.FromArgb(37, 99, 235);
+            lblBreadcrumb2.Location = new Point(170, 2);
+            lblBreadcrumb2.Name = "lblBreadcrumb2";
+            lblBreadcrumb2.Size = new Size(132, 15);
+            lblBreadcrumb2.TabIndex = 1;
+            lblBreadcrumb2.Text = "Room to Appointment";
+            // 
+            // lblActiveBadge
+            // 
+            lblActiveBadge.BackColor = Color.FromArgb(219, 234, 254);
+            lblActiveBadge.Font = new Font("Segoe UI", 7.5F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblActiveBadge.ForeColor = Color.FromArgb(37, 99, 235);
+            lblActiveBadge.Location = new Point(333, 2);
+            lblActiveBadge.Name = "lblActiveBadge";
+            lblActiveBadge.Size = new Size(92, 18);
+            lblActiveBadge.TabIndex = 2;
+            lblActiveBadge.Text = "Active Module";
+            lblActiveBadge.TextAlign = ContentAlignment.MiddleCenter;
+            // 
+            // lblTitleIcon
+            // 
+            lblTitleIcon.Font = new Font("Segoe UI", 15F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblTitleIcon.ForeColor = Color.FromArgb(37, 99, 235);
+            lblTitleIcon.Location = new Point(3, 23);
+            lblTitleIcon.Name = "lblTitleIcon";
+            lblTitleIcon.Size = new Size(26, 32);
+            lblTitleIcon.TabIndex = 3;
+            lblTitleIcon.Text = "≋";
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Font = new Font("Segoe UI", 15F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label1.ForeColor = Color.FromArgb(15, 23, 42);
+            label1.Location = new Point(25, 23);
+            label1.Name = "label1";
+            label1.Size = new Size(350, 28);
+            label1.TabIndex = 4;
+            label1.Text = "Clinic Assign Room to Appointment";
+            // 
             // uc_AssignRoom
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.FromArgb(241, 245, 249);
+            BackColor = Color.FromArgb(248, 250, 252);
+            Controls.Add(panelHeader);
             Controls.Add(btnAssign);
             Controls.Add(btnSelectRoom);
             Controls.Add(cboRoom);
             Controls.Add(lblRoom);
             Controls.Add(lblSelected);
             Controls.Add(dgvAppointments);
-            Controls.Add(btnRefresh);
-            Controls.Add(lblTitle);
             Name = "uc_AssignRoom";
-            Size = new Size(920, 520);
+            Size = new Size(1585, 860);
             Load += uc_AssignRoom_Load;
             ((System.ComponentModel.ISupportInitialize)errorProvider1).EndInit();
             ((System.ComponentModel.ISupportInitialize)dgvAppointments).EndInit();
+            panelHeader.ResumeLayout(false);
+            panelHeader.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -176,7 +241,6 @@ namespace Patient_Info_and_Billing_System.Admin
         #endregion
 
         private ErrorProvider errorProvider1;
-        private Label lblTitle;
         private Button btnRefresh;
         private DataGridView dgvAppointments;
         private Label lblSelected;
@@ -184,5 +248,11 @@ namespace Patient_Info_and_Billing_System.Admin
         private ComboBox cboRoom;
         private Button btnSelectRoom;
         private Button btnAssign;
+        private Panel panelHeader;
+        private Label lblBreadcrumb1;
+        private Label lblBreadcrumb2;
+        private Label lblActiveBadge;
+        private Label lblTitleIcon;
+        private Label label1;
     }
 }
