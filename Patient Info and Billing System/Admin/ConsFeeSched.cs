@@ -207,7 +207,7 @@ namespace Patient_Info_and_Billing_System.Admin
         {
             errorProvider1.Clear();
 
-            if (cmbDoctor.SelectedIndex < 0)
+            if (cmbDoctor.SelectedIndex == -1)
             {
                 errorProvider1.SetError(cmbDoctor, "Please select an Attending Physician.");
                 cmbDoctor.Focus();
@@ -486,6 +486,11 @@ namespace Patient_Info_and_Billing_System.Admin
                 conn.Close();
 
                 lblShowingEntries.Text = "Showing " + dgvFeeSchedules.Rows.Count + " entries";
+
+                if (dgvFeeSchedules.Rows.Count == 0)
+                {
+                    MessageBox.Show("No Record Found");
+                }
             }
             catch (Exception ex)
             {

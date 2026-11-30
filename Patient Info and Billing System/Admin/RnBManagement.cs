@@ -174,13 +174,13 @@ namespace Patient_Info_and_Billing_System.Admin
             if (cmbRoomType.SelectedIndex == -1)
             {
                 errorProvider1.SetError(cmbRoomType, "Room Type is required.");
-                cmbRoomType.Focus()
+                cmbRoomType.Focus();
                 return;
             }
             else
-            (
+            {
                 errorProvider1.Clear();
-            )
+            }
 
             if (cmbStatus.SelectedIndex == -1)
             {
@@ -285,6 +285,28 @@ namespace Patient_Info_and_Billing_System.Admin
             {
                 errorProvider1.SetError(txtDailyRate, "Please enter a valid Daily Rate.");
                 txtDailyRate.Focus();
+                return;
+            }
+            else
+            {
+                errorProvider1.Clear();
+            }
+
+            if (cmbRoomType.SelectedIndex == -1)
+            {
+                errorProvider1.SetError(cmbRoomType, "Room Type is required.");
+                cmbRoomType.Focus();
+                return;
+            }
+            else
+            {
+                errorProvider1.Clear();
+            }
+
+            if (cmbStatus.SelectedIndex == -1)
+            {
+                errorProvider1.SetError(cmbStatus, "Status is required.");
+                cmbStatus.Focus();
                 return;
             }
             else
@@ -401,11 +423,6 @@ namespace Patient_Info_and_Billing_System.Admin
             clearFields();
         }
 
-        if (dgvRooms.Rows.Count == 0)
-        {
-            MessageBox.Show("No Records Found");
-        }
-
         private void btnRefresh_Click(object sender, EventArgs e)
         {
             txtSearch.Clear();
@@ -438,6 +455,11 @@ namespace Patient_Info_and_Billing_System.Admin
                 conn.Close();
 
                 lblShowingEntries.Text = "Showing: " + dgvRooms.Rows.Count + " entries";
+
+                if (dgvRooms.Rows.Count == 0)
+                {
+                    MessageBox.Show("No Record Found");
+                }
             }
             catch (Exception ex)
             {

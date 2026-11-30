@@ -149,7 +149,7 @@ namespace Patient_Info_and_Billing_System.Admin
                 errorProvider1.Clear();
             }
 
-            if (cmbDepartment.Text.Trim() == "")
+            if (cmbDepartment.SelectedIndex == -1)
             {
                 errorProvider1.SetError(cmbDepartment, "Department is required.");
                 cmbDepartment.Focus();
@@ -176,6 +176,17 @@ namespace Patient_Info_and_Billing_System.Admin
             {
                 errorProvider1.SetError(txtTurnaround, "Turnaround Time is required.");
                 txtTurnaround.Focus();
+                return;
+            }
+            else
+            {
+                errorProvider1.Clear();
+            }
+
+            if (cmbStatus.SelectedIndex == -1)
+            {
+                errorProvider1.SetError(cmbStatus, "Status is required.");
+                cmbStatus.Focus();
                 return;
             }
             else
@@ -259,7 +270,7 @@ namespace Patient_Info_and_Billing_System.Admin
                 errorProvider1.Clear();
             }
 
-            if (cmbDepartment.Text.Trim() == "")
+            if (cmbDepartment.SelectedIndex == -1)
             {
                 errorProvider1.SetError(cmbDepartment, "Department is required.");
                 cmbDepartment.Focus();
@@ -286,6 +297,17 @@ namespace Patient_Info_and_Billing_System.Admin
             {
                 errorProvider1.SetError(txtTurnaround, "Turnaround Time is required.");
                 txtTurnaround.Focus();
+                return;
+            }
+            else
+            {
+                errorProvider1.Clear();
+            }
+
+            if (cmbStatus.SelectedIndex == -1)
+            {
+                errorProvider1.SetError(cmbStatus, "Status is required.");
+                cmbStatus.Focus();
                 return;
             }
             else
@@ -434,6 +456,11 @@ namespace Patient_Info_and_Billing_System.Admin
                 conn.Close();
 
                 lblShowingEntries.Text = "Showing: " + dgvLabTests.Rows.Count + " entries";
+
+                if (dgvLabTests.Rows.Count == 0)
+                {
+                    MessageBox.Show("No Record Found");
+                }
             }
             catch (Exception ex)
             {

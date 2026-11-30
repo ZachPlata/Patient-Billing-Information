@@ -195,6 +195,17 @@ namespace Patient_Info_and_Billing_System.Admin
                 errorProvider1.Clear();
             }
 
+            if (cmbStatus.SelectedIndex == -1)
+            {
+                errorProvider1.SetError(cmbStatus, "Status is required.");
+                cmbStatus.Focus();
+                return;
+            }
+            else
+            {
+                errorProvider1.Clear();
+            }
+
             DialogResult answer;
             answer = MessageBox.Show("Do you want to save records?", "Saving Records",
                 MessageBoxButtons.YesNo,
@@ -311,6 +322,17 @@ namespace Patient_Info_and_Billing_System.Admin
             {
                 errorProvider1.SetError(txtStockQty, "Please enter a valid non-negative Stock Quantity.");
                 txtStockQty.Focus();
+                return;
+            }
+            else
+            {
+                errorProvider1.Clear();
+            }
+
+            if (cmbStatus.SelectedIndex == -1)
+            {
+                errorProvider1.SetError(cmbStatus, "Status is required.");
+                cmbStatus.Focus();
                 return;
             }
             else
@@ -460,6 +482,11 @@ namespace Patient_Info_and_Billing_System.Admin
                 conn.Close();
 
                 lblShowingEntries.Text = "Showing " + dgvMedicines.Rows.Count + " entries";
+
+                if (dgvMedicines.Rows.Count == 0)
+                {
+                    MessageBox.Show("No Record Found");
+                }
             }
             catch (Exception ex)
             {

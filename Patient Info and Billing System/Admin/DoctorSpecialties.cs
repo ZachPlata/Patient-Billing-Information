@@ -132,6 +132,17 @@ namespace Patient_Info_and_Billing_System.Admin
                 errorProvider1.Clear();
             }
 
+            if (cmbStatus.SelectedIndex == -1)
+            {
+                errorProvider1.SetError(cmbStatus, "Status is required.");
+                cmbStatus.Focus();
+                return;
+            }
+            else
+            {
+                errorProvider1.Clear();
+            }
+
             DialogResult answer;
             answer = MessageBox.Show("Do you want to save records?", "Saving Records",
                 MessageBoxButtons.YesNo,
@@ -198,6 +209,17 @@ namespace Patient_Info_and_Billing_System.Admin
             {
                 errorProvider1.SetError(txtSpecialtyName, "Specialty Name is required.");
                 txtSpecialtyName.Focus();
+                return;
+            }
+            else
+            {
+                errorProvider1.Clear();
+            }
+
+            if (cmbStatus.SelectedIndex == -1)
+            {
+                errorProvider1.SetError(cmbStatus, "Status is required.");
+                cmbStatus.Focus();
                 return;
             }
             else
@@ -344,6 +366,11 @@ namespace Patient_Info_and_Billing_System.Admin
                 conn.Close();
 
                 lblShowingEntries.Text = "Showing " + dgvSpecialties.Rows.Count + " entries";
+
+                if (dgvSpecialties.Rows.Count == 0)
+                {
+                    MessageBox.Show("No Record Found");
+                }
             }
             catch (Exception ex)
             {
