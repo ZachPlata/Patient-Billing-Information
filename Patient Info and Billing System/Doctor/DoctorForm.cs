@@ -19,19 +19,12 @@ namespace Patient_Info_and_Billing_System.Doctor
         public DoctorForm()
         {
             InitializeComponent();
-            DrDashboard frm = new DrDashboard();
-            panelContent.Controls.Clear();
-            panelContent.Controls.Add(frm);
-            frm.Show();
-
-            ActiveButton(btnDrDashboard);
-
-
         }
 
         private void Doctor_Load(object sender, EventArgs e)
         {
-
+            // Load dashboard after currentDoctorID has been set by SignIn
+            ShowDashboard();
         }
 
         private void panel2_Paint(object sender, PaintEventArgs e)
@@ -39,33 +32,53 @@ namespace Patient_Info_and_Billing_System.Doctor
 
         }
 
-        private void button1_Click(object sender, EventArgs e)
+        private void ShowDashboard()
         {
-            DrDashboard dashboard = new DrDashboard();
+            uc_DrDashboard dashboard = new uc_DrDashboard();
+            dashboard.currentDoctorID = currentDoctorID;
+            dashboard.currentDoctorName = currentDoctorName;
             dashboard.Dock = DockStyle.Fill;
+
+            // Wire: double-clicking a row on the dashboard opens Health Checkup
+            dashboard.OnOpenCheckup = (patientId, appointmentId) =>
+            {
+                OpenHealthCheckup(appointmentId);
+            };
+
             panelContent.Controls.Clear();
             panelContent.Controls.Add(dashboard);
+            ActiveButton(btnDrDashboard);
+        }
 
-            ActiveButton((Button)sender);
+        private void button1_Click(object sender, EventArgs e)
+        {
+            ShowDashboard();
         }
 
         private void button2_Click(object sender, EventArgs e)
         {
-            PatientForm patientform = new PatientForm();
+            uc_PatientRecords patientform = new uc_PatientRecords();
             patientform.Dock = DockStyle.Fill;
             panelContent.Controls.Clear();
             panelContent.Controls.Add(patientform);
 
             ActiveButton((Button)sender);
-
         }
 
-        public void OpenHealthCheckup()
+        public void OpenHealthCheckup(int preSelectAppointmentId = 0)
         {
-            DocHealthCheckUp doccheckupform = new DocHealthCheckUp();
+            uc_DocHealthCheckUp doccheckupform = new uc_DocHealthCheckUp();
             doccheckupform.currentDoctorID = currentDoctorID;
             doccheckupform.currentDoctorName = currentDoctorName;
+            doccheckupform.PreSelectAppointmentId = preSelectAppointmentId;
             doccheckupform.Dock = DockStyle.Fill;
+
+            // When a checkup is saved, go back to dashboard so counts refresh
+            doccheckupform.OnCheckupSaved = () =>
+            {
+                ShowDashboard();
+            };
+
             panelContent.Controls.Clear();
             panelContent.Controls.Add(doccheckupform);
             ActiveButton(btnHlthCheckup);

@@ -42,12 +42,8 @@ namespace Patient_Info_and_Billing_System.Admin
             this.Load += admin_dashboard_Load;
             textBox1.TextChanged += textBox1_TextChanged;
             comboBox1.SelectedIndexChanged += comboBox1_SelectedIndexChanged;
-            button2.Click += button2_Click;
-
-            button3.Click += button3_Click;
 
             button5.Click += button5_Click;
-            SetupTopButtonHover();
         }
 
         void SetupTopButtonHover()

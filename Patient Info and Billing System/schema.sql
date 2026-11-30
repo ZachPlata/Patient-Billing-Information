@@ -1,8 +1,6 @@
 SET FOREIGN_KEY_CHECKS = 0;
 
--- --------------------------------------------------------
--- 1. USER MANAGEMENT
--- --------------------------------------------------------
+/*User Management*/
 
 CREATE TABLE IF NOT EXISTS `Users` (
   `user_id` INT NOT NULL AUTO_INCREMENT,
@@ -21,9 +19,7 @@ CREATE TABLE IF NOT EXISTS `Users` (
   UNIQUE KEY `uq_users_email` (`email`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- --------------------------------------------------------
--- 2. MASTER CLINIC SETUPS
--- --------------------------------------------------------
+/* Master Clinic Setups*/
 
 CREATE TABLE IF NOT EXISTS `RoomsBeds` (
   `bed_id` VARCHAR(20) NOT NULL,
@@ -77,9 +73,7 @@ CREATE TABLE IF NOT EXISTS `DoctorFeeSchedules` (
   CONSTRAINT `fk_doctor_fee_user` FOREIGN KEY (`doctor_id`) REFERENCES `Users` (`user_id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- --------------------------------------------------------
--- 3. PATIENTS & ADMISSIONS
--- --------------------------------------------------------
+/* Patient Management and Admissions*/
 
 CREATE TABLE IF NOT EXISTS `Patients` (
   `patient_id` VARCHAR(20) NOT NULL,
@@ -92,6 +86,8 @@ CREATE TABLE IF NOT EXISTS `Patients` (
   `emergency_contact_phone` VARCHAR(30) DEFAULT NULL,
   `blood_type` ENUM('A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-') DEFAULT NULL,
   `allergies` VARCHAR(500) NOT NULL DEFAULT 'None known',
+  `medical_history` TEXT DEFAULT NULL,
+  `current_medications` TEXT DEFAULT NULL,
   `current_status` ENUM('Outpatient', 'Admitted', 'Discharged') NOT NULL DEFAULT 'Outpatient',
   `assigned_doctor_id` INT DEFAULT NULL,
   `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -154,9 +150,7 @@ CREATE TABLE IF NOT EXISTS `Admissions` (
   CONSTRAINT `fk_admissions_nurse` FOREIGN KEY (`admitted_by_nurse_id`) REFERENCES `Users` (`user_id`) ON DELETE RESTRICT ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- --------------------------------------------------------
--- 4. CLINICAL OBSERVATIONS & CONSULTATIONS
--- --------------------------------------------------------
+/* Clinical Records, Consultations, and Observations*/
 
 CREATE TABLE IF NOT EXISTS `PatientVitalsHistory` (
   `vital_id` INT NOT NULL AUTO_INCREMENT,
@@ -250,9 +244,7 @@ CREATE TABLE IF NOT EXISTS `LabRequestItems` (
   CONSTRAINT `fk_lab_requests_test` FOREIGN KEY (`test_code`) REFERENCES `LabTestCatalog` (`test_code`) ON DELETE RESTRICT ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- --------------------------------------------------------
--- 5. BILLING & FINANCIALS
--- --------------------------------------------------------
+/* Billing and Financial Records*/
 
 CREATE TABLE IF NOT EXISTS `BillingRecords` (
   `bill_id` VARCHAR(30) NOT NULL,
@@ -307,9 +299,7 @@ CREATE TABLE IF NOT EXISTS `PaymentRecords` (
   CONSTRAINT `fk_payments_cashier` FOREIGN KEY (`cashier_user_id`) REFERENCES `Users` (`user_id`) ON DELETE RESTRICT ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- --------------------------------------------------------
--- 6. AUDIT & LOGS
--- --------------------------------------------------------
+/* Audit and Logs */
 
 CREATE TABLE IF NOT EXISTS `StaffLoginLogs` (
   `log_id` INT NOT NULL AUTO_INCREMENT,

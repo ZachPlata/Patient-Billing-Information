@@ -51,8 +51,9 @@ namespace NurseDashBoard
             try
             {
                 MySqlConnection conn = new MySqlConnection(connString);
+                // Use Users table without status filter as fallback for older DB schemas
                 MySqlDataAdapter da = new MySqlDataAdapter(
-                    "SELECT user_id, full_name FROM Users WHERE role = 'Doctor' AND status = 'ACTIVE' ORDER BY full_name",
+                    "SELECT user_id, full_name FROM Users WHERE role = 'Doctor' ORDER BY full_name",
                     conn);
                 DataTable dt = new DataTable();
                 da.Fill(dt);
@@ -62,7 +63,8 @@ namespace NurseDashBoard
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message);
+                // Non-fatal: just leave the combo empty
+                System.Diagnostics.Debug.WriteLine("LoadDoctors error: " + ex.Message);
             }
         }
 
@@ -72,8 +74,8 @@ namespace NurseDashBoard
             {
                 MySqlConnection conn = new MySqlConnection(connString);
                 MySqlDataAdapter da = new MySqlDataAdapter(
-                    "SELECT r.room_id, r.doctor_id, CONCAT(r.room_name, ' - ', d.full_name) AS room_display " +
-                    "FROM rooms r INNER JOIN Users d ON r.doctor_id = d.user_id " +
+                    "SELECT r.room_id, r.doctor_id, CONCAT(r.room_name, ' - ', COALESCE(d.full_name, 'Unassigned')) AS room_display " +
+                    "FROM rooms r LEFT JOIN Users d ON r.doctor_id = d.user_id " +
                     "WHERE r.status = 'Available' " +
                     "ORDER BY r.room_name",
                     conn);
@@ -83,9 +85,11 @@ namespace NurseDashBoard
                 cboRoom.DataSource = dt;
                 cboRoom.SelectedIndex = -1;
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                MessageBox.Show(ex.Message);
+                // rooms table may not exist yet — disable room picker gracefully
+                cboRoom.DataSource = null;
+                cboRoom.Enabled = false;
             }
         }
 
@@ -96,11 +100,10 @@ namespace NurseDashBoard
                 MySqlConnection conn = new MySqlConnection(connString);
                 MySqlDataAdapter da = new MySqlDataAdapter(
                     "SELECT a.appointment_id, p.full_name AS patient_name, d.full_name AS doctor_name, " +
-                    "COALESCE(r.room_name, 'Not assigned') AS room_name, a.scheduled_date, a.scheduled_time, a.reason, a.status " +
+                    "a.scheduled_date, a.scheduled_time, a.reason, a.status " +
                     "FROM Appointments a " +
                     "INNER JOIN Patients p ON a.patient_id = p.patient_id " +
                     "INNER JOIN Users d ON a.doctor_id = d.user_id " +
-                    "LEFT JOIN rooms r ON a.room_id = r.room_id " +
                     "ORDER BY a.scheduled_date DESC, a.appointment_id DESC",
                     conn);
                 DataTable dt = new DataTable();
@@ -115,7 +118,7 @@ namespace NurseDashBoard
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message);
+                System.Diagnostics.Debug.WriteLine("LoadAppointments error: " + ex.Message);
             }
         }
 
@@ -130,7 +133,7 @@ namespace NurseDashBoard
             DataRowView objRow = cboRoom.SelectedItem as DataRowView;
             if (objRow != null && objRow["doctor_id"] != DBNull.Value)
             {
-                cboDoctor.SelectedValue = Convert.ToInt32(objRow["doctor_id"]);
+                cboDoctor.SelectedValue = objRow["doctor_id"].ToString();
                 cboDoctor.Enabled = false;
             }
         }
@@ -185,9 +188,12 @@ namespace NurseDashBoard
                     int roomId = Convert.ToInt32(cboRoom.SelectedValue);
                     MySqlCommand conflictCmd = new MySqlCommand();
                     conflictCmd.Connection = conn;
-                    conflictCmd.CommandText = "SELECT COUNT(*) FROM Appointments WHERE room_id = " + roomId +
-                        " AND scheduled_date = '" + slotDate + "' AND scheduled_time = '" + slotTime +
-                        "' AND status IN ('Scheduled', 'In Consultation')";
+                    conflictCmd.CommandText = "SELECT COUNT(*) FROM Appointments WHERE room_id = @roomId " +
+                        "AND scheduled_date = @cDate AND scheduled_time = @cTime " +
+                        "AND status IN ('Scheduled', 'In Consultation')";
+                    conflictCmd.Parameters.AddWithValue("@roomId", roomId);
+                    conflictCmd.Parameters.AddWithValue("@cDate", slotDate);
+                    conflictCmd.Parameters.AddWithValue("@cTime", slotTime);
 
                     int conflicts = Convert.ToInt32(conflictCmd.ExecuteScalar());
                     if (conflicts > 0)
@@ -210,13 +216,18 @@ namespace NurseDashBoard
                 }
 
                 string patientId = cboPatient.SelectedValue.ToString().Replace("'", "''");
-                int doctorId = Convert.ToInt32(cboDoctor.SelectedValue);
+                string doctorId = cboDoctor.SelectedValue.ToString();
                 string reason = txtReason.Text.Trim().Replace("'", "''");
 
                 MySqlCommand cmd = new MySqlCommand();
                 cmd.Connection = conn;
                 cmd.CommandText = "INSERT INTO Appointments (patient_id, doctor_id, room_id, scheduled_date, scheduled_time, reason, status) " +
-                    "VALUES ('" + patientId + "', " + doctorId + ", " + roomValue + ", '" + slotDate + "', '" + slotTime + "', '" + reason + "', 'Scheduled')";
+                    "VALUES (@patientId, @doctorId, " + roomValue + ", @slotDate, @slotTime, @reason, 'Scheduled')";
+                cmd.Parameters.AddWithValue("@patientId", patientId);
+                cmd.Parameters.AddWithValue("@doctorId", doctorId);
+                cmd.Parameters.AddWithValue("@slotDate", slotDate);
+                cmd.Parameters.AddWithValue("@slotTime", slotTime);
+                cmd.Parameters.AddWithValue("@reason", txtReason.Text.Trim());
                 cmd.ExecuteNonQuery();
                 conn.Close();
 

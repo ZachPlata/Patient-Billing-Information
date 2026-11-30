@@ -10,14 +10,46 @@ using System.Windows.Forms;
 
 namespace Patient_Info_and_Billing_System.Doctor
 {
-    public partial class PatientForm : UserControl
+    public partial class uc_PatientRecords : UserControl
     {
         string connstring = "server=localhost; database=metro_care_db; uid=root";
 
-        public PatientForm()
+        public uc_PatientRecords()
         {
             InitializeComponent();
+            loadDoctors();
             loaddata();
+        }
+
+        void loadDoctors()
+        {
+            MySqlConnection conn = new MySqlConnection(connstring);
+            try
+            {
+                conn.Open();
+                MySqlDataAdapter da = new MySqlDataAdapter(
+                    "SELECT user_id, full_name FROM Users WHERE role = 'Doctor' AND status = 'ACTIVE' ORDER BY full_name ASC",
+                    conn);
+                DataTable dt = new DataTable();
+                da.Fill(dt);
+
+                cboAssignedDoctor.DataSource = dt;
+                cboAssignedDoctor.DisplayMember = "full_name";
+                cboAssignedDoctor.ValueMember = "user_id";
+                cboAssignedDoctor.SelectedIndex = -1;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error loading doctors: " + ex.Message, "Database Error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                if (conn.State == ConnectionState.Open)
+                {
+                    conn.Close();
+                }
+            }
         }
 
         void loaddata()
@@ -70,6 +102,7 @@ namespace Patient_Info_and_Billing_System.Doctor
 
         void clearFields()
         {
+            errorProvider1.Clear();
             textBox5.Clear();
             fullnameTxtbox.Clear();
             birthdayTxtbox.Clear();
@@ -84,6 +117,9 @@ namespace Patient_Info_and_Billing_System.Doctor
             allergiesTxtbox.Clear();
             currentmedTxtbox.Clear();
             medhistoryTxtbox.Clear();
+            cboAssignedDoctor.SelectedIndex = -1;
+            txtScheduleVisit.Clear();
+            txtAdmissionRecord.Clear();
             patrecordDataGridView.Rows.Clear();
         }
 
@@ -93,6 +129,8 @@ namespace Patient_Info_and_Billing_System.Doctor
             {
                 return;
             }
+
+            errorProvider1.Clear();
 
             object cellValue = patrecordDataGridView.Rows[e.RowIndex].Cells[0].Value;
             if (cellValue == null)
@@ -117,6 +155,9 @@ namespace Patient_Info_and_Billing_System.Doctor
                 cmd.Connection = conn;
                 rd = cmd.ExecuteReader();
 
+                string savedHistory = "";
+                string savedMeds = "";
+
                 if (rd.Read())
                 {
                     textBox5.Text = rd["patient_id"].ToString();
@@ -130,6 +171,23 @@ namespace Patient_Info_and_Billing_System.Doctor
                     bloodtypeCmbbox.Text = rd["blood_type"].ToString();
                     allergiesTxtbox.Text = rd["allergies"].ToString();
 
+                    if (rd["medical_history"] != DBNull.Value)
+                    {
+                        savedHistory = rd["medical_history"].ToString();
+                    }
+                    if (rd["current_medications"] != DBNull.Value)
+                    {
+                        savedMeds = rd["current_medications"].ToString();
+                    }
+                    if (rd["assigned_doctor_id"] != DBNull.Value)
+                    {
+                        cboAssignedDoctor.SelectedValue = rd["assigned_doctor_id"].ToString();
+                    }
+                    else
+                    {
+                        cboAssignedDoctor.SelectedIndex = -1;
+                    }
+
                     DateTime birthDate = Convert.ToDateTime(rd["date_of_birth"]);
                     birthdayTxtbox.Text = birthDate.ToString("yyyy-MM-dd");
 
@@ -142,50 +200,128 @@ namespace Patient_Info_and_Billing_System.Doctor
                 }
                 rd.Close();
 
-                cmd.CommandText = "SELECT h.checkup_date, u.full_name, h.final_diagnosis, h.clinical_notes " +
-                    "FROM HealthCheckups h LEFT JOIN Users u ON h.doctor_id = u.user_id " +
-                    "WHERE h.patient_id = '" + patientId + "' ORDER BY h.checkup_date DESC";
-                rd = cmd.ExecuteReader();
-                string historyText = "";
-
-                while (rd.Read())
+                if (savedHistory != "")
                 {
-                    string diagnosis = rd["final_diagnosis"].ToString() ?? "";
+                    medhistoryTxtbox.Text = savedHistory;
+                }
+                else
+                {
+                    cmd.CommandText = "SELECT h.checkup_date, u.full_name, h.final_diagnosis, h.clinical_notes " +
+                        "FROM HealthCheckups h LEFT JOIN Users u ON h.doctor_id = u.user_id " +
+                        "WHERE h.patient_id = '" + patientId + "' ORDER BY h.checkup_date DESC";
+                    rd = cmd.ExecuteReader();
+                    string historyText = "";
 
-                    if (diagnosis != "")
+                    while (rd.Read())
                     {
-                        if (historyText == "")
+                        string diagnosis = rd["final_diagnosis"].ToString();
+                        if (diagnosis != "")
                         {
-                            historyText = diagnosis;
+                            if (historyText == "")
+                            {
+                                historyText = diagnosis;
+                            }
+                            else
+                            {
+                                historyText = historyText + "; " + diagnosis;
+                            }
+                        }
+                    }
+                    medhistoryTxtbox.Text = historyText;
+                    rd.Close();
+                }
+
+                if (savedMeds != "")
+                {
+                    currentmedTxtbox.Text = savedMeds;
+                }
+                else
+                {
+                    cmd.CommandText = "SELECT medicine_name, dosage, frequency FROM PrescriptionItems " +
+                        "WHERE patient_id = '" + patientId + "' ORDER BY date_prescribed DESC";
+                    rd = cmd.ExecuteReader();
+                    string medsText = "";
+
+                    while (rd.Read())
+                    {
+                        string entry = rd["medicine_name"].ToString() + " (" + rd["dosage"].ToString() + ", " + rd["frequency"].ToString() + ")";
+
+                        if (medsText == "")
+                        {
+                            medsText = entry;
                         }
                         else
                         {
-                            historyText = historyText + "; " + diagnosis;
+                            medsText = medsText + "; " + entry;
                         }
                     }
+                    currentmedTxtbox.Text = medsText;
+                    rd.Close();
                 }
-                medhistoryTxtbox.Text = historyText;
-                rd.Close();
 
-                cmd.CommandText = "SELECT medicine_name, dosage, frequency FROM PrescriptionItems " +
-                    "WHERE patient_id = '" + patientId + "' ORDER BY date_prescribed DESC";
+                // Load Schedule of Visit (Appointments)
+                cmd.CommandText = "SELECT DATE_FORMAT(a.scheduled_date, '%Y-%m-%d') AS visit_date, a.scheduled_time, " +
+                    "COALESCE(u.full_name, 'Unassigned') AS doctor_name, COALESCE(r.room_name, 'No room') AS room_name, a.status, a.reason " +
+                    "FROM Appointments a " +
+                    "LEFT JOIN Users u ON a.doctor_id = u.user_id " +
+                    "LEFT JOIN rooms r ON a.room_id = r.room_id " +
+                    "WHERE a.patient_id = '" + patientId + "' ORDER BY a.scheduled_date DESC, a.scheduled_time DESC";
                 rd = cmd.ExecuteReader();
-                string medsText = "";
-
+                string scheduleText = "";
                 while (rd.Read())
                 {
-                    string entry = rd["medicine_name"].ToString() + " (" + rd["dosage"].ToString() + ", " + rd["frequency"].ToString() + ")";
-
-                    if (medsText == "")
+                    string rowText = rd["visit_date"].ToString() + " " + rd["scheduled_time"].ToString() +
+                        " | Dr. " + rd["doctor_name"].ToString() +
+                        " (" + rd["room_name"].ToString() + ") - " + rd["status"].ToString() +
+                        " | Reason: " + rd["reason"].ToString();
+                    if (scheduleText == "")
                     {
-                        medsText = entry;
+                        scheduleText = rowText;
                     }
                     else
                     {
-                        medsText = medsText + "; " + entry;
+                        scheduleText = scheduleText + Environment.NewLine + rowText;
                     }
                 }
-                currentmedTxtbox.Text = medsText;
+                if (scheduleText == "")
+                {
+                    scheduleText = "No scheduled visits found.";
+                }
+                txtScheduleVisit.Text = scheduleText;
+                rd.Close();
+
+                // Load Admission / Discharge Record
+                cmd.CommandText = "SELECT DATE_FORMAT(ad.admission_date, '%Y-%m-%d %h:%i %p') AS admit_dt, " +
+                    "CASE WHEN ad.discharge_date IS NULL THEN 'Not discharged' ELSE DATE_FORMAT(ad.discharge_date, '%Y-%m-%d %h:%i %p') END AS disch_dt, " +
+                    "rb.room_number, rb.bed_number, rb.room_type, ad.status, COALESCE(ad.discharge_notes, '') AS notes " +
+                    "FROM Admissions ad " +
+                    "LEFT JOIN RoomsBeds rb ON ad.bed_id = rb.bed_id " +
+                    "WHERE ad.patient_id = '" + patientId + "' ORDER BY ad.admission_date DESC";
+                rd = cmd.ExecuteReader();
+                string admissionText = "";
+                while (rd.Read())
+                {
+                    string rowText = "Status: " + rd["status"].ToString() +
+                        " | Room/Bed: " + rd["room_number"].ToString() + " - " + rd["bed_number"].ToString() + " (" + rd["room_type"].ToString() + ")" +
+                        Environment.NewLine + "Admitted: " + rd["admit_dt"].ToString() + " | Discharged: " + rd["disch_dt"].ToString();
+                    if (rd["notes"].ToString() != "")
+                    {
+                        rowText = rowText + Environment.NewLine + "Notes: " + rd["notes"].ToString();
+                    }
+                    if (admissionText == "")
+                    {
+                        admissionText = rowText;
+                    }
+                    else
+                    {
+                        admissionText = admissionText + Environment.NewLine + "---" + Environment.NewLine + rowText;
+                    }
+                }
+                if (admissionText == "")
+                {
+                    admissionText = "No admission or discharge records found.";
+                }
+                txtAdmissionRecord.Text = admissionText;
                 rd.Close();
             }
             catch (Exception ex)
@@ -265,103 +401,50 @@ namespace Patient_Info_and_Billing_System.Doctor
                 }
             }
         }
-
-        private void adpatientBtn_Click(object sender, EventArgs e)
+      private void updateBtn_Click(object sender, EventArgs e)
         {
-            if (fullnameTxtbox.Text.Trim() == "" || birthdayTxtbox.Text.Trim() == "" || genderCmbBox.SelectedIndex == -1)
-            {
-                MessageBox.Show("Please fill in Full Name, Birthday, and Gender.");
-                return;
-            }
+            errorProvider1.Clear();
+            bool hasError = false;
 
-            DateTime birthDate;
-            if (!DateTime.TryParse(birthdayTxtbox.Text.Trim(), out birthDate))
-            {
-                MessageBox.Show("Please enter a valid birthday (yyyy-MM-dd).");
-                return;
-            }
-
-            DialogResult answer;
-            answer = MessageBox.Show("Do you want to save records?", "Saving Records",
-                MessageBoxButtons.YesNo,
-                MessageBoxIcon.Question);
-
-            if (answer == DialogResult.No)
-            {
-                return;
-            }
-
-            string newPatientId = "PAT-" + DateTime.Now.Year.ToString() + "-" + DateTime.Now.ToString("HHmmss");
-            string status = "Outpatient";
-            if (statusCmbBox.Text != "")
-            {
-                status = statusCmbBox.Text;
-            }
-
-            string allergies = "None known";
-            if (allergiesTxtbox.Text.Trim() != "")
-            {
-                allergies = allergiesTxtbox.Text.Trim();
-            }
-
-            string bloodTypeValue = "NULL";
-            if (bloodtypeCmbbox.Text != "")
-            {
-                bloodTypeValue = "'" + bloodtypeCmbbox.Text + "'";
-            }
-
-            MySqlConnection conn = new MySqlConnection(connstring);
-            MySqlCommand cmd = new MySqlCommand();
-
-            try
-            {
-                conn.Open();
-                cmd.CommandText = "INSERT INTO Patients (patient_id, full_name, date_of_birth, gender, contact_number, address, " +
-                    "emergency_contact_name, emergency_contact_phone, blood_type, allergies, current_status) VALUES (" +
-                    "'" + newPatientId + "', " +
-                    "'" + fullnameTxtbox.Text.Trim() + "', " +
-                    "'" + birthDate.ToString("yyyy-MM-dd") + "', " +
-                    "'" + genderCmbBox.Text + "', " +
-                    "'" + contactnoTxtbox.Text.Trim() + "', " +
-                    "'" + addressTxtbox.Text.Trim() + "', " +
-                    "'" + emrgncycontactpersonTxtbox.Text.Trim() + "', " +
-                    "'" + emrgncycontactnoTxtbox.Text.Trim() + "', " +
-                    bloodTypeValue + ", " +
-                    "'" + allergies + "', " +
-                    "'" + status + "')";
-                cmd.Connection = conn;
-                cmd.ExecuteNonQuery();
-
-                MessageBox.Show("RECORD SAVE");
-                clearFields();
-                loaddata();
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Error adding patient: " + ex.Message, "Database Error",
-                    MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-            finally
-            {
-                if (conn.State == ConnectionState.Open)
-                {
-                    conn.Close();
-                }
-            }
-        }
-
-        private void updateBtn_Click(object sender, EventArgs e)
-        {
             if (textBox5.Text.Trim() == "")
             {
-                MessageBox.Show("Please select a patient record first.");
-                return;
+                errorProvider1.SetError(textBox5, "Please select a patient record first.");
+                hasError = true;
+            }
+
+            if (fullnameTxtbox.Text.Trim() == "")
+            {
+                errorProvider1.SetError(fullnameTxtbox, "Full name is required.");
+                hasError = true;
             }
 
             DateTime birthDate;
             if (!DateTime.TryParse(birthdayTxtbox.Text.Trim(), out birthDate))
             {
-                MessageBox.Show("Please enter a valid birthday (yyyy-MM-dd).");
+                errorProvider1.SetError(birthdayTxtbox, "Please enter a valid birthday (yyyy-MM-dd).");
+                hasError = true;
+            }
+
+            if (genderCmbBox.Text.Trim() == "")
+            {
+                errorProvider1.SetError(genderCmbBox, "Please select a gender.");
+                hasError = true;
+            }
+
+            if (contactnoTxtbox.Text.Trim() == "")
+            {
+                errorProvider1.SetError(contactnoTxtbox, "Contact number is required.");
+                hasError = true;
+            }
+
+            if (statusCmbBox.Text.Trim() == "")
+            {
+                errorProvider1.SetError(statusCmbBox, "Please select a status.");
+                hasError = true;
+            }
+
+            if (hasError)
+            {
                 return;
             }
 
@@ -400,17 +483,48 @@ namespace Patient_Info_and_Billing_System.Doctor
             {
                 conn.Open();
                 cmd.CommandText = "UPDATE Patients SET " +
-                    "full_name = '" + fullnameTxtbox.Text.Trim() + "', " +
-                    "date_of_birth = '" + birthDate.ToString("yyyy-MM-dd") + "', " +
-                    "gender = '" + genderCmbBox.Text + "', " +
-                    "contact_number = '" + contactnoTxtbox.Text.Trim() + "', " +
-                    "address = '" + addressTxtbox.Text.Trim() + "', " +
-                    "emergency_contact_name = '" + emrgncycontactpersonTxtbox.Text.Trim() + "', " +
-                    "emergency_contact_phone = '" + emrgncycontactnoTxtbox.Text.Trim() + "', " +
-                    "blood_type = " + bloodTypeValue + ", " +
-                    "allergies = '" + allergies + "', " +
-                    "current_status = '" + status + "' " +
-                    "WHERE patient_id = '" + textBox5.Text.Trim() + "'";
+                    "full_name = @full_name, " +
+                    "date_of_birth = @date_of_birth, " +
+                    "gender = @gender, " +
+                    "contact_number = @contact_number, " +
+                    "address = @address, " +
+                    "emergency_contact_name = @emergency_contact_name, " +
+                    "emergency_contact_phone = @emergency_contact_phone, " +
+                    "blood_type = @blood_type, " +
+                    "allergies = @allergies, " +
+                    "medical_history = @medical_history, " +
+                    "current_medications = @current_medications, " +
+                    "current_status = @current_status, " +
+                    "assigned_doctor_id = @assigned_doctor_id " +
+                    "WHERE patient_id = @patient_id";
+                cmd.Parameters.AddWithValue("@full_name", fullnameTxtbox.Text.Trim());
+                cmd.Parameters.AddWithValue("@date_of_birth", birthDate.ToString("yyyy-MM-dd"));
+                cmd.Parameters.AddWithValue("@gender", genderCmbBox.Text);
+                cmd.Parameters.AddWithValue("@contact_number", contactnoTxtbox.Text.Trim());
+                cmd.Parameters.AddWithValue("@address", addressTxtbox.Text.Trim());
+                cmd.Parameters.AddWithValue("@emergency_contact_name", emrgncycontactpersonTxtbox.Text.Trim());
+                cmd.Parameters.AddWithValue("@emergency_contact_phone", emrgncycontactnoTxtbox.Text.Trim());
+                if (bloodtypeCmbbox.Text == "")
+                {
+                    cmd.Parameters.AddWithValue("@blood_type", DBNull.Value);
+                }
+                else
+                {
+                    cmd.Parameters.AddWithValue("@blood_type", bloodtypeCmbbox.Text);
+                }
+                cmd.Parameters.AddWithValue("@allergies", allergies);
+                cmd.Parameters.AddWithValue("@medical_history", medhistoryTxtbox.Text.Trim());
+                cmd.Parameters.AddWithValue("@current_medications", currentmedTxtbox.Text.Trim());
+                cmd.Parameters.AddWithValue("@current_status", status);
+                if (cboAssignedDoctor.SelectedIndex == -1 || cboAssignedDoctor.SelectedValue == null)
+                {
+                    cmd.Parameters.AddWithValue("@assigned_doctor_id", DBNull.Value);
+                }
+                else
+                {
+                    cmd.Parameters.AddWithValue("@assigned_doctor_id", cboAssignedDoctor.SelectedValue.ToString());
+                }
+                cmd.Parameters.AddWithValue("@patient_id", textBox5.Text.Trim());
                 cmd.Connection = conn;
                 cmd.ExecuteNonQuery();
 
@@ -494,7 +608,7 @@ namespace Patient_Info_and_Billing_System.Doctor
             else if (this.Parent != null)
             {
                 Control parentPanel = this.Parent;
-                DocHealthCheckUp checkupForm = new DocHealthCheckUp();
+                uc_DocHealthCheckUp checkupForm = new uc_DocHealthCheckUp();
                 checkupForm.Dock = DockStyle.Fill;
                 parentPanel.Controls.Clear();
                 parentPanel.Controls.Add(checkupForm);

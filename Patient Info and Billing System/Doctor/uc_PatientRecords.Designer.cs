@@ -1,6 +1,6 @@
 namespace Patient_Info_and_Billing_System.Doctor
 {
-    partial class PatientForm
+    partial class uc_PatientRecords
     {
         /// <summary> 
         /// Required designer variable.
@@ -49,6 +49,7 @@ namespace Patient_Info_and_Billing_System.Doctor
             textBox5 = new TextBox();
             label8 = new Label();
             panel1 = new Panel();
+            button1 = new Button();
             addressTxtbox = new TextBox();
             currentmedTxtbox = new TextBox();
             emrgncycontactnoTxtbox = new TextBox();
@@ -58,7 +59,6 @@ namespace Patient_Info_and_Billing_System.Doctor
             deactivateBtn = new Button();
             clearBtn = new Button();
             updateBtn = new Button();
-            addpatientBtn = new Button();
             label14 = new Label();
             birthdayTxtbox = new TextBox();
             label10 = new Label();
@@ -72,8 +72,13 @@ namespace Patient_Info_and_Billing_System.Doctor
             label9 = new Label();
             allergiesTxtbox = new TextBox();
             genderCmbBox = new ComboBox();
+            lblAssignedDoctor = new Label();
+            cboAssignedDoctor = new ComboBox();
+            lblScheduleVisit = new Label();
+            txtScheduleVisit = new TextBox();
+            lblAdmissionRecord = new Label();
+            txtAdmissionRecord = new TextBox();
             errorProvider1 = new ErrorProvider(components);
-            button1 = new Button();
             ((System.ComponentModel.ISupportInitialize)patrecordDataGridView).BeginInit();
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)errorProvider1).BeginInit();
@@ -103,7 +108,7 @@ namespace Patient_Info_and_Billing_System.Doctor
             patrecordDataGridView.Name = "patrecordDataGridView";
             patrecordDataGridView.ReadOnly = true;
             patrecordDataGridView.RowHeadersWidth = 51;
-            patrecordDataGridView.Size = new Size(891, 768);
+            patrecordDataGridView.Size = new Size(891, 470);
             patrecordDataGridView.TabIndex = 1;
             patrecordDataGridView.CellClick += patrecordDataGridView_CellClick;
             // 
@@ -290,7 +295,6 @@ namespace Patient_Info_and_Billing_System.Doctor
             panel1.Controls.Add(deactivateBtn);
             panel1.Controls.Add(clearBtn);
             panel1.Controls.Add(updateBtn);
-            panel1.Controls.Add(addpatientBtn);
             panel1.Controls.Add(label14);
             panel1.Controls.Add(birthdayTxtbox);
             panel1.Controls.Add(label10);
@@ -321,6 +325,18 @@ namespace Patient_Info_and_Billing_System.Doctor
             panel1.Size = new Size(650, 842);
             panel1.TabIndex = 4;
             // 
+            // button1
+            // 
+            button1.Font = new Font("Segoe UI", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            button1.Location = new Point(354, 784);
+            button1.Margin = new Padding(3, 2, 3, 2);
+            button1.Name = "button1";
+            button1.Size = new Size(106, 42);
+            button1.TabIndex = 41;
+            button1.Text = "Visit History";
+            button1.UseVisualStyleBackColor = true;
+            button1.Click += button1_Click;
+            // 
             // addressTxtbox
             // 
             addressTxtbox.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
@@ -333,10 +349,10 @@ namespace Patient_Info_and_Billing_System.Doctor
             // currentmedTxtbox
             // 
             currentmedTxtbox.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            currentmedTxtbox.Location = new Point(327, 527);
+            currentmedTxtbox.Location = new Point(327, 516);
             currentmedTxtbox.Multiline = true;
             currentmedTxtbox.Name = "currentmedTxtbox";
-            currentmedTxtbox.Size = new Size(320, 215);
+            currentmedTxtbox.Size = new Size(320, 226);
             currentmedTxtbox.TabIndex = 39;
             currentmedTxtbox.TextChanged += currentmedTxtbox_TextChanged;
             // 
@@ -382,7 +398,7 @@ namespace Patient_Info_and_Billing_System.Doctor
             // deactivateBtn
             // 
             deactivateBtn.Font = new Font("Segoe UI", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            deactivateBtn.Location = new Point(352, 784);
+            deactivateBtn.Location = new Point(236, 784);
             deactivateBtn.Margin = new Padding(3, 2, 3, 2);
             deactivateBtn.Name = "deactivateBtn";
             deactivateBtn.Size = new Size(106, 42);
@@ -394,10 +410,10 @@ namespace Patient_Info_and_Billing_System.Doctor
             // clearBtn
             // 
             clearBtn.Font = new Font("Segoe UI", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            clearBtn.Location = new Point(235, 784);
+            clearBtn.Location = new Point(114, 784);
             clearBtn.Margin = new Padding(3, 2, 3, 2);
             clearBtn.Name = "clearBtn";
-            clearBtn.Size = new Size(111, 42);
+            clearBtn.Size = new Size(108, 42);
             clearBtn.TabIndex = 33;
             clearBtn.Text = "Clear";
             clearBtn.UseVisualStyleBackColor = true;
@@ -406,9 +422,10 @@ namespace Patient_Info_and_Billing_System.Doctor
             // updateBtn
             // 
             updateBtn.BackColor = Color.FromArgb(37, 99, 235);
+            updateBtn.FlatStyle = FlatStyle.Flat;
             updateBtn.Font = new Font("Segoe UI", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
             updateBtn.ForeColor = Color.White;
-            updateBtn.Location = new Point(136, 784);
+            updateBtn.Location = new Point(15, 784);
             updateBtn.Margin = new Padding(3, 2, 3, 2);
             updateBtn.Name = "updateBtn";
             updateBtn.Size = new Size(93, 42);
@@ -416,19 +433,6 @@ namespace Patient_Info_and_Billing_System.Doctor
             updateBtn.Text = "Update";
             updateBtn.UseVisualStyleBackColor = false;
             updateBtn.Click += updateBtn_Click;
-            // 
-            // addpatientBtn
-            // 
-            addpatientBtn.BackColor = Color.FromArgb(37, 99, 235);
-            addpatientBtn.Font = new Font("Segoe UI", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            addpatientBtn.ForeColor = Color.White;
-            addpatientBtn.Location = new Point(8, 784);
-            addpatientBtn.Margin = new Padding(3, 2, 3, 2);
-            addpatientBtn.Name = "addpatientBtn";
-            addpatientBtn.Size = new Size(122, 42);
-            addpatientBtn.TabIndex = 31;
-            addpatientBtn.Text = "Add patient";
-            addpatientBtn.UseVisualStyleBackColor = false;
             // 
             // label14
             // 
@@ -577,30 +581,89 @@ namespace Patient_Info_and_Billing_System.Doctor
             // 
             errorProvider1.ContainerControl = this;
             // 
-            // button1
+            // lblAssignedDoctor
             // 
-            button1.Font = new Font("Segoe UI", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            button1.Location = new Point(464, 784);
-            button1.Margin = new Padding(3, 2, 3, 2);
-            button1.Name = "button1";
-            button1.Size = new Size(106, 42);
-            button1.TabIndex = 41;
-            button1.Text = "Visit History";
-            button1.UseVisualStyleBackColor = true;
-            button1.Click += button1_Click;
+            lblAssignedDoctor.AutoSize = true;
+            lblAssignedDoctor.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblAssignedDoctor.ForeColor = Color.FromArgb(17, 34, 64);
+            lblAssignedDoctor.Location = new Point(668, 562);
+            lblAssignedDoctor.Name = "lblAssignedDoctor";
+            lblAssignedDoctor.Size = new Size(140, 21);
+            lblAssignedDoctor.TabIndex = 42;
+            lblAssignedDoctor.Text = "Assigned Doctor:";
             // 
-            // PatientForm
+            // cboAssignedDoctor
+            // 
+            cboAssignedDoctor.DropDownStyle = ComboBoxStyle.DropDownList;
+            cboAssignedDoctor.Font = new Font("Segoe UI Semibold", 11F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            cboAssignedDoctor.FormattingEnabled = true;
+            cboAssignedDoctor.Location = new Point(820, 560);
+            cboAssignedDoctor.Name = "cboAssignedDoctor";
+            cboAssignedDoctor.Size = new Size(330, 28);
+            cboAssignedDoctor.TabIndex = 43;
+            // 
+            // lblScheduleVisit
+            // 
+            lblScheduleVisit.AutoSize = true;
+            lblScheduleVisit.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblScheduleVisit.ForeColor = Color.FromArgb(17, 34, 64);
+            lblScheduleVisit.Location = new Point(668, 600);
+            lblScheduleVisit.Name = "lblScheduleVisit";
+            lblScheduleVisit.Size = new Size(140, 21);
+            lblScheduleVisit.TabIndex = 44;
+            lblScheduleVisit.Text = "Schedule of Visit:";
+            // 
+            // txtScheduleVisit
+            // 
+            txtScheduleVisit.Font = new Font("Segoe UI", 10.5F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtScheduleVisit.Location = new Point(668, 625);
+            txtScheduleVisit.Multiline = true;
+            txtScheduleVisit.Name = "txtScheduleVisit";
+            txtScheduleVisit.ReadOnly = true;
+            txtScheduleVisit.ScrollBars = ScrollBars.Vertical;
+            txtScheduleVisit.Size = new Size(435, 223);
+            txtScheduleVisit.TabIndex = 45;
+            // 
+            // lblAdmissionRecord
+            // 
+            lblAdmissionRecord.AutoSize = true;
+            lblAdmissionRecord.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblAdmissionRecord.ForeColor = Color.FromArgb(17, 34, 64);
+            lblAdmissionRecord.Location = new Point(1124, 600);
+            lblAdmissionRecord.Name = "lblAdmissionRecord";
+            lblAdmissionRecord.Size = new Size(220, 21);
+            lblAdmissionRecord.TabIndex = 46;
+            lblAdmissionRecord.Text = "Admission / Discharge Record:";
+            // 
+            // txtAdmissionRecord
+            // 
+            txtAdmissionRecord.Font = new Font("Segoe UI", 10.5F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtAdmissionRecord.Location = new Point(1124, 625);
+            txtAdmissionRecord.Multiline = true;
+            txtAdmissionRecord.Name = "txtAdmissionRecord";
+            txtAdmissionRecord.ReadOnly = true;
+            txtAdmissionRecord.ScrollBars = ScrollBars.Vertical;
+            txtAdmissionRecord.Size = new Size(435, 223);
+            txtAdmissionRecord.TabIndex = 47;
+            // 
+            // uc_PatientRecords
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             AutoScroll = true;
+            Controls.Add(txtAdmissionRecord);
+            Controls.Add(lblAdmissionRecord);
+            Controls.Add(txtScheduleVisit);
+            Controls.Add(lblScheduleVisit);
+            Controls.Add(cboAssignedDoctor);
+            Controls.Add(lblAssignedDoctor);
             Controls.Add(panel1);
             Controls.Add(searchBtn);
             Controls.Add(textBox1);
             Controls.Add(patrecordDataGridView);
             Controls.Add(label1);
             Margin = new Padding(3, 2, 3, 2);
-            Name = "PatientForm";
+            Name = "uc_PatientRecords";
             Size = new Size(1585, 860);
             ((System.ComponentModel.ISupportInitialize)patrecordDataGridView).EndInit();
             panel1.ResumeLayout(false);
@@ -640,7 +703,6 @@ namespace Patient_Info_and_Billing_System.Doctor
         private Label label10;
         private ComboBox statusCmbBox;
         private Label label14;
-        private Button addpatientBtn;
         private Button deactivateBtn;
         private Button clearBtn;
         private Button updateBtn;
@@ -657,5 +719,11 @@ namespace Patient_Info_and_Billing_System.Doctor
         private TextBox currentmedTxtbox;
         private TextBox addressTxtbox;
         private Button button1;
+        private Label lblAssignedDoctor;
+        private ComboBox cboAssignedDoctor;
+        private Label lblScheduleVisit;
+        private TextBox txtScheduleVisit;
+        private Label lblAdmissionRecord;
+        private TextBox txtAdmissionRecord;
     }
 }

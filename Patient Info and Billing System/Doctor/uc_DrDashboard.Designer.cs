@@ -1,6 +1,6 @@
 namespace Patient_Info_and_Billing_System.Doctor
 {
-    partial class DrDashboard
+    partial class uc_DrDashboard
     {
         /// <summary> 
         /// Required designer variable.
@@ -28,25 +28,26 @@ namespace Patient_Info_and_Billing_System.Doctor
         /// </summary>
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataGridViewCellStyle headerStyle = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle rowStyle = new System.Windows.Forms.DataGridViewCellStyle();
-            cardAssigned = new System.Windows.Forms.Panel();
-            lblAssignedSub = new System.Windows.Forms.Label();
-            lblAssignedCount = new System.Windows.Forms.Label();
-            lblAssignedTitle = new System.Windows.Forms.Label();
-            panelAssignedAccent = new System.Windows.Forms.Panel();
-            cardCompleted = new System.Windows.Forms.Panel();
-            lblCompletedSub = new System.Windows.Forms.Label();
-            lblCompletedCount = new System.Windows.Forms.Label();
-            lblCompletedTitle = new System.Windows.Forms.Label();
-            panelCompletedAccent = new System.Windows.Forms.Panel();
-            panelMain = new System.Windows.Forms.Panel();
-            btnRefresh = new System.Windows.Forms.Button();
-            cmbStatus = new System.Windows.Forms.ComboBox();
-            lblStatus = new System.Windows.Forms.Label();
-            txtSearch = new System.Windows.Forms.TextBox();
-            lblSearch = new System.Windows.Forms.Label();
-            dgvAppointments = new System.Windows.Forms.DataGridView();
+            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
+            cardAssigned = new Panel();
+            lblAssignedSub = new Label();
+            lblAssignedCount = new Label();
+            lblAssignedTitle = new Label();
+            panelAssignedAccent = new Panel();
+            cardCompleted = new Panel();
+            lblCompletedSub = new Label();
+            lblCompletedCount = new Label();
+            lblCompletedTitle = new Label();
+            panelCompletedAccent = new Panel();
+            panelMain = new Panel();
+            dgvAppointments = new DataGridView();
+            btnRefresh = new Button();
+            cmbStatus = new ComboBox();
+            lblStatus = new Label();
+            txtSearch = new TextBox();
+            lblSearch = new Label();
+            searchBtn = new Button();
             cardAssigned.SuspendLayout();
             cardCompleted.SuspendLayout();
             panelMain.SuspendLayout();
@@ -55,235 +56,251 @@ namespace Patient_Info_and_Billing_System.Doctor
             // 
             // cardAssigned
             // 
-            cardAssigned.BackColor = System.Drawing.Color.White;
-            cardAssigned.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            cardAssigned.BackColor = Color.White;
+            cardAssigned.BorderStyle = BorderStyle.FixedSingle;
             cardAssigned.Controls.Add(lblAssignedSub);
             cardAssigned.Controls.Add(lblAssignedCount);
             cardAssigned.Controls.Add(lblAssignedTitle);
             cardAssigned.Controls.Add(panelAssignedAccent);
-            cardAssigned.Location = new System.Drawing.Point(20, 16);
+            cardAssigned.Location = new Point(20, 16);
             cardAssigned.Name = "cardAssigned";
-            cardAssigned.Size = new System.Drawing.Size(340, 120);
+            cardAssigned.Size = new Size(340, 120);
             cardAssigned.TabIndex = 0;
-            // 
-            // panelAssignedAccent
-            // 
-            panelAssignedAccent.BackColor = System.Drawing.Color.FromArgb(37, 99, 235);
-            panelAssignedAccent.Dock = System.Windows.Forms.DockStyle.Top;
-            panelAssignedAccent.Location = new System.Drawing.Point(0, 0);
-            panelAssignedAccent.Name = "panelAssignedAccent";
-            panelAssignedAccent.Size = new System.Drawing.Size(338, 6);
-            panelAssignedAccent.TabIndex = 0;
-            // 
-            // lblAssignedTitle
-            // 
-            lblAssignedTitle.AutoSize = true;
-            lblAssignedTitle.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
-            lblAssignedTitle.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
-            lblAssignedTitle.Location = new System.Drawing.Point(16, 18);
-            lblAssignedTitle.Name = "lblAssignedTitle";
-            lblAssignedTitle.Size = new System.Drawing.Size(188, 20);
-            lblAssignedTitle.TabIndex = 1;
-            lblAssignedTitle.Text = "Total Assigned Patients";
-            // 
-            // lblAssignedCount
-            // 
-            lblAssignedCount.AutoSize = true;
-            lblAssignedCount.Font = new System.Drawing.Font("Segoe UI", 26F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
-            lblAssignedCount.ForeColor = System.Drawing.Color.FromArgb(17, 34, 64);
-            lblAssignedCount.Location = new System.Drawing.Point(14, 42);
-            lblAssignedCount.Name = "lblAssignedCount";
-            lblAssignedCount.Size = new System.Drawing.Size(42, 47);
-            lblAssignedCount.TabIndex = 2;
-            lblAssignedCount.Text = "0";
             // 
             // lblAssignedSub
             // 
             lblAssignedSub.AutoSize = true;
-            lblAssignedSub.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
-            lblAssignedSub.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
-            lblAssignedSub.Location = new System.Drawing.Point(16, 92);
+            lblAssignedSub.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblAssignedSub.ForeColor = Color.FromArgb(100, 116, 139);
+            lblAssignedSub.Location = new Point(16, 92);
             lblAssignedSub.Name = "lblAssignedSub";
-            lblAssignedSub.Size = new System.Drawing.Size(186, 15);
+            lblAssignedSub.Size = new Size(176, 15);
             lblAssignedSub.TabIndex = 3;
             lblAssignedSub.Text = "Scheduled & active appointments";
             // 
+            // lblAssignedCount
+            // 
+            lblAssignedCount.AutoSize = true;
+            lblAssignedCount.Font = new Font("Segoe UI", 26F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblAssignedCount.ForeColor = Color.FromArgb(17, 34, 64);
+            lblAssignedCount.Location = new Point(14, 42);
+            lblAssignedCount.Name = "lblAssignedCount";
+            lblAssignedCount.Size = new Size(40, 47);
+            lblAssignedCount.TabIndex = 2;
+            lblAssignedCount.Text = "0";
+            // 
+            // lblAssignedTitle
+            // 
+            lblAssignedTitle.AutoSize = true;
+            lblAssignedTitle.Font = new Font("Segoe UI", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblAssignedTitle.ForeColor = Color.FromArgb(100, 116, 139);
+            lblAssignedTitle.Location = new Point(16, 18);
+            lblAssignedTitle.Name = "lblAssignedTitle";
+            lblAssignedTitle.Size = new Size(173, 20);
+            lblAssignedTitle.TabIndex = 1;
+            lblAssignedTitle.Text = "Total Assigned Patients";
+            // 
+            // panelAssignedAccent
+            // 
+            panelAssignedAccent.BackColor = Color.FromArgb(37, 99, 235);
+            panelAssignedAccent.Dock = DockStyle.Top;
+            panelAssignedAccent.Location = new Point(0, 0);
+            panelAssignedAccent.Name = "panelAssignedAccent";
+            panelAssignedAccent.Size = new Size(338, 6);
+            panelAssignedAccent.TabIndex = 0;
+            // 
             // cardCompleted
             // 
-            cardCompleted.BackColor = System.Drawing.Color.White;
-            cardCompleted.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            cardCompleted.BackColor = Color.White;
+            cardCompleted.BorderStyle = BorderStyle.FixedSingle;
             cardCompleted.Controls.Add(lblCompletedSub);
             cardCompleted.Controls.Add(lblCompletedCount);
             cardCompleted.Controls.Add(lblCompletedTitle);
             cardCompleted.Controls.Add(panelCompletedAccent);
-            cardCompleted.Location = new System.Drawing.Point(380, 16);
+            cardCompleted.Location = new Point(380, 16);
             cardCompleted.Name = "cardCompleted";
-            cardCompleted.Size = new System.Drawing.Size(340, 120);
+            cardCompleted.Size = new Size(340, 120);
             cardCompleted.TabIndex = 1;
-            // 
-            // panelCompletedAccent
-            // 
-            panelCompletedAccent.BackColor = System.Drawing.Color.FromArgb(16, 185, 129);
-            panelCompletedAccent.Dock = System.Windows.Forms.DockStyle.Top;
-            panelCompletedAccent.Location = new System.Drawing.Point(0, 0);
-            panelCompletedAccent.Name = "panelCompletedAccent";
-            panelCompletedAccent.Size = new System.Drawing.Size(338, 6);
-            panelCompletedAccent.TabIndex = 0;
-            // 
-            // lblCompletedTitle
-            // 
-            lblCompletedTitle.AutoSize = true;
-            lblCompletedTitle.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
-            lblCompletedTitle.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
-            lblCompletedTitle.Location = new System.Drawing.Point(16, 18);
-            lblCompletedTitle.Name = "lblCompletedTitle";
-            lblCompletedTitle.Size = new System.Drawing.Size(91, 20);
-            lblCompletedTitle.TabIndex = 1;
-            lblCompletedTitle.Text = "Completed";
-            // 
-            // lblCompletedCount
-            // 
-            lblCompletedCount.AutoSize = true;
-            lblCompletedCount.Font = new System.Drawing.Font("Segoe UI", 26F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
-            lblCompletedCount.ForeColor = System.Drawing.Color.FromArgb(17, 34, 64);
-            lblCompletedCount.Location = new System.Drawing.Point(14, 42);
-            lblCompletedCount.Name = "lblCompletedCount";
-            lblCompletedCount.Size = new System.Drawing.Size(42, 47);
-            lblCompletedCount.TabIndex = 2;
-            lblCompletedCount.Text = "0";
             // 
             // lblCompletedSub
             // 
             lblCompletedSub.AutoSize = true;
-            lblCompletedSub.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
-            lblCompletedSub.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
-            lblCompletedSub.Location = new System.Drawing.Point(16, 92);
+            lblCompletedSub.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblCompletedSub.ForeColor = Color.FromArgb(100, 116, 139);
+            lblCompletedSub.Location = new Point(16, 92);
             lblCompletedSub.Name = "lblCompletedSub";
-            lblCompletedSub.Size = new System.Drawing.Size(134, 15);
+            lblCompletedSub.Size = new Size(125, 15);
             lblCompletedSub.TabIndex = 3;
             lblCompletedSub.Text = "Finished consultations";
             // 
+            // lblCompletedCount
+            // 
+            lblCompletedCount.AutoSize = true;
+            lblCompletedCount.Font = new Font("Segoe UI", 26F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblCompletedCount.ForeColor = Color.FromArgb(17, 34, 64);
+            lblCompletedCount.Location = new Point(14, 42);
+            lblCompletedCount.Name = "lblCompletedCount";
+            lblCompletedCount.Size = new Size(40, 47);
+            lblCompletedCount.TabIndex = 2;
+            lblCompletedCount.Text = "0";
+            // 
+            // lblCompletedTitle
+            // 
+            lblCompletedTitle.AutoSize = true;
+            lblCompletedTitle.Font = new Font("Segoe UI", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblCompletedTitle.ForeColor = Color.FromArgb(100, 116, 139);
+            lblCompletedTitle.Location = new Point(16, 18);
+            lblCompletedTitle.Name = "lblCompletedTitle";
+            lblCompletedTitle.Size = new Size(85, 20);
+            lblCompletedTitle.TabIndex = 1;
+            lblCompletedTitle.Text = "Completed";
+            // 
+            // panelCompletedAccent
+            // 
+            panelCompletedAccent.BackColor = Color.FromArgb(16, 185, 129);
+            panelCompletedAccent.Dock = DockStyle.Top;
+            panelCompletedAccent.Location = new Point(0, 0);
+            panelCompletedAccent.Name = "panelCompletedAccent";
+            panelCompletedAccent.Size = new Size(338, 6);
+            panelCompletedAccent.TabIndex = 0;
+            // 
             // panelMain
             // 
-            panelMain.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
-            panelMain.BackColor = System.Drawing.Color.White;
-            panelMain.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            panelMain.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            panelMain.BackColor = Color.White;
+            panelMain.BorderStyle = BorderStyle.FixedSingle;
+            panelMain.Controls.Add(searchBtn);
             panelMain.Controls.Add(dgvAppointments);
             panelMain.Controls.Add(btnRefresh);
             panelMain.Controls.Add(cmbStatus);
             panelMain.Controls.Add(lblStatus);
             panelMain.Controls.Add(txtSearch);
             panelMain.Controls.Add(lblSearch);
-            panelMain.Location = new System.Drawing.Point(20, 154);
+            panelMain.Location = new Point(20, 154);
             panelMain.Name = "panelMain";
-            panelMain.Size = new System.Drawing.Size(1391, 507);
+            panelMain.Size = new Size(1391, 507);
             panelMain.TabIndex = 2;
-            // 
-            // lblSearch
-            // 
-            lblSearch.AutoSize = true;
-            lblSearch.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
-            lblSearch.ForeColor = System.Drawing.Color.FromArgb(17, 34, 64);
-            lblSearch.Location = new System.Drawing.Point(18, 22);
-            lblSearch.Name = "lblSearch";
-            lblSearch.Size = new System.Drawing.Size(119, 17);
-            lblSearch.TabIndex = 0;
-            lblSearch.Text = "Search (ID / Name):";
-            // 
-            // txtSearch
-            // 
-            txtSearch.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
-            txtSearch.Location = new System.Drawing.Point(144, 18);
-            txtSearch.Name = "txtSearch";
-            txtSearch.Size = new System.Drawing.Size(220, 25);
-            txtSearch.TabIndex = 1;
-            txtSearch.TextChanged += txtSearch_TextChanged;
-            // 
-            // lblStatus
-            // 
-            lblStatus.AutoSize = true;
-            lblStatus.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
-            lblStatus.ForeColor = System.Drawing.Color.FromArgb(17, 34, 64);
-            lblStatus.Location = new System.Drawing.Point(384, 22);
-            lblStatus.Name = "lblStatus";
-            lblStatus.Size = new System.Drawing.Size(83, 17);
-            lblStatus.TabIndex = 2;
-            lblStatus.Text = "Status Filter:";
-            // 
-            // cmbStatus
-            // 
-            cmbStatus.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            cmbStatus.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
-            cmbStatus.FormattingEnabled = true;
-            cmbStatus.Location = new System.Drawing.Point(474, 18);
-            cmbStatus.Name = "cmbStatus";
-            cmbStatus.Size = new System.Drawing.Size(150, 25);
-            cmbStatus.TabIndex = 3;
-            cmbStatus.SelectedIndexChanged += cmbStatus_SelectedIndexChanged;
-            // 
-            // btnRefresh
-            // 
-            btnRefresh.BackColor = System.Drawing.Color.FromArgb(37, 99, 235);
-            btnRefresh.FlatAppearance.BorderSize = 0;
-            btnRefresh.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            btnRefresh.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
-            btnRefresh.ForeColor = System.Drawing.Color.White;
-            btnRefresh.Location = new System.Drawing.Point(640, 16);
-            btnRefresh.Name = "btnRefresh";
-            btnRefresh.Size = new System.Drawing.Size(105, 30);
-            btnRefresh.TabIndex = 4;
-            btnRefresh.Text = "Refresh";
-            btnRefresh.UseVisualStyleBackColor = false;
-            btnRefresh.Click += btnRefresh_Click;
             // 
             // dgvAppointments
             // 
             dgvAppointments.AllowUserToAddRows = false;
             dgvAppointments.AllowUserToDeleteRows = false;
-            dgvAppointments.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
-            dgvAppointments.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
-            dgvAppointments.BackgroundColor = System.Drawing.Color.White;
-            dgvAppointments.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            headerStyle.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            headerStyle.BackColor = System.Drawing.Color.FromArgb(11, 27, 52);
-            headerStyle.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
-            headerStyle.ForeColor = System.Drawing.Color.White;
-            headerStyle.SelectionBackColor = System.Drawing.Color.FromArgb(11, 27, 52);
-            headerStyle.SelectionForeColor = System.Drawing.Color.White;
-            headerStyle.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            dgvAppointments.ColumnHeadersDefaultCellStyle = headerStyle;
+            dgvAppointments.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            dgvAppointments.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvAppointments.BackgroundColor = Color.White;
+            dgvAppointments.BorderStyle = BorderStyle.None;
+            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle3.BackColor = Color.FromArgb(11, 27, 52);
+            dataGridViewCellStyle3.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle3.ForeColor = Color.White;
+            dataGridViewCellStyle3.SelectionBackColor = Color.FromArgb(11, 27, 52);
+            dataGridViewCellStyle3.SelectionForeColor = Color.White;
+            dataGridViewCellStyle3.WrapMode = DataGridViewTriState.True;
+            dgvAppointments.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle3;
             dgvAppointments.ColumnHeadersHeight = 36;
-            dgvAppointments.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-            rowStyle.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            rowStyle.BackColor = System.Drawing.Color.White;
-            rowStyle.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
-            rowStyle.ForeColor = System.Drawing.Color.FromArgb(38, 52, 73);
-            rowStyle.SelectionBackColor = System.Drawing.Color.FromArgb(220, 235, 250);
-            rowStyle.SelectionForeColor = System.Drawing.Color.FromArgb(38, 52, 73);
-            rowStyle.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            dgvAppointments.DefaultCellStyle = rowStyle;
+            dgvAppointments.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle4.BackColor = Color.White;
+            dataGridViewCellStyle4.Font = new Font("Segoe UI", 9.5F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle4.ForeColor = Color.FromArgb(38, 52, 73);
+            dataGridViewCellStyle4.SelectionBackColor = Color.FromArgb(220, 235, 250);
+            dataGridViewCellStyle4.SelectionForeColor = Color.FromArgb(38, 52, 73);
+            dataGridViewCellStyle4.WrapMode = DataGridViewTriState.False;
+            dgvAppointments.DefaultCellStyle = dataGridViewCellStyle4;
             dgvAppointments.EnableHeadersVisualStyles = false;
-            dgvAppointments.Location = new System.Drawing.Point(18, 60);
+            dgvAppointments.Location = new Point(18, 60);
             dgvAppointments.MultiSelect = false;
             dgvAppointments.Name = "dgvAppointments";
             dgvAppointments.ReadOnly = true;
             dgvAppointments.RowHeadersVisible = false;
             dgvAppointments.RowTemplate.Height = 30;
-            dgvAppointments.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            dgvAppointments.Size = new System.Drawing.Size(1353, 429);
+            dgvAppointments.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvAppointments.Size = new Size(1353, 429);
             dgvAppointments.TabIndex = 5;
+            dgvAppointments.CellDoubleClick += dgvAppointments_CellDoubleClick;
             // 
-            // DrDashboard
+            // btnRefresh
             // 
-            AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
-            AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            btnRefresh.BackColor = Color.FromArgb(37, 99, 235);
+            btnRefresh.FlatAppearance.BorderSize = 0;
+            btnRefresh.FlatStyle = FlatStyle.Flat;
+            btnRefresh.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnRefresh.ForeColor = Color.White;
+            btnRefresh.Location = new Point(741, 15);
+            btnRefresh.Name = "btnRefresh";
+            btnRefresh.Size = new Size(105, 30);
+            btnRefresh.TabIndex = 4;
+            btnRefresh.Text = "Refresh";
+            btnRefresh.UseVisualStyleBackColor = false;
+            btnRefresh.Click += btnRefresh_Click;
+            // 
+            // cmbStatus
+            // 
+            cmbStatus.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbStatus.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            cmbStatus.FormattingEnabled = true;
+            cmbStatus.Location = new Point(585, 18);
+            cmbStatus.Name = "cmbStatus";
+            cmbStatus.Size = new Size(150, 25);
+            cmbStatus.TabIndex = 3;
+            cmbStatus.SelectedIndexChanged += cmbStatus_SelectedIndexChanged;
+            // 
+            // lblStatus
+            // 
+            lblStatus.AutoSize = true;
+            lblStatus.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblStatus.ForeColor = Color.FromArgb(17, 34, 64);
+            lblStatus.Location = new Point(492, 22);
+            lblStatus.Name = "lblStatus";
+            lblStatus.Size = new Size(87, 17);
+            lblStatus.TabIndex = 2;
+            lblStatus.Text = "Status Filter:";
+            // 
+            // txtSearch
+            // 
+            txtSearch.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtSearch.Location = new Point(144, 18);
+            txtSearch.Name = "txtSearch";
+            txtSearch.Size = new Size(220, 25);
+            txtSearch.TabIndex = 1;
+            txtSearch.TextChanged += txtSearch_TextChanged;
+            // 
+            // lblSearch
+            // 
+            lblSearch.AutoSize = true;
+            lblSearch.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblSearch.ForeColor = Color.FromArgb(17, 34, 64);
+            lblSearch.Location = new Point(18, 22);
+            lblSearch.Name = "lblSearch";
+            lblSearch.Size = new Size(130, 17);
+            lblSearch.TabIndex = 0;
+            lblSearch.Text = "Search (ID / Name):";
+            // 
+            // searchBtn
+            // 
+            searchBtn.BackColor = Color.FromArgb(37, 99, 235);
+            searchBtn.FlatStyle = FlatStyle.Flat;
+            searchBtn.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            searchBtn.ForeColor = Color.White;
+            searchBtn.Location = new Point(370, 15);
+            searchBtn.Name = "searchBtn";
+            searchBtn.Size = new Size(116, 30);
+            searchBtn.TabIndex = 6;
+            searchBtn.Text = "Search";
+            searchBtn.UseVisualStyleBackColor = false;
+            searchBtn.Click += searchBtn_Click;
+            // 
+            // uc_DrDashboard
+            // 
+            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleMode = AutoScaleMode.Font;
             AutoScroll = true;
-            BackColor = System.Drawing.Color.FromArgb(250, 249, 246);
+            BackColor = Color.FromArgb(250, 249, 246);
             Controls.Add(panelMain);
             Controls.Add(cardCompleted);
             Controls.Add(cardAssigned);
-            Name = "DrDashboard";
-            Size = new System.Drawing.Size(1431, 681);
+            Name = "uc_DrDashboard";
+            Size = new Size(1431, 681);
             Load += DrDashboard_Load;
             cardAssigned.ResumeLayout(false);
             cardAssigned.PerformLayout();
@@ -314,5 +331,6 @@ namespace Patient_Info_and_Billing_System.Doctor
         private System.Windows.Forms.ComboBox cmbStatus;
         private System.Windows.Forms.Button btnRefresh;
         private System.Windows.Forms.DataGridView dgvAppointments;
+        private Button searchBtn;
     }
 }

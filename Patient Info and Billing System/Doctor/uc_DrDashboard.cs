@@ -5,12 +5,18 @@ using System.Windows.Forms;
 
 namespace Patient_Info_and_Billing_System.Doctor
 {
-    public partial class DrDashboard : UserControl
+    public partial class uc_DrDashboard : UserControl
     {
         string connstring = "server=localhost; database=metro_care_db; uid=root";
-        public string currentDoctorID = "";
 
-        public DrDashboard()
+        // Set by DoctorForm before the control is shown
+        public string currentDoctorID = "";
+        public string currentDoctorName = "";
+
+        // Callback so the dashboard can ask DoctorForm to open the Health Checkup panel
+        public Action<string, int> OnOpenCheckup;
+
+        public uc_DrDashboard()
         {
             InitializeComponent();
         }
@@ -20,138 +26,158 @@ namespace Patient_Info_and_Billing_System.Doctor
             cmbStatus.Items.Clear();
             cmbStatus.Items.Add("All");
             cmbStatus.Items.Add("Scheduled");
+            cmbStatus.Items.Add("In Consultation");
             cmbStatus.Items.Add("Completed");
+            cmbStatus.Items.Add("Cancelled");
+            cmbStatus.Items.Add("No-Show");
             cmbStatus.SelectedIndex = 0;
 
+            Refresh();
+        }
+
+        // Public refresh called by DoctorForm after a checkup is saved 
+        public new void Refresh()
+        {
             loadSummaryCounts();
             loaddata();
         }
 
+        // ── Summary cards ──
         private void loadSummaryCounts()
         {
-            MySqlConnection conn = new MySqlConnection(connstring);
-            MySqlCommand cmd = new MySqlCommand();
-            MySqlDataReader rd;
-
-            try
+            using (MySqlConnection conn = new MySqlConnection(connstring))
             {
-                conn.Open();
-                cmd.Connection = conn;
-
-                string doctorFilter = "";
-                if (currentDoctorID != "")
+                try
                 {
-                    doctorFilter = " WHERE doctor_id = @did";
-                    cmd.Parameters.AddWithValue("@did", currentDoctorID);
-                }
+                    conn.Open();
 
-                cmd.CommandText = "SELECT " +
-                    "COUNT(*) AS total_assigned, " +
-                    "SUM(CASE WHEN status = 'Completed' THEN 1 ELSE 0 END) AS total_completed " +
-                    "FROM Appointments" + doctorFilter;
+                    string sql = "SELECT " +
+                        "COUNT(*) AS total_assigned, " +
+                        "SUM(CASE WHEN status = 'Completed' THEN 1 ELSE 0 END) AS total_completed " +
+                        "FROM Appointments";
 
-                rd = cmd.ExecuteReader();
-                if (rd.Read())
-                {
-                    lblAssignedCount.Text = rd["total_assigned"].ToString();
+                    if (!string.IsNullOrEmpty(currentDoctorID))
+                        sql += " WHERE doctor_id = @did";
 
-                    if (rd["total_completed"] == DBNull.Value)
+                    using (MySqlCommand cmd = new MySqlCommand(sql, conn))
                     {
-                        lblCompletedCount.Text = "0";
-                    }
-                    else
-                    {
-                        lblCompletedCount.Text = rd["total_completed"].ToString();
+                        if (!string.IsNullOrEmpty(currentDoctorID))
+                            cmd.Parameters.AddWithValue("@did", currentDoctorID);
+
+                        using (MySqlDataReader rd = cmd.ExecuteReader())
+                        {
+                            if (rd.Read())
+                            {
+                                lblAssignedCount.Text = rd["total_assigned"].ToString();
+                                lblCompletedCount.Text = rd["total_completed"] == DBNull.Value
+                                    ? "0"
+                                    : rd["total_completed"].ToString();
+                            }
+                        }
                     }
                 }
-                rd.Close();
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Error loading doctor summary: " + ex.Message, "Database Error",
-                    MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-            finally
-            {
-                if (conn.State == ConnectionState.Open)
+                catch (Exception ex)
                 {
-                    conn.Close();
+                    lblAssignedCount.Text = "-";
+                    lblCompletedCount.Text = "-";
+                    System.Diagnostics.Debug.WriteLine("loadSummaryCounts error: " + ex.Message);
                 }
             }
         }
 
+        // ── Appointment grid ──────────────────────────────────────────────────────
         public void loaddata()
         {
-            MySqlConnection conn = new MySqlConnection(connstring);
-            MySqlCommand cmd = new MySqlCommand();
-            DataSet ds = new DataSet();
-            MySqlDataAdapter da = new MySqlDataAdapter();
+            string searchKeyword = txtSearch.Text.Trim();
+            string selectedStatus = cmbStatus.SelectedItem?.ToString() ?? "All";
 
-            try
+            string sql =
+                "SELECT a.appointment_id AS `Appt ID`, " +
+                "a.patient_id AS `Patient ID`, " +
+                "p.full_name AS `Patient Name`, " +
+                "a.reason AS `Reason / Complaint`, " +
+                "DATE_FORMAT(a.scheduled_date, '%Y-%m-%d') AS `Date`, " +
+                "a.scheduled_time AS `Time`, " +
+                "a.status AS `Status` " +
+                "FROM Appointments a " +
+                "INNER JOIN Patients p ON a.patient_id = p.patient_id " +
+                "WHERE 1 = 1 ";
+
+            if (!string.IsNullOrEmpty(currentDoctorID))
+                sql += "AND a.doctor_id = @did ";
+
+            if (!string.IsNullOrEmpty(searchKeyword))
+                sql += "AND (a.patient_id LIKE @search OR p.full_name LIKE @search) ";
+
+            if (selectedStatus != "All")
+                sql += "AND a.status = @status ";
+
+            sql += "ORDER BY a.scheduled_date DESC, a.scheduled_time ASC";
+
+            using (MySqlConnection conn = new MySqlConnection(connstring))
+            using (MySqlCommand cmd = new MySqlCommand(sql, conn))
+            using (MySqlDataAdapter da = new MySqlDataAdapter(cmd))
             {
-                conn.Open();
-
-                string searchKeyword = txtSearch.Text.Trim();
-                string selectedStatus = "All";
-                if (cmbStatus.SelectedItem != null)
+                try
                 {
-                    selectedStatus = cmbStatus.SelectedItem.ToString();
+                    if (!string.IsNullOrEmpty(currentDoctorID))
+                        cmd.Parameters.AddWithValue("@did", currentDoctorID);
+
+                    if (!string.IsNullOrEmpty(searchKeyword))
+                        cmd.Parameters.AddWithValue("@search", "%" + searchKeyword + "%");
+
+                    if (selectedStatus != "All")
+                        cmd.Parameters.AddWithValue("@status", selectedStatus);
+
+                    DataTable dt = new DataTable();
+                    da.Fill(dt);
+
+                    dgvAppointments.DataSource = dt;
+
+                    // Hide the raw Appt ID column but keep it in the data for navigation
+                    if (dgvAppointments.Columns.Contains("Appt ID"))
+                        dgvAppointments.Columns["Appt ID"].Visible = false;
                 }
-
-                string query = "SELECT a.appointment_id AS `Appointment ID`, " +
-                    "a.patient_id AS `Patient ID`, " +
-                    "p.full_name AS `Patient Name`, " +
-                    "a.reason AS `Reason / Complaint`, " +
-                    "a.scheduled_date AS `Date`, " +
-                    "a.scheduled_time AS `Time`, " +
-                    "a.status AS `Status` " +
-                    "FROM Appointments a " +
-                    "INNER JOIN Patients p ON a.patient_id = p.patient_id " +
-                    "WHERE 1 = 1 ";
-
-                if (currentDoctorID != "")
+                catch (Exception ex)
                 {
-                    query += "AND a.doctor_id = @did ";
-                    cmd.Parameters.AddWithValue("@did", currentDoctorID);
-                }
-
-                if (searchKeyword != "")
-                {
-                    query += "AND (a.patient_id LIKE @search OR p.full_name LIKE @search) ";
-                    cmd.Parameters.AddWithValue("@search", "%" + searchKeyword + "%");
-                }
-
-                if (selectedStatus != "All")
-                {
-                    query += "AND a.status = @status ";
-                    cmd.Parameters.AddWithValue("@status", selectedStatus);
-                }
-
-                query += "ORDER BY a.scheduled_date DESC, a.scheduled_time ASC";
-
-                cmd.CommandText = query;
-                cmd.Connection = conn;
-
-                da.SelectCommand = cmd;
-                da.Fill(ds, "appointments");
-
-                dgvAppointments.DataSource = ds;
-                dgvAppointments.DataMember = "appointments";
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Error loading assigned patients: " + ex.Message, "Database Error",
-                    MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-            finally
-            {
-                if (conn.State == ConnectionState.Open)
-                {
-                    conn.Close();
+                    MessageBox.Show("Error loading appointments: " + ex.Message,
+                        "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
         }
 
+        // ── Grid row double-click → open Health Checkup for that appointment ─────
+        private void dgvAppointments_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0) return;
+
+            try
+            {
+                DataGridViewRow row = dgvAppointments.Rows[e.RowIndex];
+                string status = row.Cells["Status"].Value?.ToString() ?? "";
+
+                if (status == "Completed" || status == "Cancelled" || status == "No-Show")
+                {
+                    MessageBox.Show(
+                        $"This appointment is already marked as '{status}' and cannot be opened for consultation.",
+                        "Cannot Open", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    return;
+                }
+
+                int appointmentId = Convert.ToInt32(row.Cells["Appt ID"].Value);
+                string patientId = row.Cells["Patient ID"].Value?.ToString() ?? "";
+
+                // Invoke the callback so DoctorForm opens the checkup panel
+                OnOpenCheckup?.Invoke(patientId, appointmentId);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error opening checkup: " + ex.Message,
+                    "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        //  Toolbar events 
         private void txtSearch_TextChanged(object sender, EventArgs e)
         {
             loaddata();
@@ -164,7 +190,11 @@ namespace Patient_Info_and_Billing_System.Doctor
 
         private void btnRefresh_Click(object sender, EventArgs e)
         {
-            loadSummaryCounts();
+            Refresh();
+        }
+
+        private void searchBtn_Click(object sender, EventArgs e)
+        {
             loaddata();
         }
     }

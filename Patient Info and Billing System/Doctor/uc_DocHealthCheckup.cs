@@ -10,12 +10,18 @@ using System.Windows.Forms;
 
 namespace Patient_Info_and_Billing_System.Doctor
 {
-    public partial class DocHealthCheckUp : UserControl
+    public partial class uc_DocHealthCheckUp : UserControl
     {
         string connstring = "server=localhost; database=metro_care_db; uid=root";
 
         public string currentDoctorID = "";
         public string currentDoctorName = "";
+
+        // Set by DoctorForm when navigating from dashboard row double-click
+        public int PreSelectAppointmentId = 0;
+
+        // Fires after a checkup record is successfully saved
+        public Action OnCheckupSaved;
 
         int selectedAppointmentId = 0;
         string selectedPatientId = "";
@@ -27,7 +33,7 @@ namespace Patient_Info_and_Billing_System.Doctor
         decimal selectedTemp = 0;
         decimal selectedWeight = 0;
 
-        public DocHealthCheckUp()
+        public uc_DocHealthCheckUp()
         {
             InitializeComponent();
         }
@@ -44,6 +50,21 @@ namespace Patient_Info_and_Billing_System.Doctor
             loadCatalogs();
             clearFields();
             loaddata();
+
+            // If the dashboard pre-selected an appointment, auto-select it in the queue
+            if (PreSelectAppointmentId != 0)
+            {
+                for (int i = 0; i < dgvQueue.Rows.Count; i++)
+                {
+                    var cellVal = dgvQueue.Rows[i].Cells["appointment_id"].Value;
+                    if (cellVal != null && Convert.ToInt32(cellVal) == PreSelectAppointmentId)
+                    {
+                        dgvQueue.Rows[i].Selected = true;
+                        dgvQueue_CellClick(dgvQueue, new DataGridViewCellEventArgs(0, i));
+                        break;
+                    }
+                }
+            }
         }
 
         void loadCatalogs()
@@ -117,13 +138,9 @@ namespace Patient_Info_and_Billing_System.Doctor
             {
                 conn.Open();
 
-                cmd.CommandText = "SELECT a.appointment_id, a.patient_id, p.full_name, " +
-                                  "COALESCE(r.room_name, 'Not assigned') AS room_name, " +
-                                  "a.reason, a.scheduled_time, a.status " +
-                                  "FROM Appointments a " +
-                                  "INNER JOIN Patients p ON a.patient_id = p.patient_id " +
-                                  "LEFT JOIN rooms r ON a.room_id = r.room_id " +
-                                  "WHERE a.status IN ('Scheduled', 'In Consultation') AND a.scheduled_date = CURDATE() AND a.doctor_id = @did " +
+                cmd.CommandText = "SELECT a.appointment_id, a.patient_id, p.full_name, a.reason, a.scheduled_time " +
+                                  "FROM Appointments a INNER JOIN Patients p ON a.patient_id = p.patient_id " +
+                                  "WHERE a.status = 'Scheduled' AND a.scheduled_date = CURDATE() AND a.doctor_id = @did " +
                                   "AND (p.full_name LIKE @search OR p.patient_id LIKE @search) " +
                                   "ORDER BY a.scheduled_time ASC, a.appointment_id ASC";
                 cmd.Connection = conn;
@@ -138,10 +155,8 @@ namespace Patient_Info_and_Billing_System.Doctor
                 dgvQueue.Columns["appointment_id"].Visible = false;
                 dgvQueue.Columns["patient_id"].HeaderText = "Patient ID";
                 dgvQueue.Columns["full_name"].HeaderText = "Patient Name";
-                dgvQueue.Columns["room_name"].HeaderText = "Room";
                 dgvQueue.Columns["reason"].HeaderText = "Complaint";
                 dgvQueue.Columns["scheduled_time"].HeaderText = "Time";
-                dgvQueue.Columns["status"].HeaderText = "Status";
 
                 dgvQueue.ClearSelection();
                 for (int i = 0; i < dgvQueue.Rows.Count; i++)
@@ -202,40 +217,11 @@ namespace Patient_Info_and_Billing_System.Doctor
                 selectedComplaint = dgvQueue.Rows[e.RowIndex].Cells["reason"].Value.ToString();
 
                 loadPatientDetails(selectedPatientId);
-                updateAppointmentStatus(selectedAppointmentId, "In Consultation");
                 logPatientAccess(selectedPatientId, "Opened patient for consultation");
-                loaddata();
             }
             catch (Exception ex)
             {
                 MessageBox.Show("Error selecting patient: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-        }
-
-        void updateAppointmentStatus(int appointmentId, string newStatus)
-        {
-            MySqlConnection conn = new MySqlConnection(connstring);
-            MySqlCommand cmd = new MySqlCommand();
-
-            try
-            {
-                conn.Open();
-                cmd.CommandText = "UPDATE Appointments SET status = @status WHERE appointment_id = @aid";
-                cmd.Connection = conn;
-                cmd.Parameters.AddWithValue("@status", newStatus);
-                cmd.Parameters.AddWithValue("@aid", appointmentId);
-                cmd.ExecuteNonQuery();
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Error updating appointment status: " + ex.Message, "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-            finally
-            {
-                if (conn.State == ConnectionState.Open)
-                {
-                    conn.Close();
-                }
             }
         }
 
@@ -324,15 +310,10 @@ namespace Patient_Info_and_Billing_System.Doctor
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Error logging access: " + ex.Message, "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Error logging access: " + ex.Message, "Database Error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-            finally
-            {
-                if (conn.State == ConnectionState.Open)
-                {
-                    conn.Close();
-                }
-            }
+       
         }
 
         private void button1_Click(object sender, EventArgs e)
@@ -569,10 +550,14 @@ namespace Patient_Info_and_Billing_System.Doctor
 
                 trans.Commit();
 
-                MessageBox.Show("RECORD SAVE", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("RECORD SAVE", "Success",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                 clearFields();
                 loaddata();
+
+                // Notify DoctorForm so the dashboard refreshes its counts
+                OnCheckupSaved.Invoke();
             }
             catch (Exception ex)
             {
@@ -588,13 +573,7 @@ namespace Patient_Info_and_Billing_System.Doctor
                 }
                 MessageBox.Show("Error saving record: " + ex.Message, "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-            finally
-            {
-                if (conn.State == ConnectionState.Open)
-                {
-                    conn.Close();
-                }
-            }
+           
         }
 
         private void button5_Click(object sender, EventArgs e)
@@ -625,12 +604,6 @@ namespace Patient_Info_and_Billing_System.Doctor
                 return;
             }
 
-            if (dataGridView2.Rows.Count == 0)
-            {
-                MessageBox.Show("There are no medicines to print.", "Empty Prescription", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
             try
             {
                 PrintDialog objPrintDialog = new PrintDialog();
@@ -642,61 +615,130 @@ namespace Patient_Info_and_Billing_System.Doctor
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Error printing prescription: " + ex.Message, "Print Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Error printing clinical form: " + ex.Message, "Print Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
         private void printDocument1_PrintPage(object sender, PrintPageEventArgs e)
         {
-            Font fontTitle = new Font("Segoe UI", 18, FontStyle.Bold);
-            Font fontBold = new Font("Segoe UI", 11, FontStyle.Bold);
-            Font fontNormal = new Font("Segoe UI", 11);
+            Font fontTitle = new Font("Segoe UI", 16, FontStyle.Bold);
+            Font fontSection = new Font("Segoe UI", 11, FontStyle.Bold);
+            Font fontBold = new Font("Segoe UI", 10, FontStyle.Bold);
+            Font fontNormal = new Font("Segoe UI", 10);
             int x = 60;
-            int y = 60;
+            int y = 50;
+            int contentWidth = e.PageBounds.Width - 120;
 
             e.Graphics.DrawString("METRO CARE", fontTitle, Brushes.Black, x, y);
-            y += 40;
-            e.Graphics.DrawString("PRESCRIPTION", fontBold, Brushes.Black, x, y);
-            y += 35;
+            y += 28;
+            e.Graphics.DrawString("CLINICAL CONSULTATION, PRESCRIPTION & LAB REQUEST FORM", fontSection, Brushes.Black, x, y);
+            y += 30;
 
+            // patient profile and vitals
             e.Graphics.DrawString("Patient: " + label1.Text, fontNormal, Brushes.Black, x, y);
             e.Graphics.DrawString("Date: " + DateTime.Now.ToString("MMMM dd, yyyy"), fontNormal, Brushes.Black, 520, y);
-            y += 25;
-            e.Graphics.DrawString("Patient ID: " + patientidLabel.Text, fontNormal, Brushes.Black, x, y);
-            y += 25;
+            y += 20;
+            e.Graphics.DrawString("Patient ID: " + patientidLabel.Text + "   |   Blood Type: " + btLabel.Text, fontNormal, Brushes.Black, x, y);
+            y += 20;
             e.Graphics.DrawString("Age / Sex: " + ageLabel.Text + " / " + genderLabel.Text, fontNormal, Brushes.Black, x, y);
-            y += 25;
-            e.Graphics.DrawString("Allergy: " + label22.Text, fontNormal, Brushes.Black, x, y);
-            y += 45;
+            y += 20;
+            e.Graphics.DrawString("Allergies: " + label22.Text, fontNormal, Brushes.Black, x, y);
+            y += 20;
+            e.Graphics.DrawString("Vitals - BP: " + bpLabel.Text + "   |   Pulse: " + prLabel.Text + "   |   Weight: " + weightLabel.Text, fontNormal, Brushes.Black, x, y);
+            y += 30;
 
-            e.Graphics.DrawString("Rx", fontTitle, Brushes.Black, x, y);
-            y += 45;
+            // diagnosis and clinical notes
+            e.Graphics.DrawString("CLINICAL DIAGNOSIS", fontSection, Brushes.Black, x, y);
+            y += 22;
+            e.Graphics.DrawString("Chief Complaint: " + textBox2.Text, fontNormal, Brushes.Black, new RectangleF(x, y, contentWidth, 38));
+            y += 36;
+            e.Graphics.DrawString("Findings: " + textBox4.Text, fontNormal, Brushes.Black, new RectangleF(x, y, contentWidth, 38));
+            y += 36;
+            e.Graphics.DrawString("Final Diagnosis: " + textBox5.Text, fontBold, Brushes.Black, new RectangleF(x, y, contentWidth, 38));
+            y += 38;
 
-            for (int i = 0; i < dataGridView2.Rows.Count; i++)
+            // medprescription para sa patients
+            e.Graphics.DrawString("MEDICATION PRESCRIPTION (Rx)", fontSection, Brushes.Black, x, y);
+            y += 24;
+
+            if (dataGridView2.Rows.Count == 0)
             {
-                string line = (i + 1) + ". " + dataGridView2.Rows[i].Cells[0].Value.ToString() +
-                              " - " + dataGridView2.Rows[i].Cells[1].Value.ToString() +
-                              ", " + dataGridView2.Rows[i].Cells[2].Value.ToString() +
-                              " for " + dataGridView2.Rows[i].Cells[3].Value.ToString();
-                e.Graphics.DrawString(line, fontBold, Brushes.Black, x, y);
-                y += 22;
-
-                string instruction = dataGridView2.Rows[i].Cells[4].Value.ToString();
-                if (!string.IsNullOrEmpty(instruction))
+                e.Graphics.DrawString("None prescribed.", fontNormal, Brushes.Black, x, y);
+                y += 24;
+            }
+            else
+            {
+                for (int i = 0; i < dataGridView2.Rows.Count; i++)
                 {
-                    e.Graphics.DrawString("Instruction: " + instruction, fontNormal, Brushes.Black, x + 20, y);
-                    y += 22;
+                    string medName = dataGridView2.Rows[i].Cells[0].Value != null ? dataGridView2.Rows[i].Cells[0].Value.ToString() : "";
+                    string dosage = dataGridView2.Rows[i].Cells[1].Value != null ? dataGridView2.Rows[i].Cells[1].Value.ToString() : "";
+                    string freq = dataGridView2.Rows[i].Cells[2].Value != null ? dataGridView2.Rows[i].Cells[2].Value.ToString() : "";
+                    string duration = dataGridView2.Rows[i].Cells[3].Value != null ? dataGridView2.Rows[i].Cells[3].Value.ToString() : "";
+                    string instruction = dataGridView2.Rows[i].Cells[4].Value != null ? dataGridView2.Rows[i].Cells[4].Value.ToString() : "";
+
+                    string line = (i + 1) + ". " + medName + " - " + dosage + ", " + freq + " for " + duration;
+                    e.Graphics.DrawString(line, fontBold, Brushes.Black, x, y);
+                    y += 18;
+
+                    if (instruction != "")
+                    {
+                        e.Graphics.DrawString("Instruction: " + instruction, fontNormal, Brushes.Black, x + 20, y);
+                        y += 18;
+                    }
+                    y += 4;
                 }
-                y += 8;
             }
 
-            y += 20;
-            e.Graphics.DrawString("Plan and Advice:", fontBold, Brushes.Black, x, y);
-            y += 25;
-            e.Graphics.DrawString(textBox3.Text, fontNormal, Brushes.Black, new RectangleF(x, y, e.PageBounds.Width - 120, 150));
+            y += 12;
 
-            e.Graphics.DrawString("______________________________", fontNormal, Brushes.Black, 480, e.PageBounds.Height - 140);
-            e.Graphics.DrawString("Dr. " + currentDoctorName, fontNormal, Brushes.Black, 520, e.PageBounds.Height - 115);
+            // para sa lab requests sa checkup ng patient in doctor forms
+            e.Graphics.DrawString("LABORATORY REQUESTS", fontSection, Brushes.Black, x, y);
+            y += 24;
+
+            if (dataGridView3.Rows.Count == 0)
+            {
+                e.Graphics.DrawString("None requested.", fontNormal, Brushes.Black, x, y);
+                y += 24;
+            }
+            else
+            {
+                for (int i = 0; i < dataGridView3.Rows.Count; i++)
+                {
+                    string testName = "";
+                    if (dataGridView3.Rows[i].Cells[0].Value != null)
+                    {
+                        testName = dataGridView3.Rows[i].Cells[0].Value.ToString();
+                    }
+
+                    string urgency = "";
+                    if (dataGridView3.Rows[i].Cells[1].Value != null)
+                    {
+                        urgency = dataGridView3.Rows[i].Cells[1].Value.ToString();
+                    }
+
+                    string indication = "";
+                    if (dataGridView3.Rows[i].Cells[2].Value != null)
+                    {
+                        indication = dataGridView3.Rows[i].Cells[2].Value.ToString();
+                    }
+
+                    string labLine = (i + 1) + ". " + testName + " (" + urgency + ")";
+                    if (indication != "")
+                    {
+                        labLine = labLine + " - " + indication;
+                    }
+                    e.Graphics.DrawString(labLine, fontNormal, Brushes.Black, x, y);
+                    y += 20;
+                }
+            }
+
+            y += 12;
+            e.Graphics.DrawString("Plan and Advice:", fontBold, Brushes.Black, x, y);
+            y += 20;
+            e.Graphics.DrawString(textBox3.Text, fontNormal, Brushes.Black, new RectangleF(x, y, contentWidth, 90));
+
+            e.Graphics.DrawString("______________________________", fontNormal, Brushes.Black, 480, e.PageBounds.Height - 100);
+            e.Graphics.DrawString("Dr. " + currentDoctorName, fontNormal, Brushes.Black, 520, e.PageBounds.Height - 78);
         }
 
         void clearFields()

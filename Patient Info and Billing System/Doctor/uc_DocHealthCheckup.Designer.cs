@@ -1,6 +1,6 @@
 namespace Patient_Info_and_Billing_System.Doctor
 {
-    partial class DocHealthCheckUp
+    partial class uc_DocHealthCheckUp
     {
         /// <summary> 
         /// Required designer variable.

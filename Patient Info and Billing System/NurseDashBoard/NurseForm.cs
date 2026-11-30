@@ -86,7 +86,7 @@ namespace NurseDashBoard
 
         private void btn_ptntrec_Click(object sender, EventArgs e)
         {
-            PatientForm frm = new PatientForm();
+            uc_PatientRecords frm = new uc_PatientRecords();
 
 
 

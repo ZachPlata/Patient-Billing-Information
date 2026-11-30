@@ -221,9 +221,9 @@ namespace Patient_Info_and_Billing_System.Admin
                 cboRoomType.Text = objRow.Cells["room_type"].Value.ToString();
                 cboStatus.Text = objRow.Cells["status"].Value.ToString();
 
-                if (objRow.Cells["doctor_id"].Value != DBNull.Value)
+                if (objRow.Cells["doctor_id"].Value != DBNull.Value && objRow.Cells["doctor_id"].Value != null)
                 {
-                    cboDoctor.SelectedValue = Convert.ToInt32(objRow.Cells["doctor_id"].Value);
+                    cboDoctor.SelectedValue = objRow.Cells["doctor_id"].Value.ToString();
                 }
                 else
                 {
@@ -474,14 +474,16 @@ namespace Patient_Info_and_Billing_System.Admin
                     return;
                 }
 
-                int doctorId = Convert.ToInt32(cboDoctor.SelectedValue);
+                string doctorId = cboDoctor.SelectedValue.ToString() ?? "";
 
                 MySqlConnection conn = new MySqlConnection(connString);
                 conn.Open();
 
                 MySqlCommand checkCmd = new MySqlCommand();
                 checkCmd.Connection = conn;
-                checkCmd.CommandText = "SELECT COUNT(*) FROM rooms WHERE doctor_id = " + doctorId + " AND room_id <> " + selectedRoomID;
+                checkCmd.CommandText = "SELECT COUNT(*) FROM rooms WHERE doctor_id = @doctor_id AND room_id <> @room_id";
+                checkCmd.Parameters.AddWithValue("@doctor_id", doctorId);
+                checkCmd.Parameters.AddWithValue("@room_id", selectedRoomID);
                 int existing = Convert.ToInt32(checkCmd.ExecuteScalar());
 
                 if (existing > 0)
@@ -502,7 +504,9 @@ namespace Patient_Info_and_Billing_System.Admin
 
                 MySqlCommand cmd = new MySqlCommand();
                 cmd.Connection = conn;
-                cmd.CommandText = "UPDATE rooms SET doctor_id = " + doctorId + " WHERE room_id = " + selectedRoomID;
+                cmd.CommandText = "UPDATE rooms SET doctor_id = @doctor_id WHERE room_id = @room_id";
+                cmd.Parameters.AddWithValue("@doctor_id", doctorId);
+                cmd.Parameters.AddWithValue("@room_id", selectedRoomID);
                 cmd.ExecuteNonQuery();
                 conn.Close();
 
