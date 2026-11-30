@@ -47,6 +47,7 @@ namespace Patient_Info_and_Billing_System.LogIn
             label2 = new Label();
             label1 = new Label();
             groupBox2 = new GroupBox();
+            button6 = new Button();
             button5 = new Button();
             button4 = new Button();
             button3 = new Button();
@@ -70,6 +71,7 @@ namespace Patient_Info_and_Billing_System.LogIn
             txtUser.Name = "txtUser";
             txtUser.Size = new Size(369, 22);
             txtUser.TabIndex = 1;
+            txtUser.Text = "nurs";
             txtUser.WordWrap = false;
             txtUser.TextChanged += txtUser_TextChanged;
             // 
@@ -142,7 +144,7 @@ namespace Patient_Info_and_Billing_System.LogIn
             panel2.Dock = DockStyle.Top;
             panel2.Location = new Point(0, 0);
             panel2.Name = "panel2";
-            panel2.Size = new Size(570, 108);
+            panel2.Size = new Size(575, 108);
             panel2.TabIndex = 10;
             // 
             // label4
@@ -182,7 +184,7 @@ namespace Patient_Info_and_Billing_System.LogIn
             groupBox1.Controls.Add(button1);
             groupBox1.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             groupBox1.ForeColor = Color.FromArgb(17, 34, 64);
-            groupBox1.Location = new Point(40, 234);
+            groupBox1.Location = new Point(42, 252);
             groupBox1.Name = "groupBox1";
             groupBox1.Size = new Size(493, 298);
             groupBox1.TabIndex = 11;
@@ -272,6 +274,7 @@ namespace Patient_Info_and_Billing_System.LogIn
             // groupBox2
             // 
             groupBox2.BackColor = Color.FromArgb(250, 249, 246);
+            groupBox2.Controls.Add(button6);
             groupBox2.Controls.Add(button5);
             groupBox2.Controls.Add(button4);
             groupBox2.Controls.Add(button3);
@@ -279,18 +282,29 @@ namespace Patient_Info_and_Billing_System.LogIn
             groupBox2.ForeColor = Color.FromArgb(17, 34, 64);
             groupBox2.Location = new Point(42, 132);
             groupBox2.Name = "groupBox2";
-            groupBox2.Size = new Size(491, 75);
+            groupBox2.Size = new Size(493, 114);
             groupBox2.TabIndex = 12;
             groupBox2.TabStop = false;
             groupBox2.Text = "SELECT ACCESS ROLE";
             groupBox2.Enter += groupBox2_Enter;
             // 
+            // button6
+            // 
+            button6.FlatAppearance.MouseDownBackColor = Color.FromArgb(17, 34, 64);
+            button6.Location = new Point(255, 64);
+            button6.Name = "button6";
+            button6.Size = new Size(192, 36);
+            button6.TabIndex = 3;
+            button6.Text = "BILLING STAFF";
+            button6.UseVisualStyleBackColor = true;
+            button6.Click += button6_Click;
+            // 
             // button5
             // 
             button5.FlatAppearance.MouseDownBackColor = Color.FromArgb(17, 34, 64);
-            button5.Location = new Point(340, 20);
+            button5.Location = new Point(255, 22);
             button5.Name = "button5";
-            button5.Size = new Size(131, 36);
+            button5.Size = new Size(192, 36);
             button5.TabIndex = 2;
             button5.Text = "NURSE";
             button5.UseVisualStyleBackColor = true;
@@ -299,9 +313,9 @@ namespace Patient_Info_and_Billing_System.LogIn
             // button4
             // 
             button4.FlatAppearance.MouseDownBackColor = Color.FromArgb(17, 34, 64);
-            button4.Location = new Point(180, 20);
+            button4.Location = new Point(21, 64);
             button4.Name = "button4";
-            button4.Size = new Size(131, 36);
+            button4.Size = new Size(208, 36);
             button4.TabIndex = 1;
             button4.Text = "DOCTOR";
             button4.UseVisualStyleBackColor = true;
@@ -312,7 +326,7 @@ namespace Patient_Info_and_Billing_System.LogIn
             button3.FlatAppearance.MouseDownBackColor = Color.FromArgb(17, 34, 64);
             button3.Location = new Point(21, 22);
             button3.Name = "button3";
-            button3.Size = new Size(131, 36);
+            button3.Size = new Size(208, 36);
             button3.TabIndex = 0;
             button3.Text = "ADMIN";
             button3.UseVisualStyleBackColor = true;
@@ -322,7 +336,7 @@ namespace Patient_Info_and_Billing_System.LogIn
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(570, 562);
+            ClientSize = new Size(575, 562);
             Controls.Add(groupBox2);
             Controls.Add(groupBox1);
             Controls.Add(panel2);
@@ -373,5 +387,6 @@ namespace Patient_Info_and_Billing_System.LogIn
         private Button button5;
         private Button button4;
         private Button button3;
+        private Button button6;
     }
 }

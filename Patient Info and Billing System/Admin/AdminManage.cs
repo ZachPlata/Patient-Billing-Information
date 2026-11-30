@@ -17,6 +17,15 @@ namespace Patient_Info_and_Billing_System.Admin
         {
             InitializeComponent();
             loadstaffdata(userTable, "Admin");
+            hideSpecialtyColumn();
+        }
+
+        void hideSpecialtyColumn()
+        {
+            if (userTable.Columns["specialty"] != null)
+            {
+                userTable.Columns["specialty"].Visible = false;
+            }
         }
 
         private string getStatus()
@@ -91,6 +100,7 @@ namespace Patient_Info_and_Billing_System.Admin
             {
                 CreateStaffAccount(txt_Fullname.Text, txt_Username.Text, txt_Password.Text, "Admin", "", textBox5.Text, textBox6.Text, getStatus());
                 loadstaffdata(userTable, "Admin");
+                hideSpecialtyColumn();
                 clearFields();
             }
             else
@@ -125,6 +135,7 @@ namespace Patient_Info_and_Billing_System.Admin
                 getStatus()
             );
             loadstaffdata(userTable, "Admin");
+            hideSpecialtyColumn();
             clearFields();
         }
 
@@ -139,6 +150,7 @@ namespace Patient_Info_and_Billing_System.Admin
 
             DeleteStaffAccount(userId);
             loadstaffdata(userTable, "Admin");
+            hideSpecialtyColumn();
             clearFields();
         }
 
@@ -174,6 +186,7 @@ namespace Patient_Info_and_Billing_System.Admin
         private void button5_Click(object sender, EventArgs e)
         {
             SearchStaff(userTable, "Admin", searchText.Text.Trim());
+            hideSpecialtyColumn();
         }
 
         private void button6_Click(object sender, EventArgs e)
@@ -181,6 +194,7 @@ namespace Patient_Info_and_Billing_System.Admin
             searchText.Clear();
             comboBox1.SelectedIndex = -1;
             loadstaffdata(userTable, "Admin");
+            hideSpecialtyColumn();
         }
 
         private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
@@ -199,6 +213,7 @@ namespace Patient_Info_and_Billing_System.Admin
             {
                 FilterByStatus(userTable, "Admin", selectedStatus);
             }
+            hideSpecialtyColumn();
         }
     }
 }

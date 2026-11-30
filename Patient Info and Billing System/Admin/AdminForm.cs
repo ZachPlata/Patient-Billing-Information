@@ -98,12 +98,7 @@ namespace Patient_Info_and_Billing_System.Admin
 
         }
 
-        private void LogOut_Click(object sender, EventArgs e)
-        {
-            SignIn frm = new SignIn();
-            frm.Show();
-            this.Close();
-        }
+
 
         private void label11_Click(object sender, EventArgs e)
         {
@@ -118,6 +113,13 @@ namespace Patient_Info_and_Billing_System.Admin
         private void userLabel_Click(object sender, EventArgs e)
         {
 
+        }
+
+        private void LogOut_Click_1(object sender, EventArgs e)
+        {
+            SignIn frm = new SignIn();
+            frm.Show();
+            this.Close();
         }
     }
 }

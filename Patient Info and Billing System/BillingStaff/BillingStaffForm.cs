@@ -1,3 +1,4 @@
+using Patient_Info_and_Billing_System.LogIn;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -5,6 +6,7 @@ using System.Data;
 using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
+using Patient_Info_and_Billing_System.LogIn;
 
 namespace Patient_Info_and_Billing_System.BillingStaff
 {
@@ -61,6 +63,18 @@ namespace Patient_Info_and_Billing_System.BillingStaff
         private void date_Click(object sender, EventArgs e)
         {
 
+        }
+
+        private void BillingStaffForm_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        private void LogOut_Click(object sender, EventArgs e)
+        {
+            SignIn frm = new SignIn();
+            frm.Show();
+            this.Close();
         }
     }
 }

@@ -23,6 +23,7 @@ namespace Patient_Info_and_Billing_System
             if (PatUtil_PatIdTxtBox.Text.Trim() == "")
             {
                 dataGridView1.DataSource = null;
+                summarydgv.DataSource = null;
                 label9.Text = "Estimated Cost: ₱ 0.00";
                 return;
             }
@@ -30,6 +31,7 @@ namespace Patient_Info_and_Billing_System
             MySqlConnection conn = new MySqlConnection("server=localhost; database=metro_care_db; uid=root");
             MySqlCommand cmd = new MySqlCommand();
             DataSet ds = new DataSet();
+            DataSet ds2 = new DataSet();
             MySqlDataAdapter da = new MySqlDataAdapter();
 
             conn.Open();
@@ -54,6 +56,17 @@ namespace Patient_Info_and_Billing_System
             da.Fill(ds, "abc");
             dataGridView1.DataSource = ds;
             dataGridView1.DataMember = "abc";
+
+            cmd.CommandText = "SELECT li.item_type AS `Category`, SUM(li.subtotal) AS `Total` " +
+                              "FROM BillingLineItems li " +
+                              "INNER JOIN BillingRecords b ON li.bill_id = b.bill_id " +
+                              filter +
+                              "GROUP BY li.item_type";
+            da.SelectCommand = cmd;
+            da.Fill(ds2, "summary");
+            summarydgv.DataSource = ds2;
+            summarydgv.DataMember = "summary";
+
             conn.Close();
 
             decimal total = 0;
@@ -235,14 +248,6 @@ namespace Patient_Info_and_Billing_System
                 errorProvider1.Clear();
             }
 
-            DialogResult answer;
-            answer = MessageBox.Show("Do you want to save records?", "Saving Records", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-
-            if (answer == DialogResult.No)
-            {
-                return;
-            }
-
             string category = PatUtil_EqCatComboBox.Text;
 
             MySqlConnection conn = new MySqlConnection("server=localhost; database=metro_care_db; uid=root");
@@ -286,8 +291,88 @@ namespace Patient_Info_and_Billing_System
                 }
                 reader.Close();
             }
+            conn.Close();
 
-            // 2. Find active bill for this patient (or create one)
+            string itemDesc = PatUtil_EqDrgComboBox.Text.Trim();
+            if (PatUtil_Notes.Text.Trim() != "")
+            {
+                itemDesc = itemDesc + " (" + PatUtil_Notes.Text.Trim() + ")";
+            }
+
+            decimal price = 0;
+            decimal.TryParse(unitPrice, out price);
+            decimal subtotal = price * qty;
+
+            if (dataGridView1.DataSource == null)
+            {
+                loaddata();
+            }
+
+            DataSet ds = (DataSet)dataGridView1.DataSource;
+            DataTable dt = ds.Tables["abc"];
+            string roomText = string.IsNullOrWhiteSpace(PatUtil_RoomTxtBox.Text) ? "Outpatient / None" : PatUtil_RoomTxtBox.Text.Trim();
+            dt.Rows.Add(PatUtil_PatIdTxtBox.Text.Trim(), roomText, category, itemDesc, qty, price, subtotal);
+
+            decimal total = 0;
+            foreach (DataGridViewRow row in dataGridView1.Rows)
+            {
+                if (row.Cells["Total"] != null && row.Cells["Total"].Value != null && row.Cells["Total"].Value != DBNull.Value)
+                {
+                    decimal val;
+                    if (decimal.TryParse(row.Cells["Total"].Value.ToString(), out val))
+                    {
+                        total += val;
+                    }
+                }
+            }
+            label9.Text = "Estimated Cost: ₱ " + total.ToString("N2");
+
+            PatUtil_Notes.Clear();
+            PatUtil_QtTextBox.Text = "1";
+        }
+
+        private void button2_Click(object sender, EventArgs e)
+        {
+            if (dataGridView1.DataSource == null)
+            {
+                MessageBox.Show("Please log an item first.", "No Items", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            DataSet ds = (DataSet)dataGridView1.DataSource;
+            DataTable dt = ds.Tables["abc"];
+
+            bool hasNewRows = false;
+            foreach (DataRow row in dt.Rows)
+            {
+                if (row.RowState == DataRowState.Added)
+                {
+                    hasNewRows = true;
+                    break;
+                }
+            }
+
+            if (!hasNewRows)
+            {
+                MessageBox.Show("No new items to save.", "Nothing to Save", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            DialogResult answer;
+            answer = MessageBox.Show("Do you want to save records?", "Saving Records", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+
+            if (answer == DialogResult.No)
+            {
+                return;
+            }
+
+            MySqlConnection conn = new MySqlConnection("server=localhost; database=metro_care_db; uid=root");
+            MySqlCommand cmd = new MySqlCommand();
+            MySqlDataReader reader;
+            conn.Open();
+            cmd.Connection = conn;
+
+            // Find active bill for this patient (or create one)
             string billId = "";
             cmd.CommandText = "SELECT bill_id FROM BillingRecords WHERE patient_id = '" + PatUtil_PatIdTxtBox.Text.Trim() + "' AND billing_status != 'Paid' ORDER BY created_at DESC LIMIT 1";
             reader = cmd.ExecuteReader();
@@ -305,22 +390,27 @@ namespace Patient_Info_and_Billing_System
                 cmd.ExecuteNonQuery();
             }
 
-            // 3. Insert utilized item with database price
-            string itemDesc = PatUtil_EqDrgComboBox.Text.Trim();
-            if (PatUtil_Notes.Text.Trim() != "")
+            // Insert each newly logged item into BillingLineItems
+            foreach (DataRow row in dt.Rows)
             {
-                itemDesc = itemDesc + " (" + PatUtil_Notes.Text.Trim() + ")";
+                if (row.RowState == DataRowState.Added)
+                {
+                    string cat = row["Category"].ToString();
+                    string desc = row["Equipment / Drug / Room"].ToString().Replace("'", "''");
+                    string itemQty = row["Qty"].ToString();
+                    string itemPrice = row["Price"].ToString();
+
+                    cmd.CommandText = "INSERT INTO BillingLineItems (bill_id, item_type, description, quantity, unit_price) VALUES (" +
+                        "'" + billId + "'," +
+                        "'" + cat + "'," +
+                        "'" + desc + "'," +
+                        itemQty + "," +
+                        itemPrice + ")";
+                    cmd.ExecuteNonQuery();
+                }
             }
 
-            cmd.CommandText = "INSERT INTO BillingLineItems (bill_id, item_type, description, quantity, unit_price) VALUES (" +
-                "'" + billId + "'," +
-                "'" + category + "'," +
-                "'" + itemDesc.Replace("'", "''") + "'," +
-                PatUtil_QtTextBox.Text.Trim() + "," +
-                unitPrice + ")";
-            cmd.ExecuteNonQuery();
-
-            // 4. Update total_amount on BillingRecords
+            // Update total_amount on BillingRecords
             cmd.CommandText = "UPDATE BillingRecords SET total_amount = (SELECT COALESCE(SUM(subtotal), 0) FROM BillingLineItems WHERE bill_id = '" + billId + "') WHERE bill_id = '" + billId + "'";
             cmd.ExecuteNonQuery();
 

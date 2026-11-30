@@ -30,7 +30,6 @@ namespace Patient_Info_and_Billing_System
         {
             components = new System.ComponentModel.Container();
             errorProvider1 = new ErrorProvider(components);
-            ((System.ComponentModel.ISupportInitialize)errorProvider1).BeginInit();
             panel1 = new Panel();
             PatUtil_AdmittedTxtBox = new TextBox();
             PatUtil_DoctorTxtBox = new TextBox();
@@ -65,15 +64,22 @@ namespace Patient_Info_and_Billing_System
             label1 = new Label();
             dataGridView1 = new DataGridView();
             panel4 = new Panel();
+            summarydgv = new DataGridView();
             label9 = new Label();
             label8 = new Label();
             button2 = new Button();
+            ((System.ComponentModel.ISupportInitialize)errorProvider1).BeginInit();
             panel1.SuspendLayout();
             panel2.SuspendLayout();
             panel3.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             panel4.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)summarydgv).BeginInit();
             SuspendLayout();
+            // 
+            // errorProvider1
+            // 
+            errorProvider1.ContainerControl = this;
             // 
             // panel1
             // 
@@ -355,7 +361,7 @@ namespace Patient_Info_and_Billing_System
             // 
             // PatUtil_Notes
             // 
-            PatUtil_Notes.Location = new Point(30, 346);
+            PatUtil_Notes.Location = new Point(35, 346);
             PatUtil_Notes.Multiline = true;
             PatUtil_Notes.Name = "PatUtil_Notes";
             PatUtil_Notes.Size = new Size(591, 195);
@@ -439,6 +445,7 @@ namespace Patient_Info_and_Billing_System
             // panel4
             // 
             panel4.BackColor = SystemColors.Control;
+            panel4.Controls.Add(summarydgv);
             panel4.Controls.Add(label9);
             panel4.Controls.Add(label8);
             panel4.Controls.Add(button2);
@@ -447,13 +454,26 @@ namespace Patient_Info_and_Billing_System
             panel4.Size = new Size(836, 181);
             panel4.TabIndex = 3;
             // 
+            // summarydgv
+            // 
+            summarydgv.AllowUserToAddRows = false;
+            summarydgv.AllowUserToDeleteRows = false;
+            summarydgv.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            summarydgv.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            summarydgv.Location = new Point(19, 44);
+            summarydgv.Name = "summarydgv";
+            summarydgv.ReadOnly = true;
+            summarydgv.RowHeadersVisible = false;
+            summarydgv.Size = new Size(420, 68);
+            summarydgv.TabIndex = 25;
+            // 
             // label9
             // 
             label9.AllowDrop = true;
             label9.AutoSize = true;
             label9.Font = new Font("Segoe UI", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label9.ForeColor = Color.FromArgb(15, 23, 42);
-            label9.Location = new Point(3, 115);
+            label9.Location = new Point(19, 115);
             label9.Name = "label9";
             label9.Size = new Size(197, 32);
             label9.TabIndex = 24;
@@ -465,7 +485,7 @@ namespace Patient_Info_and_Billing_System
             label8.AutoSize = true;
             label8.Font = new Font("Segoe UI", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label8.ForeColor = Color.FromArgb(15, 23, 42);
-            label8.Location = new Point(3, 9);
+            label8.Location = new Point(19, 9);
             label8.Name = "label8";
             label8.Size = new Size(123, 32);
             label8.TabIndex = 23;
@@ -479,10 +499,7 @@ namespace Patient_Info_and_Billing_System
             button2.TabIndex = 23;
             button2.Text = "Save";
             button2.UseVisualStyleBackColor = true;
-            // 
-            // errorProvider1
-            // 
-            errorProvider1.ContainerControl = this;
+            button2.Click += button2_Click;
             // 
             // uc_PatientUtil
             // 
@@ -497,6 +514,7 @@ namespace Patient_Info_and_Billing_System
             Name = "uc_PatientUtil";
             Size = new Size(1585, 860);
             Load += uc_PatientUtil_Load;
+            ((System.ComponentModel.ISupportInitialize)errorProvider1).EndInit();
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
             panel2.ResumeLayout(false);
@@ -506,7 +524,7 @@ namespace Patient_Info_and_Billing_System
             ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
             panel4.ResumeLayout(false);
             panel4.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)errorProvider1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)summarydgv).EndInit();
             ResumeLayout(false);
         }
 
@@ -549,6 +567,7 @@ namespace Patient_Info_and_Billing_System
         private TextBox PatUtil_RoomTxtBox;
         private TextBox PatUtil_PatStatus;
         private TextBox PatUtil_PatNameTxtBox;
+        private DataGridView summarydgv;
         private ErrorProvider errorProvider1;
     }
 }

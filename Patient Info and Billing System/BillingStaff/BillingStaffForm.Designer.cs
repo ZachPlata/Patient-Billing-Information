@@ -40,7 +40,7 @@ namespace Patient_Info_and_Billing_System.BillingStaff
             SideNavBar = new Panel();
             button1 = new Button();
             label3 = new Label();
-            label2 = new Label();
+            userLabel = new Label();
             panel3 = new Panel();
             btnDrDashboard = new Button();
             label1 = new Label();
@@ -70,6 +70,7 @@ namespace Patient_Info_and_Billing_System.BillingStaff
             button4 = new Button();
             label10 = new Label();
             timer1 = new System.Windows.Forms.Timer(components);
+            LogOut = new Button();
             Header.SuspendLayout();
             SideNavBar.SuspendLayout();
             panel1.SuspendLayout();
@@ -89,42 +90,45 @@ namespace Patient_Info_and_Billing_System.BillingStaff
             Header.Controls.Add(panel5);
             Header.Controls.Add(label6);
             Header.Dock = DockStyle.Top;
-            Header.Location = new Point(0, 0);
+            Header.Location = new Point(260, 0);
+            Header.Margin = new Padding(3, 2, 3, 2);
             Header.Name = "Header";
-            Header.Size = new Size(1902, 125);
+            Header.Size = new Size(1404, 94);
             Header.TabIndex = 2;
             // 
             // panel7
             // 
             panel7.BackColor = Color.FromArgb(17, 34, 64);
-            panel7.Location = new Point(1666, 75);
+            panel7.Location = new Point(1458, 56);
+            panel7.Margin = new Padding(3, 2, 3, 2);
             panel7.Name = "panel7";
-            panel7.Size = new Size(25, 23);
+            panel7.Size = new Size(22, 17);
             panel7.TabIndex = 11;
             // 
             // timer
             // 
             timer.Font = new Font("Segoe UI Light", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            timer.Location = new Point(1697, 75);
+            timer.Location = new Point(1485, 56);
             timer.Name = "timer";
-            timer.Size = new Size(170, 23);
+            timer.Size = new Size(149, 17);
             timer.TabIndex = 3;
             timer.Text = "Time";
             // 
             // panel6
             // 
             panel6.BackColor = Color.FromArgb(17, 34, 64);
-            panel6.Location = new Point(1392, 75);
+            panel6.Location = new Point(1218, 56);
+            panel6.Margin = new Padding(3, 2, 3, 2);
             panel6.Name = "panel6";
-            panel6.Size = new Size(25, 23);
+            panel6.Size = new Size(22, 17);
             panel6.TabIndex = 10;
             // 
             // date
             // 
             date.Font = new Font("Segoe UI Light", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            date.Location = new Point(1423, 75);
+            date.Location = new Point(1245, 56);
             date.Name = "date";
-            date.Size = new Size(237, 23);
+            date.Size = new Size(207, 17);
             date.TabIndex = 2;
             date.Text = "Date";
             date.Click += date_Click;
@@ -134,18 +138,19 @@ namespace Patient_Info_and_Billing_System.BillingStaff
             label7.AutoSize = true;
             label7.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label7.ForeColor = SystemColors.AppWorkspace;
-            label7.Location = new Point(11, 75);
+            label7.Location = new Point(10, 56);
             label7.Name = "label7";
-            label7.Size = new Size(89, 23);
+            label7.Size = new Size(75, 19);
             label7.TabIndex = 9;
             label7.Text = "Balance / ";
             // 
             // panel5
             // 
             panel5.BackColor = Color.FromArgb(17, 34, 64);
-            panel5.Location = new Point(14, 31);
+            panel5.Location = new Point(12, 23);
+            panel5.Margin = new Padding(3, 2, 3, 2);
             panel5.Name = "panel5";
-            panel5.Size = new Size(53, 41);
+            panel5.Size = new Size(46, 31);
             panel5.TabIndex = 8;
             // 
             // label6
@@ -153,27 +158,30 @@ namespace Patient_Info_and_Billing_System.BillingStaff
             label6.AutoSize = true;
             label6.Font = new Font("Segoe UI", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label6.ForeColor = Color.FromArgb(15, 23, 42);
-            label6.Location = new Point(72, 31);
+            label6.Location = new Point(63, 23);
             label6.Name = "label6";
-            label6.Size = new Size(361, 41);
+            label6.Size = new Size(284, 32);
             label6.TabIndex = 6;
             label6.Text = "BILLING STAFF STATION";
             // 
             // SideNavBar
             // 
             SideNavBar.BackColor = Color.FromArgb(17, 34, 64);
+            SideNavBar.Controls.Add(LogOut);
             SideNavBar.Controls.Add(button1);
             SideNavBar.Controls.Add(label3);
-            SideNavBar.Controls.Add(label2);
+            SideNavBar.Controls.Add(userLabel);
             SideNavBar.Controls.Add(panel3);
             SideNavBar.Controls.Add(btnDrDashboard);
             SideNavBar.Controls.Add(label1);
             SideNavBar.Controls.Add(panel1);
             SideNavBar.Controls.Add(btnHlthCheckup);
             SideNavBar.Controls.Add(btnPatientRecord);
+            SideNavBar.Dock = DockStyle.Left;
             SideNavBar.Location = new Point(0, 0);
+            SideNavBar.Margin = new Padding(3, 2, 3, 2);
             SideNavBar.Name = "SideNavBar";
-            SideNavBar.Size = new Size(266, 1175);
+            SideNavBar.Size = new Size(260, 775);
             SideNavBar.TabIndex = 4;
             // 
             // button1
@@ -185,9 +193,10 @@ namespace Patient_Info_and_Billing_System.BillingStaff
             button1.FlatStyle = FlatStyle.Flat;
             button1.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             button1.ForeColor = Color.White;
-            button1.Location = new Point(0, 505);
+            button1.Location = new Point(0, 379);
+            button1.Margin = new Padding(3, 2, 3, 2);
             button1.Name = "button1";
-            button1.Size = new Size(266, 40);
+            button1.Size = new Size(233, 30);
             button1.TabIndex = 7;
             button1.Text = "Payment History";
             button1.TextAlign = ContentAlignment.MiddleLeft;
@@ -199,29 +208,30 @@ namespace Patient_Info_and_Billing_System.BillingStaff
             label3.AutoSize = true;
             label3.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label3.ForeColor = Color.FromArgb(16, 185, 129);
-            label3.Location = new Point(85, 187);
+            label3.Location = new Point(74, 140);
             label3.Name = "label3";
-            label3.Size = new Size(63, 20);
+            label3.Size = new Size(50, 15);
             label3.TabIndex = 6;
             label3.Text = "STATUS";
             // 
-            // label2
+            // userLabel
             // 
-            label2.AutoSize = true;
-            label2.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label2.ForeColor = Color.White;
-            label2.Location = new Point(85, 163);
-            label2.Name = "label2";
-            label2.Size = new Size(97, 20);
-            label2.TabIndex = 5;
-            label2.Text = "User's Name";
+            userLabel.AutoSize = true;
+            userLabel.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            userLabel.ForeColor = Color.White;
+            userLabel.Location = new Point(74, 122);
+            userLabel.Name = "userLabel";
+            userLabel.Size = new Size(77, 15);
+            userLabel.TabIndex = 5;
+            userLabel.Text = "User's Name";
             // 
             // panel3
             // 
             panel3.BackColor = Color.FromArgb(37, 99, 235);
-            panel3.Location = new Point(14, 163);
+            panel3.Location = new Point(12, 122);
+            panel3.Margin = new Padding(3, 2, 3, 2);
             panel3.Name = "panel3";
-            panel3.Size = new Size(53, 47);
+            panel3.Size = new Size(46, 35);
             panel3.TabIndex = 5;
             // 
             // btnDrDashboard
@@ -233,9 +243,10 @@ namespace Patient_Info_and_Billing_System.BillingStaff
             btnDrDashboard.FlatStyle = FlatStyle.Flat;
             btnDrDashboard.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnDrDashboard.ForeColor = Color.White;
-            btnDrDashboard.Location = new Point(0, 367);
+            btnDrDashboard.Location = new Point(0, 275);
+            btnDrDashboard.Margin = new Padding(3, 2, 3, 2);
             btnDrDashboard.Name = "btnDrDashboard";
-            btnDrDashboard.Size = new Size(266, 40);
+            btnDrDashboard.Size = new Size(233, 30);
             btnDrDashboard.TabIndex = 0;
             btnDrDashboard.Text = "Dashboard";
             btnDrDashboard.TextAlign = ContentAlignment.MiddleLeft;
@@ -246,9 +257,9 @@ namespace Patient_Info_and_Billing_System.BillingStaff
             label1.AutoSize = true;
             label1.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label1.ForeColor = Color.FromArgb(100, 116, 139);
-            label1.Location = new Point(3, 331);
+            label1.Location = new Point(3, 248);
             label1.Name = "label1";
-            label1.Size = new Size(168, 23);
+            label1.Size = new Size(142, 19);
             label1.TabIndex = 4;
             label1.Text = "Clinical Workspaces";
             // 
@@ -258,17 +269,19 @@ namespace Patient_Info_and_Billing_System.BillingStaff
             panel1.Controls.Add(panel4);
             panel1.Controls.Add(label5);
             panel1.Controls.Add(label4);
-            panel1.Location = new Point(0, 239);
+            panel1.Location = new Point(0, 179);
+            panel1.Margin = new Padding(3, 2, 3, 2);
             panel1.Name = "panel1";
-            panel1.Size = new Size(266, 76);
+            panel1.Size = new Size(233, 57);
             panel1.TabIndex = 3;
             // 
             // panel4
             // 
             panel4.BackColor = Color.FromArgb(17, 34, 64);
-            panel4.Location = new Point(14, 16);
+            panel4.Location = new Point(12, 12);
+            panel4.Margin = new Padding(3, 2, 3, 2);
             panel4.Name = "panel4";
-            panel4.Size = new Size(53, 47);
+            panel4.Size = new Size(46, 35);
             panel4.TabIndex = 7;
             // 
             // label5
@@ -276,9 +289,9 @@ namespace Patient_Info_and_Billing_System.BillingStaff
             label5.AutoSize = true;
             label5.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label5.ForeColor = Color.FromArgb(100, 116, 139);
-            label5.Location = new Point(72, 40);
+            label5.Location = new Point(63, 30);
             label5.Name = "label5";
-            label5.Size = new Size(110, 23);
+            label5.Size = new Size(91, 19);
             label5.TabIndex = 6;
             label5.Text = "ERP SYSTEM";
             // 
@@ -287,9 +300,9 @@ namespace Patient_Info_and_Billing_System.BillingStaff
             label4.AutoSize = true;
             label4.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label4.ForeColor = Color.White;
-            label4.Location = new Point(72, 12);
+            label4.Location = new Point(63, 9);
             label4.Name = "label4";
-            label4.Size = new Size(138, 28);
+            label4.Size = new Size(109, 21);
             label4.TabIndex = 5;
             label4.Text = "METRO CARE";
             // 
@@ -302,9 +315,10 @@ namespace Patient_Info_and_Billing_System.BillingStaff
             btnHlthCheckup.FlatStyle = FlatStyle.Flat;
             btnHlthCheckup.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnHlthCheckup.ForeColor = Color.White;
-            btnHlthCheckup.Location = new Point(0, 459);
+            btnHlthCheckup.Location = new Point(0, 344);
+            btnHlthCheckup.Margin = new Padding(3, 2, 3, 2);
             btnHlthCheckup.Name = "btnHlthCheckup";
-            btnHlthCheckup.Size = new Size(266, 40);
+            btnHlthCheckup.Size = new Size(233, 30);
             btnHlthCheckup.TabIndex = 2;
             btnHlthCheckup.Text = "Payment Form";
             btnHlthCheckup.TextAlign = ContentAlignment.MiddleLeft;
@@ -320,9 +334,10 @@ namespace Patient_Info_and_Billing_System.BillingStaff
             btnPatientRecord.FlatStyle = FlatStyle.Flat;
             btnPatientRecord.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnPatientRecord.ForeColor = Color.White;
-            btnPatientRecord.Location = new Point(0, 413);
+            btnPatientRecord.Location = new Point(0, 310);
+            btnPatientRecord.Margin = new Padding(3, 2, 3, 2);
             btnPatientRecord.Name = "btnPatientRecord";
-            btnPatientRecord.Size = new Size(266, 40);
+            btnPatientRecord.Size = new Size(233, 30);
             btnPatientRecord.TabIndex = 1;
             btnPatientRecord.Text = "Patient Billing Records";
             btnPatientRecord.TextAlign = ContentAlignment.MiddleLeft;
@@ -334,9 +349,10 @@ namespace Patient_Info_and_Billing_System.BillingStaff
             panelContent.BackColor = Color.FromArgb(250, 249, 246);
             panelContent.Controls.Add(dataGridView1);
             panelContent.Controls.Add(panel8);
-            panelContent.Location = new Point(294, 149);
+            panelContent.Location = new Point(257, 112);
+            panelContent.Margin = new Padding(3, 2, 3, 2);
             panelContent.Name = "panelContent";
-            panelContent.Size = new Size(1585, 860);
+            panelContent.Size = new Size(1387, 645);
             panelContent.TabIndex = 5;
             // 
             // dataGridView1
@@ -344,11 +360,11 @@ namespace Patient_Info_and_Billing_System.BillingStaff
             dataGridView1.BackgroundColor = SystemColors.ControlLight;
             dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dataGridView1.Columns.AddRange(new DataGridViewColumn[] { payment_id, Column1, Column2, Column3, Column4, Column5, Column6, Column7 });
-            dataGridView1.Location = new Point(0, 236);
-            dataGridView1.Margin = new Padding(3, 4, 3, 4);
+            dataGridView1.Dock = DockStyle.Fill;
+            dataGridView1.Location = new Point(0, 0);
             dataGridView1.Name = "dataGridView1";
             dataGridView1.RowHeadersWidth = 51;
-            dataGridView1.Size = new Size(1808, 859);
+            dataGridView1.Size = new Size(1387, 645);
             dataGridView1.TabIndex = 3;
             // 
             // payment_id
@@ -419,19 +435,17 @@ namespace Patient_Info_and_Billing_System.BillingStaff
             panel8.Controls.Add(button4);
             panel8.Controls.Add(label10);
             panel8.Location = new Point(0, 0);
-            panel8.Margin = new Padding(3, 4, 3, 4);
             panel8.Name = "panel8";
-            panel8.Size = new Size(1808, 508);
+            panel8.Size = new Size(1582, 381);
             panel8.TabIndex = 2;
             // 
             // button3
             // 
             button3.BackColor = Color.Blue;
             button3.ForeColor = SystemColors.Control;
-            button3.Location = new Point(863, 99);
-            button3.Margin = new Padding(3, 4, 3, 4);
+            button3.Location = new Point(755, 74);
             button3.Name = "button3";
-            button3.Size = new Size(248, 45);
+            button3.Size = new Size(217, 34);
             button3.TabIndex = 7;
             button3.Text = "Settle / Pay Selected Bill";
             button3.UseVisualStyleBackColor = false;
@@ -440,10 +454,9 @@ namespace Patient_Info_and_Billing_System.BillingStaff
             // 
             comboBox1.FormattingEnabled = true;
             comboBox1.Items.AddRange(new object[] { "All status" });
-            comboBox1.Location = new Point(655, 103);
-            comboBox1.Margin = new Padding(3, 4, 3, 4);
+            comboBox1.Location = new Point(573, 77);
             comboBox1.Name = "comboBox1";
-            comboBox1.Size = new Size(172, 28);
+            comboBox1.Size = new Size(151, 23);
             comboBox1.TabIndex = 6;
             // 
             // label8
@@ -451,9 +464,9 @@ namespace Patient_Info_and_Billing_System.BillingStaff
             label8.AutoSize = true;
             label8.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             label8.ForeColor = SystemColors.Control;
-            label8.Location = new Point(525, 103);
+            label8.Location = new Point(459, 77);
             label8.Name = "label8";
-            label8.Size = new Size(118, 28);
+            label8.Size = new Size(94, 21);
             label8.TabIndex = 5;
             label8.Text = "Status Filter:";
             // 
@@ -462,29 +475,27 @@ namespace Patient_Info_and_Billing_System.BillingStaff
             label9.AutoSize = true;
             label9.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             label9.ForeColor = SystemColors.Control;
-            label9.Location = new Point(32, 99);
+            label9.Location = new Point(28, 74);
             label9.Name = "label9";
-            label9.Size = new Size(166, 28);
+            label9.Size = new Size(134, 21);
             label9.TabIndex = 4;
             label9.Text = "Search(ID/ Name)";
             // 
             // panel2
             // 
             panel2.BackColor = Color.White;
-            panel2.Location = new Point(223, 99);
-            panel2.Margin = new Padding(3, 4, 3, 4);
+            panel2.Location = new Point(195, 74);
             panel2.Name = "panel2";
-            panel2.Size = new Size(286, 41);
+            panel2.Size = new Size(250, 31);
             panel2.TabIndex = 3;
             // 
             // button2
             // 
             button2.BackColor = Color.RoyalBlue;
             button2.ForeColor = SystemColors.ActiveCaptionText;
-            button2.Location = new Point(223, 176);
-            button2.Margin = new Padding(3, 4, 3, 4);
+            button2.Location = new Point(195, 132);
             button2.Name = "button2";
-            button2.Size = new Size(163, 48);
+            button2.Size = new Size(143, 36);
             button2.TabIndex = 2;
             button2.Text = "Payment History";
             button2.UseVisualStyleBackColor = false;
@@ -493,10 +504,9 @@ namespace Patient_Info_and_Billing_System.BillingStaff
             // 
             button4.BackColor = Color.FromArgb(15, 33, 62);
             button4.ForeColor = SystemColors.Control;
-            button4.Location = new Point(32, 176);
-            button4.Margin = new Padding(3, 4, 3, 4);
+            button4.Location = new Point(28, 132);
             button4.Name = "button4";
-            button4.Size = new Size(163, 48);
+            button4.Size = new Size(143, 36);
             button4.TabIndex = 1;
             button4.Text = "View patient bills";
             button4.UseVisualStyleBackColor = false;
@@ -506,9 +516,9 @@ namespace Patient_Info_and_Billing_System.BillingStaff
             label10.AutoSize = true;
             label10.Font = new Font("Segoe UI", 16.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
             label10.ForeColor = Color.White;
-            label10.Location = new Point(25, 23);
+            label10.Location = new Point(22, 17);
             label10.Name = "label10";
-            label10.Size = new Size(306, 38);
+            label10.Size = new Size(235, 30);
             label10.TabIndex = 0;
             label10.Text = "Recent Transaction Bills";
             // 
@@ -518,17 +528,39 @@ namespace Patient_Info_and_Billing_System.BillingStaff
             timer1.Interval = 1000;
             timer1.Tick += timer1_Tick;
             // 
+            // LogOut
+            // 
+            LogOut.BackColor = Color.DarkRed;
+            LogOut.Dock = DockStyle.Bottom;
+            LogOut.FlatAppearance.BorderSize = 0;
+            LogOut.FlatAppearance.MouseDownBackColor = Color.FromArgb(30, 64, 175);
+            LogOut.FlatAppearance.MouseOverBackColor = Color.FromArgb(37, 99, 235);
+            LogOut.FlatStyle = FlatStyle.Flat;
+            LogOut.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            LogOut.ForeColor = SystemColors.ButtonHighlight;
+            LogOut.Location = new Point(0, 735);
+            LogOut.Name = "LogOut";
+            LogOut.Size = new Size(260, 40);
+            LogOut.TabIndex = 15;
+            LogOut.Text = "➜] Log Out";
+            LogOut.TextAlign = ContentAlignment.MiddleLeft;
+            LogOut.TextImageRelation = TextImageRelation.TextAboveImage;
+            LogOut.UseVisualStyleBackColor = false;
+            LogOut.Click += LogOut_Click;
+            // 
             // BillingStaffForm
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1902, 1033);
+            ClientSize = new Size(1664, 775);
             Controls.Add(panelContent);
             Controls.Add(Header);
             Controls.Add(SideNavBar);
+            Margin = new Padding(3, 2, 3, 2);
             Name = "BillingStaffForm";
             Text = "BillingStaff";
             WindowState = FormWindowState.Maximized;
+            Load += BillingStaffForm_Load;
             Header.ResumeLayout(false);
             Header.PerformLayout();
             SideNavBar.ResumeLayout(false);
@@ -554,7 +586,6 @@ namespace Patient_Info_and_Billing_System.BillingStaff
         private Label label6;
         private Panel SideNavBar;
         private Label label3;
-        private Label label2;
         private Panel panel3;
         private Button btnDrDashboard;
         private Label label1;
@@ -585,5 +616,7 @@ namespace Patient_Info_and_Billing_System.BillingStaff
         private Button button2;
         private Button button4;
         private Label label10;
+        public Label userLabel;
+        private Button LogOut;
     }
 }

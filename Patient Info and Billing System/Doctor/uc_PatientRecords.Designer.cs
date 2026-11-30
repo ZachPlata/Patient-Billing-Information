@@ -169,10 +169,10 @@ namespace Patient_Info_and_Billing_System.Doctor
             searchBtn.BackColor = Color.FromArgb(37, 99, 235);
             searchBtn.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             searchBtn.ForeColor = Color.White;
-            searchBtn.Location = new Point(258, 39);
+            searchBtn.Location = new Point(258, 40);
             searchBtn.Margin = new Padding(3, 2, 3, 2);
             searchBtn.Name = "searchBtn";
-            searchBtn.Size = new Size(106, 33);
+            searchBtn.Size = new Size(106, 32);
             searchBtn.TabIndex = 3;
             searchBtn.Text = "Search";
             searchBtn.UseVisualStyleBackColor = false;
@@ -421,14 +421,16 @@ namespace Patient_Info_and_Billing_System.Doctor
             // 
             // updateBtn
             // 
+            updateBtn.BackColor = Color.FromArgb(37, 99, 235);
             updateBtn.Font = new Font("Segoe UI", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            updateBtn.ForeColor = Color.White;
             updateBtn.Location = new Point(140, 785);
             updateBtn.Margin = new Padding(3, 2, 3, 2);
             updateBtn.Name = "updateBtn";
             updateBtn.Size = new Size(93, 42);
             updateBtn.TabIndex = 32;
             updateBtn.Text = "Update";
-            updateBtn.UseVisualStyleBackColor = true;
+            updateBtn.UseVisualStyleBackColor = false;
             updateBtn.Click += updateBtn_Click;
             // 
             // addpatientBtn

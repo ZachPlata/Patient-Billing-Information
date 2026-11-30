@@ -35,6 +35,7 @@ namespace Patient_Info_and_Billing_System.Admin
             lblTitleIcon = new Label();
             lblTitle = new Label();
             panelNavTabs = new Panel();
+            btnTabBilling = new Button();
             btnTabDoctor = new Button();
             panelTabUnderline = new Panel();
             btnTabNurse = new Button();
@@ -117,6 +118,7 @@ namespace Patient_Info_and_Billing_System.Admin
             // panelNavTabs
             // 
             panelNavTabs.BackColor = Color.FromArgb(248, 250, 252);
+            panelNavTabs.Controls.Add(btnTabBilling);
             panelNavTabs.Controls.Add(btnTabDoctor);
             panelNavTabs.Controls.Add(panelTabUnderline);
             panelNavTabs.Controls.Add(btnTabNurse);
@@ -126,6 +128,25 @@ namespace Patient_Info_and_Billing_System.Admin
             panelNavTabs.Name = "panelNavTabs";
             panelNavTabs.Size = new Size(1546, 42);
             panelNavTabs.TabIndex = 14;
+            // 
+            // btnTabBilling
+            // 
+            btnTabBilling.BackColor = Color.Transparent;
+            btnTabBilling.Cursor = Cursors.Hand;
+            btnTabBilling.FlatAppearance.BorderSize = 0;
+            btnTabBilling.FlatAppearance.MouseDownBackColor = Color.Transparent;
+            btnTabBilling.FlatAppearance.MouseOverBackColor = Color.Transparent;
+            btnTabBilling.FlatStyle = FlatStyle.Flat;
+            btnTabBilling.Font = new Font("Segoe UI", 9.5F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnTabBilling.ForeColor = Color.FromArgb(100, 116, 139);
+            btnTabBilling.Location = new Point(481, 3);
+            btnTabBilling.Name = "btnTabBilling";
+            btnTabBilling.Size = new Size(180, 34);
+            btnTabBilling.TabIndex = 6;
+            btnTabBilling.Text = "💵 Billing Staff";
+            btnTabBilling.TextAlign = ContentAlignment.MiddleLeft;
+            btnTabBilling.UseVisualStyleBackColor = false;
+            btnTabBilling.Click += btnTabBilling_Click;
             // 
             // btnTabDoctor
             // 
@@ -141,7 +162,7 @@ namespace Patient_Info_and_Billing_System.Admin
             btnTabDoctor.Name = "btnTabDoctor";
             btnTabDoctor.Size = new Size(246, 34);
             btnTabDoctor.TabIndex = 0;
-            btnTabDoctor.Text = "\U0001fa7aDoctor (0)";
+            btnTabDoctor.Text = "\U0001fa7aDoctor ";
             btnTabDoctor.TextAlign = ContentAlignment.MiddleLeft;
             btnTabDoctor.UseVisualStyleBackColor = false;
             btnTabDoctor.Click += btnTabRoomBed_Click;
@@ -168,7 +189,7 @@ namespace Patient_Info_and_Billing_System.Admin
             btnTabNurse.Name = "btnTabNurse";
             btnTabNurse.Size = new Size(220, 34);
             btnTabNurse.TabIndex = 2;
-            btnTabNurse.Text = "💉Nurse (0)";
+            btnTabNurse.Text = "💉Nurse ";
             btnTabNurse.TextAlign = ContentAlignment.MiddleLeft;
             btnTabNurse.UseVisualStyleBackColor = false;
             btnTabNurse.Click += btnTabNurse_Click;
@@ -183,11 +204,11 @@ namespace Patient_Info_and_Billing_System.Admin
             btnTabAdmin.FlatStyle = FlatStyle.Flat;
             btnTabAdmin.Font = new Font("Segoe UI", 9.5F, FontStyle.Regular, GraphicsUnit.Point, 0);
             btnTabAdmin.ForeColor = Color.FromArgb(100, 116, 139);
-            btnTabAdmin.Location = new Point(480, 4);
+            btnTabAdmin.Location = new Point(667, 4);
             btnTabAdmin.Name = "btnTabAdmin";
             btnTabAdmin.Size = new Size(180, 34);
             btnTabAdmin.TabIndex = 3;
-            btnTabAdmin.Text = "🛡️ Admin (0)";
+            btnTabAdmin.Text = "🛡️ Admin ";
             btnTabAdmin.TextAlign = ContentAlignment.MiddleLeft;
             btnTabAdmin.UseVisualStyleBackColor = false;
             btnTabAdmin.Click += btnTabAdmin_Click;
@@ -240,5 +261,6 @@ namespace Patient_Info_and_Billing_System.Admin
         private Button btnTabAdmin;
         private Panel panelTabsDivider;
         private Panel panelContent;
+        private Button btnTabBilling;
     }
 }

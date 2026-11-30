@@ -18,20 +18,21 @@ namespace Patient_Info_and_Billing_System.Admin
         {
             DoctorManagement,
             NurseManagement,
-            AdminManagement
+            AdminManagement,
+            BillingManagement
         }
-        
+
         private SetupTab currentTab = SetupTab.DoctorManagement;
         public AdminUserManagement()
         {
             InitializeComponent();
             btnTabDoctor.PerformClick();
-         
+
 
         }
         private void ActiveButton(Button currentButton)
         {
-            foreach (Button btn in new[] { btnTabDoctor, btnTabAdmin, btnTabNurse })
+            foreach (Button btn in new[] { btnTabDoctor, btnTabAdmin, btnTabNurse, btnTabBilling })
             {
                 btn.ForeColor = Color.FromArgb(100, 116, 139);
                 btn.Font = new Font("Segoe UI", 9.5F, FontStyle.Regular, GraphicsUnit.Point, 0);
@@ -46,7 +47,7 @@ namespace Patient_Info_and_Billing_System.Admin
         private void AdminUserManagement_Load(object sender, EventArgs e)
         {
 
-            
+
         }
 
         public static void loadstaffdata(DataGridView dgv, string role)
@@ -75,7 +76,7 @@ namespace Patient_Info_and_Billing_System.Admin
 
         private void button1_Click(object? sender, EventArgs e)
         {
-        
+
         }
 
         public static void CreateStaffAccount(string fullName, string username, string password, string role, string specialty, string email, string phone, string status)
@@ -113,7 +114,7 @@ namespace Patient_Info_and_Billing_System.Admin
         {
             try
             {
-                
+
                 MySqlConnection conn = new MySqlConnection(connStr);
                 MySqlCommand cmd = new MySqlCommand();
                 conn.Open();
@@ -156,7 +157,7 @@ namespace Patient_Info_and_Billing_System.Admin
                 cmd.ExecuteNonQuery();
                 conn.Close();
                 MessageBox.Show("Record Successfully Deleted!");
-           
+
             }
             catch (Exception ex)
             {
@@ -221,7 +222,7 @@ namespace Patient_Info_and_Billing_System.Admin
 
         private void AdminUserManagement_Load_1(object sender, EventArgs e)
         {
-            
+
         }
 
         private void userTable_CellContentClick(object sender, DataGridViewCellEventArgs e)
@@ -266,6 +267,16 @@ namespace Patient_Info_and_Billing_System.Admin
             panelContent.Controls.Clear();
             AdminManage form = new AdminManage();
             panelContent.Controls.Add(form);
+            form.Show();
+        }
+
+        private void btnTabBilling_Click(object sender, EventArgs e)
+        {
+            ActiveButton((Button)sender);
+            currentTab = SetupTab.BillingManagement;
+            panelContent.Controls.Clear();
+            BillingManage form = new BillingManage();
+            panelContent.Controls.Add(form);    
             form.Show();
         }
     }
