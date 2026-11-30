@@ -420,10 +420,10 @@ namespace Patient_Info_and_Billing_System.Admin
             // label9
             // 
             label9.AutoSize = true;
-            label9.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label9.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label9.Location = new Point(33, 8);
             label9.Name = "label9";
-            label9.Size = new Size(414, 21);
+            label9.Size = new Size(460, 21);
             label9.TabIndex = 1;
             label9.Text = "Real-time Clinic Activity Feed (Latest Patient Chart Actions)";
             // 

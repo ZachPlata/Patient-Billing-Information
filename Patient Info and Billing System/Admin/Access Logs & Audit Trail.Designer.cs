@@ -110,7 +110,7 @@
             panel1.Location = new Point(15, 102);
             panel1.Margin = new Padding(3, 2, 3, 2);
             panel1.Name = "panel1";
-            panel1.Size = new Size(1423, 722);
+            panel1.Size = new Size(1554, 722);
             panel1.TabIndex = 5;
             // 
             // dataGridView1
@@ -142,7 +142,7 @@
             dataGridView1.RowHeadersVisible = false;
             dataGridView1.RowHeadersWidth = 51;
             dataGridView1.RowTemplate.Height = 34;
-            dataGridView1.Size = new Size(1365, 631);
+            dataGridView1.Size = new Size(1532, 631);
             dataGridView1.TabIndex = 2;
             dataGridView1.CellContentClick += dataGridView1_CellContentClick;
             // 
@@ -227,7 +227,7 @@
             Controls.Add(button1);
             Margin = new Padding(3, 2, 3, 2);
             Name = "Access_Logs___Audit_Trail";
-            Size = new Size(1387, 826);
+            Size = new Size(1598, 879);
             panel1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
             ResumeLayout(false);
