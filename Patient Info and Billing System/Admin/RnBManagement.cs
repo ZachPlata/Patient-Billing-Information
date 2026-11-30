@@ -171,6 +171,28 @@ namespace Patient_Info_and_Billing_System.Admin
                 errorProvider1.Clear();
             }
 
+            if (cmbRoomType.SelectedIndex == -1)
+            {
+                errorProvider1.SetError(cmbRoomType, "Room Type is required.");
+                cmbRoomType.Focus()
+                return;
+            }
+            else
+            (
+                errorProvider1.Clear();
+            )
+
+            if (cmbStatus.SelectedIndex == -1)
+            {
+                errorProvider1.SetError(cmbStatus, "Status is required.");
+                cmbStatus.Focus();
+                return;
+            }
+            else
+            {
+                errorProvider1.Clear();
+            }
+            
             DialogResult answer;
             answer = MessageBox.Show("Do you want to save records?", "Saving Records",
                 MessageBoxButtons.YesNo,
@@ -377,6 +399,11 @@ namespace Patient_Info_and_Billing_System.Admin
         private void btnClear_Click(object sender, EventArgs e)
         {
             clearFields();
+        }
+
+        if (dgvRooms.Rows.Count == 0)
+        {
+            MessageBox.Show("No Records Found");
         }
 
         private void btnRefresh_Click(object sender, EventArgs e)
