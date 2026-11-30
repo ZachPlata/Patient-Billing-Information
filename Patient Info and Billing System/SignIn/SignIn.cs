@@ -11,6 +11,7 @@ using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
 using Patient_Info_and_Billing_System.Doctor;
+using Patient_Info_and_Billing_System.BillingStaff;
 namespace Patient_Info_and_Billing_System.LogIn
 {
     public partial class SignIn : Form
@@ -20,7 +21,7 @@ namespace Patient_Info_and_Billing_System.LogIn
             InitializeComponent();
         }
         private string selectedRole = "";
-        
+
         private void SignIn_Load(object sender, EventArgs e)
         {
             txtUser.Text = "";
@@ -90,6 +91,12 @@ namespace Patient_Info_and_Billing_System.LogIn
                         doctorForm.userLabel.Text = fullName;
                         doctorForm.specializ_label.Text = specialty;
                         doctorForm.Show();
+                    }
+                    else if (role == "Billing")
+                    {
+                        BillingStaffForm billingForm = new BillingStaffForm();
+                        billingForm.userLabel.Text = fullName;
+                        billingForm.Show();
                     }
                     else
                     {
@@ -190,9 +197,9 @@ namespace Patient_Info_and_Billing_System.LogIn
         }
         private void ClearRoleColorButtons()
         {
-            Button[] roleButtons = 
+            Button[] roleButtons =
             {
-                button3, button4, button5
+                button3, button4, button5, button6
             };
             foreach (Button btn in roleButtons)
             {
@@ -207,6 +214,12 @@ namespace Patient_Info_and_Billing_System.LogIn
             txtPassword.Clear();
             selectedRole = "";
             ClearRoleColorButtons();
+        }
+
+        private void button6_Click(object sender, EventArgs e)
+        {
+            selectedRole = "Billing";
+            SelectedButton(button6);
         }
     }
 }
