@@ -26,7 +26,7 @@ namespace Patient_Info_and_Billing_System.Admin
             try
             {
                 conn.Open();
-                cmd.CommandText = "SELECT test_code, test_name, category, price, turnaround_time, is_active FROM LabTestCatalog ORDER BY test_name ASC";
+                cmd.CommandText = "SELECT test_code, test_name, category, price, turnaround_time, CASE WHEN is_active = 1 THEN 'Active' ELSE 'Inactive' END AS Status FROM LabTestCatalog ORDER BY test_name ASC";
                 cmd.Connection = conn;
                 da.SelectCommand = cmd;
                 da.Fill(ds, "abc");
@@ -446,7 +446,7 @@ namespace Patient_Info_and_Billing_System.Admin
             try
             {
                 conn.Open();
-                cmd.CommandText = "SELECT test_code, test_name, category, price, turnaround_time, is_active FROM LabTestCatalog WHERE test_code LIKE @search OR test_name LIKE @search OR category LIKE @search ORDER BY test_name ASC";
+                cmd.CommandText = "SELECT test_code, test_name, category, price, turnaround_time, CASE WHEN is_active = 1 THEN 'Active' ELSE 'Inactive' END AS Status FROM LabTestCatalog WHERE test_code LIKE @search OR test_name LIKE @search OR category LIKE @search ORDER BY test_name ASC";
                 cmd.Connection = conn;
                 cmd.Parameters.AddWithValue("@search", "%" + txtSearch.Text.Trim() + "%");
                 da.SelectCommand = cmd;
@@ -487,7 +487,7 @@ namespace Patient_Info_and_Billing_System.Admin
                 txtPrice.Text = row.Cells[3].Value.ToString();
                 txtTurnaround.Text = row.Cells[4].Value.ToString();
                 string activeVal = row.Cells[5].Value.ToString();
-                if (activeVal == "1" || activeVal == "True")
+                if (activeVal == "1" || activeVal == "True" || activeVal == "Active")
                 {
                     cmbStatus.Text = "Active";
                 }

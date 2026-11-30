@@ -26,7 +26,7 @@ namespace Patient_Info_and_Billing_System.Admin
             try
             {
                 conn.Open();
-                cmd.CommandText = "SELECT medicine_code, name, dosage_unit, category, unit_price, stock_quantity, is_active FROM MedicineCatalog ORDER BY name ASC";
+                cmd.CommandText = "SELECT medicine_code, name, dosage_unit, category, unit_price, stock_quantity, CASE WHEN is_active = 1 THEN 'Active' ELSE 'Inactive' END AS Status FROM MedicineCatalog ORDER BY name ASC";
                 cmd.Connection = conn;
                 da.SelectCommand = cmd;
                 da.Fill(ds, "abc");
@@ -472,7 +472,7 @@ namespace Patient_Info_and_Billing_System.Admin
             try
             {
                 conn.Open();
-                cmd.CommandText = "SELECT medicine_code, name, dosage_unit, category, unit_price, stock_quantity, is_active FROM MedicineCatalog WHERE medicine_code LIKE @search OR name LIKE @search OR category LIKE @search OR dosage_unit LIKE @search ORDER BY name ASC";
+                cmd.CommandText = "SELECT medicine_code, name, dosage_unit, category, unit_price, stock_quantity, CASE WHEN is_active = 1 THEN 'Active' ELSE 'Inactive' END AS Status FROM MedicineCatalog WHERE medicine_code LIKE @search OR name LIKE @search OR category LIKE @search OR dosage_unit LIKE @search ORDER BY name ASC";
                 cmd.Connection = conn;
                 cmd.Parameters.AddWithValue("@search", "%" + txtSearch.Text.Trim() + "%");
                 da.SelectCommand = cmd;
@@ -514,7 +514,7 @@ namespace Patient_Info_and_Billing_System.Admin
                 txtUnitPrice.Text = row.Cells[4].Value.ToString();
                 txtStockQty.Text = row.Cells[5].Value.ToString();
                 string activeVal = row.Cells[6].Value.ToString();
-                if (activeVal == "1" || activeVal == "True")
+                if (activeVal == "1" || activeVal == "True" || activeVal == "Active")
                 {
                     cmbStatus.Text = "Active";
                 }

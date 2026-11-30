@@ -26,7 +26,7 @@ namespace Patient_Info_and_Billing_System.Admin
             try
             {
                 conn.Open();
-                cmd.CommandText = "SELECT specialty_id, specialty_name, description, is_active FROM DoctorSpecialties ORDER BY specialty_name ASC";
+                cmd.CommandText = "SELECT specialty_id, specialty_name, description, CASE WHEN is_active = 1 THEN 'Active' ELSE 'Inactive' END AS Status FROM DoctorSpecialties ORDER BY specialty_name ASC";
                 cmd.Connection = conn;
                 da.SelectCommand = cmd;
                 da.Fill(ds, "abc");
@@ -356,7 +356,7 @@ namespace Patient_Info_and_Billing_System.Admin
             try
             {
                 conn.Open();
-                cmd.CommandText = "SELECT specialty_id, specialty_name, description, is_active FROM DoctorSpecialties WHERE specialty_name LIKE @search OR description LIKE @search ORDER BY specialty_name ASC";
+                cmd.CommandText = "SELECT specialty_id, specialty_name, description, CASE WHEN is_active = 1 THEN 'Active' ELSE 'Inactive' END AS Status FROM DoctorSpecialties WHERE specialty_name LIKE @search OR description LIKE @search ORDER BY specialty_name ASC";
                 cmd.Connection = conn;
                 cmd.Parameters.AddWithValue("@search", "%" + txtSearch.Text.Trim() + "%");
                 da.SelectCommand = cmd;
@@ -394,7 +394,7 @@ namespace Patient_Info_and_Billing_System.Admin
                 txtSpecialtyName.Text = row.Cells[1].Value.ToString();
                 txtDescription.Text = row.Cells[2].Value.ToString();
                 string activeVal = row.Cells[3].Value.ToString();
-                if (activeVal == "1" || activeVal == "True")
+                if (activeVal == "1" || activeVal == "True" || activeVal == "Active")
                 {
                     cmbStatus.Text = "Active";
                 }
