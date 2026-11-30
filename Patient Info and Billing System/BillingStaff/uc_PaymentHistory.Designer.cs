@@ -53,7 +53,7 @@ namespace Patient_Info_and_Billing_System.BillingStaff
             panelHeader.BackColor = Color.FromArgb(250, 249, 246);
             panelHeader.Controls.Add(lblSubtitle);
             panelHeader.Controls.Add(lblTitle);
-            panelHeader.Location = new Point(12, 10);
+            panelHeader.Location = new Point(51, 10);
             panelHeader.Name = "panelHeader";
             panelHeader.Size = new Size(1360, 58);
             panelHeader.TabIndex = 0;
@@ -65,7 +65,7 @@ namespace Patient_Info_and_Billing_System.BillingStaff
             lblSubtitle.ForeColor = Color.FromArgb(100, 116, 139);
             lblSubtitle.Location = new Point(6, 35);
             lblSubtitle.Name = "lblSubtitle";
-            lblSubtitle.Size = new Size(340, 17);
+            lblSubtitle.Size = new Size(343, 17);
             lblSubtitle.TabIndex = 1;
             lblSubtitle.Text = "Search and view completed patient payment transactions.";
             // 
@@ -90,71 +90,10 @@ namespace Patient_Info_and_Billing_System.BillingStaff
             panelGridCard.Controls.Add(txtSearch);
             panelGridCard.Controls.Add(lblSearch);
             panelGridCard.Controls.Add(lblHistoryTitle);
-            panelGridCard.Location = new Point(16, 76);
+            panelGridCard.Location = new Point(52, 76);
             panelGridCard.Name = "panelGridCard";
             panelGridCard.Size = new Size(880, 550);
             panelGridCard.TabIndex = 1;
-            // 
-            // lblHistoryTitle
-            // 
-            lblHistoryTitle.AutoSize = true;
-            lblHistoryTitle.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblHistoryTitle.ForeColor = Color.FromArgb(15, 23, 42);
-            lblHistoryTitle.Location = new Point(16, 14);
-            lblHistoryTitle.Name = "lblHistoryTitle";
-            lblHistoryTitle.Size = new Size(192, 21);
-            lblHistoryTitle.TabIndex = 0;
-            lblHistoryTitle.Text = "Payment Transactions";
-            // 
-            // lblSearch
-            // 
-            lblSearch.AutoSize = true;
-            lblSearch.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblSearch.ForeColor = Color.FromArgb(51, 65, 85);
-            lblSearch.Location = new Point(16, 52);
-            lblSearch.Name = "lblSearch";
-            lblSearch.Size = new Size(216, 17);
-            lblSearch.TabIndex = 1;
-            lblSearch.Text = "Search Payment ID / Name / OR #:";
-            // 
-            // txtSearch
-            // 
-            txtSearch.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtSearch.Location = new Point(240, 48);
-            txtSearch.Name = "txtSearch";
-            txtSearch.Size = new Size(406, 25);
-            txtSearch.TabIndex = 2;
-            txtSearch.TextChanged += txtSearch_TextChanged;
-            // 
-            // btnSearch
-            // 
-            btnSearch.BackColor = Color.FromArgb(37, 99, 235);
-            btnSearch.FlatAppearance.BorderSize = 0;
-            btnSearch.FlatStyle = FlatStyle.Flat;
-            btnSearch.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnSearch.ForeColor = Color.White;
-            btnSearch.Location = new Point(656, 46);
-            btnSearch.Name = "btnSearch";
-            btnSearch.Size = new Size(96, 29);
-            btnSearch.TabIndex = 3;
-            btnSearch.Text = "Search";
-            btnSearch.UseVisualStyleBackColor = false;
-            btnSearch.Click += btnSearch_Click;
-            // 
-            // btnRefresh
-            // 
-            btnRefresh.BackColor = Color.FromArgb(100, 116, 139);
-            btnRefresh.FlatAppearance.BorderSize = 0;
-            btnRefresh.FlatStyle = FlatStyle.Flat;
-            btnRefresh.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnRefresh.ForeColor = Color.White;
-            btnRefresh.Location = new Point(760, 46);
-            btnRefresh.Name = "btnRefresh";
-            btnRefresh.Size = new Size(102, 29);
-            btnRefresh.TabIndex = 4;
-            btnRefresh.Text = "Refresh";
-            btnRefresh.UseVisualStyleBackColor = false;
-            btnRefresh.Click += btnRefresh_Click;
             // 
             // dgvPaymentHistory
             // 
@@ -171,6 +110,67 @@ namespace Patient_Info_and_Billing_System.BillingStaff
             dgvPaymentHistory.Size = new Size(846, 444);
             dgvPaymentHistory.TabIndex = 5;
             dgvPaymentHistory.CellClick += dgvPaymentHistory_CellClick;
+            // 
+            // btnRefresh
+            // 
+            btnRefresh.BackColor = Color.FromArgb(100, 116, 139);
+            btnRefresh.FlatAppearance.BorderSize = 0;
+            btnRefresh.FlatStyle = FlatStyle.Flat;
+            btnRefresh.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnRefresh.ForeColor = Color.White;
+            btnRefresh.Location = new Point(760, 46);
+            btnRefresh.Name = "btnRefresh";
+            btnRefresh.Size = new Size(102, 29);
+            btnRefresh.TabIndex = 4;
+            btnRefresh.Text = "Refresh";
+            btnRefresh.UseVisualStyleBackColor = false;
+            btnRefresh.Click += btnRefresh_Click;
+            // 
+            // btnSearch
+            // 
+            btnSearch.BackColor = Color.FromArgb(37, 99, 235);
+            btnSearch.FlatAppearance.BorderSize = 0;
+            btnSearch.FlatStyle = FlatStyle.Flat;
+            btnSearch.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnSearch.ForeColor = Color.White;
+            btnSearch.Location = new Point(656, 46);
+            btnSearch.Name = "btnSearch";
+            btnSearch.Size = new Size(96, 29);
+            btnSearch.TabIndex = 3;
+            btnSearch.Text = "Search";
+            btnSearch.UseVisualStyleBackColor = false;
+            btnSearch.Click += btnSearch_Click;
+            // 
+            // txtSearch
+            // 
+            txtSearch.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtSearch.Location = new Point(240, 48);
+            txtSearch.Name = "txtSearch";
+            txtSearch.Size = new Size(406, 25);
+            txtSearch.TabIndex = 2;
+            txtSearch.TextChanged += txtSearch_TextChanged;
+            // 
+            // lblSearch
+            // 
+            lblSearch.AutoSize = true;
+            lblSearch.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblSearch.ForeColor = Color.FromArgb(51, 65, 85);
+            lblSearch.Location = new Point(16, 52);
+            lblSearch.Name = "lblSearch";
+            lblSearch.Size = new Size(222, 17);
+            lblSearch.TabIndex = 1;
+            lblSearch.Text = "Search Payment ID / Name / OR #:";
+            // 
+            // lblHistoryTitle
+            // 
+            lblHistoryTitle.AutoSize = true;
+            lblHistoryTitle.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblHistoryTitle.ForeColor = Color.FromArgb(15, 23, 42);
+            lblHistoryTitle.Location = new Point(16, 14);
+            lblHistoryTitle.Name = "lblHistoryTitle";
+            lblHistoryTitle.Size = new Size(177, 21);
+            lblHistoryTitle.TabIndex = 0;
+            lblHistoryTitle.Text = "Payment Transactions";
             // 
             // panelDetailCard
             // 
@@ -190,135 +190,10 @@ namespace Patient_Info_and_Billing_System.BillingStaff
             panelDetailCard.Controls.Add(txtPaymentId);
             panelDetailCard.Controls.Add(lblPaymentId);
             panelDetailCard.Controls.Add(lblDetailTitle);
-            panelDetailCard.Location = new Point(912, 76);
+            panelDetailCard.Location = new Point(954, 76);
             panelDetailCard.Name = "panelDetailCard";
             panelDetailCard.Size = new Size(456, 550);
             panelDetailCard.TabIndex = 2;
-            // 
-            // lblDetailTitle
-            // 
-            lblDetailTitle.AutoSize = true;
-            lblDetailTitle.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblDetailTitle.ForeColor = Color.FromArgb(15, 23, 42);
-            lblDetailTitle.Location = new Point(20, 14);
-            lblDetailTitle.Name = "lblDetailTitle";
-            lblDetailTitle.Size = new Size(165, 21);
-            lblDetailTitle.TabIndex = 0;
-            lblDetailTitle.Text = "Transaction Details";
-            // 
-            // lblPaymentId
-            // 
-            lblPaymentId.AutoSize = true;
-            lblPaymentId.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblPaymentId.Location = new Point(20, 62);
-            lblPaymentId.Name = "lblPaymentId";
-            lblPaymentId.Size = new Size(83, 17);
-            lblPaymentId.TabIndex = 1;
-            lblPaymentId.Text = "Payment ID:";
-            // 
-            // txtPaymentId
-            // 
-            txtPaymentId.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtPaymentId.Location = new Point(160, 58);
-            txtPaymentId.Name = "txtPaymentId";
-            txtPaymentId.ReadOnly = true;
-            txtPaymentId.Size = new Size(270, 25);
-            txtPaymentId.TabIndex = 2;
-            // 
-            // lblPatientName
-            // 
-            lblPatientName.AutoSize = true;
-            lblPatientName.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblPatientName.Location = new Point(20, 108);
-            lblPatientName.Name = "lblPatientName";
-            lblPatientName.Size = new Size(99, 17);
-            lblPatientName.TabIndex = 3;
-            lblPatientName.Text = "Patient Name:";
-            // 
-            // txtPatientName
-            // 
-            txtPatientName.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtPatientName.Location = new Point(160, 104);
-            txtPatientName.Name = "txtPatientName";
-            txtPatientName.ReadOnly = true;
-            txtPatientName.Size = new Size(270, 25);
-            txtPatientName.TabIndex = 4;
-            // 
-            // lblDatePaid
-            // 
-            lblDatePaid.AutoSize = true;
-            lblDatePaid.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblDatePaid.Location = new Point(20, 154);
-            lblDatePaid.Name = "lblDatePaid";
-            lblDatePaid.Size = new Size(74, 17);
-            lblDatePaid.TabIndex = 5;
-            lblDatePaid.Text = "Date Paid:";
-            // 
-            // txtDatePaid
-            // 
-            txtDatePaid.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtDatePaid.Location = new Point(160, 150);
-            txtDatePaid.Name = "txtDatePaid";
-            txtDatePaid.ReadOnly = true;
-            txtDatePaid.Size = new Size(270, 25);
-            txtDatePaid.TabIndex = 6;
-            // 
-            // lblAmountPaid
-            // 
-            lblAmountPaid.AutoSize = true;
-            lblAmountPaid.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblAmountPaid.Location = new Point(20, 200);
-            lblAmountPaid.Name = "lblAmountPaid";
-            lblAmountPaid.Size = new Size(95, 17);
-            lblAmountPaid.TabIndex = 7;
-            lblAmountPaid.Text = "Amount Paid:";
-            // 
-            // txtAmountPaid
-            // 
-            txtAmountPaid.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtAmountPaid.Location = new Point(160, 196);
-            txtAmountPaid.Name = "txtAmountPaid";
-            txtAmountPaid.ReadOnly = true;
-            txtAmountPaid.Size = new Size(270, 25);
-            txtAmountPaid.TabIndex = 8;
-            // 
-            // lblPaymentMethod
-            // 
-            lblPaymentMethod.AutoSize = true;
-            lblPaymentMethod.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblPaymentMethod.Location = new Point(20, 246);
-            lblPaymentMethod.Name = "lblPaymentMethod";
-            lblPaymentMethod.Size = new Size(122, 17);
-            lblPaymentMethod.TabIndex = 9;
-            lblPaymentMethod.Text = "Payment Method:";
-            // 
-            // txtPaymentMethod
-            // 
-            txtPaymentMethod.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtPaymentMethod.Location = new Point(160, 242);
-            txtPaymentMethod.Name = "txtPaymentMethod";
-            txtPaymentMethod.ReadOnly = true;
-            txtPaymentMethod.Size = new Size(270, 25);
-            txtPaymentMethod.TabIndex = 10;
-            // 
-            // lblReceiptNumber
-            // 
-            lblReceiptNumber.AutoSize = true;
-            lblReceiptNumber.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblReceiptNumber.Location = new Point(20, 292);
-            lblReceiptNumber.Name = "lblReceiptNumber";
-            lblReceiptNumber.Size = new Size(118, 17);
-            lblReceiptNumber.TabIndex = 11;
-            lblReceiptNumber.Text = "Receipt Number:";
-            // 
-            // txtReceiptNumber
-            // 
-            txtReceiptNumber.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtReceiptNumber.Location = new Point(160, 288);
-            txtReceiptNumber.Name = "txtReceiptNumber";
-            txtReceiptNumber.ReadOnly = true;
-            txtReceiptNumber.Size = new Size(270, 25);
-            txtReceiptNumber.TabIndex = 12;
             // 
             // btnClear
             // 
@@ -335,6 +210,131 @@ namespace Patient_Info_and_Billing_System.BillingStaff
             btnClear.UseVisualStyleBackColor = false;
             btnClear.Click += btnClear_Click;
             // 
+            // txtReceiptNumber
+            // 
+            txtReceiptNumber.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtReceiptNumber.Location = new Point(160, 288);
+            txtReceiptNumber.Name = "txtReceiptNumber";
+            txtReceiptNumber.ReadOnly = true;
+            txtReceiptNumber.Size = new Size(270, 25);
+            txtReceiptNumber.TabIndex = 12;
+            // 
+            // lblReceiptNumber
+            // 
+            lblReceiptNumber.AutoSize = true;
+            lblReceiptNumber.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblReceiptNumber.Location = new Point(20, 292);
+            lblReceiptNumber.Name = "lblReceiptNumber";
+            lblReceiptNumber.Size = new Size(112, 17);
+            lblReceiptNumber.TabIndex = 11;
+            lblReceiptNumber.Text = "Receipt Number:";
+            // 
+            // txtPaymentMethod
+            // 
+            txtPaymentMethod.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtPaymentMethod.Location = new Point(160, 242);
+            txtPaymentMethod.Name = "txtPaymentMethod";
+            txtPaymentMethod.ReadOnly = true;
+            txtPaymentMethod.Size = new Size(270, 25);
+            txtPaymentMethod.TabIndex = 10;
+            // 
+            // lblPaymentMethod
+            // 
+            lblPaymentMethod.AutoSize = true;
+            lblPaymentMethod.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblPaymentMethod.Location = new Point(20, 246);
+            lblPaymentMethod.Name = "lblPaymentMethod";
+            lblPaymentMethod.Size = new Size(118, 17);
+            lblPaymentMethod.TabIndex = 9;
+            lblPaymentMethod.Text = "Payment Method:";
+            // 
+            // txtAmountPaid
+            // 
+            txtAmountPaid.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtAmountPaid.Location = new Point(160, 196);
+            txtAmountPaid.Name = "txtAmountPaid";
+            txtAmountPaid.ReadOnly = true;
+            txtAmountPaid.Size = new Size(270, 25);
+            txtAmountPaid.TabIndex = 8;
+            // 
+            // lblAmountPaid
+            // 
+            lblAmountPaid.AutoSize = true;
+            lblAmountPaid.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblAmountPaid.Location = new Point(20, 200);
+            lblAmountPaid.Name = "lblAmountPaid";
+            lblAmountPaid.Size = new Size(93, 17);
+            lblAmountPaid.TabIndex = 7;
+            lblAmountPaid.Text = "Amount Paid:";
+            // 
+            // txtDatePaid
+            // 
+            txtDatePaid.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtDatePaid.Location = new Point(160, 150);
+            txtDatePaid.Name = "txtDatePaid";
+            txtDatePaid.ReadOnly = true;
+            txtDatePaid.Size = new Size(270, 25);
+            txtDatePaid.TabIndex = 6;
+            // 
+            // lblDatePaid
+            // 
+            lblDatePaid.AutoSize = true;
+            lblDatePaid.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblDatePaid.Location = new Point(20, 154);
+            lblDatePaid.Name = "lblDatePaid";
+            lblDatePaid.Size = new Size(72, 17);
+            lblDatePaid.TabIndex = 5;
+            lblDatePaid.Text = "Date Paid:";
+            // 
+            // txtPatientName
+            // 
+            txtPatientName.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtPatientName.Location = new Point(160, 104);
+            txtPatientName.Name = "txtPatientName";
+            txtPatientName.ReadOnly = true;
+            txtPatientName.Size = new Size(270, 25);
+            txtPatientName.TabIndex = 4;
+            // 
+            // lblPatientName
+            // 
+            lblPatientName.AutoSize = true;
+            lblPatientName.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblPatientName.Location = new Point(20, 108);
+            lblPatientName.Name = "lblPatientName";
+            lblPatientName.Size = new Size(96, 17);
+            lblPatientName.TabIndex = 3;
+            lblPatientName.Text = "Patient Name:";
+            // 
+            // txtPaymentId
+            // 
+            txtPaymentId.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtPaymentId.Location = new Point(160, 58);
+            txtPaymentId.Name = "txtPaymentId";
+            txtPaymentId.ReadOnly = true;
+            txtPaymentId.Size = new Size(270, 25);
+            txtPaymentId.TabIndex = 2;
+            // 
+            // lblPaymentId
+            // 
+            lblPaymentId.AutoSize = true;
+            lblPaymentId.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblPaymentId.Location = new Point(20, 62);
+            lblPaymentId.Name = "lblPaymentId";
+            lblPaymentId.Size = new Size(84, 17);
+            lblPaymentId.TabIndex = 1;
+            lblPaymentId.Text = "Payment ID:";
+            // 
+            // lblDetailTitle
+            // 
+            lblDetailTitle.AutoSize = true;
+            lblDetailTitle.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblDetailTitle.ForeColor = Color.FromArgb(15, 23, 42);
+            lblDetailTitle.Location = new Point(20, 14);
+            lblDetailTitle.Name = "lblDetailTitle";
+            lblDetailTitle.Size = new Size(155, 21);
+            lblDetailTitle.TabIndex = 0;
+            lblDetailTitle.Text = "Transaction Details";
+            // 
             // uc_PaymentHistory
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -344,7 +344,7 @@ namespace Patient_Info_and_Billing_System.BillingStaff
             Controls.Add(panelGridCard);
             Controls.Add(panelHeader);
             Name = "uc_PaymentHistory";
-            Size = new Size(1384, 642);
+            Size = new Size(1433, 642);
             Load += uc_PaymentHistory_Load;
             panelHeader.ResumeLayout(false);
             panelHeader.PerformLayout();

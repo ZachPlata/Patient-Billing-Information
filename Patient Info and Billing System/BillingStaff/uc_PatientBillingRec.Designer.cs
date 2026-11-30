@@ -29,10 +29,9 @@ namespace Patient_Info_and_Billing_System
         private void InitializeComponent()
         {
             components = new System.ComponentModel.Container();
-            errorProvider1 = new ErrorProvider(components);
-            ((System.ComponentModel.ISupportInitialize)errorProvider1).BeginInit();
             DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+            errorProvider1 = new ErrorProvider(components);
             panelHeader = new Panel();
             panelBadge = new Panel();
             lblBadge = new Label();
@@ -60,6 +59,7 @@ namespace Patient_Info_and_Billing_System
             lblRecordCount = new Label();
             lblTableTitle = new Label();
             PatBillRec_DGV = new DataGridView();
+            ((System.ComponentModel.ISupportInitialize)errorProvider1).BeginInit();
             panelHeader.SuspendLayout();
             panelBadge.SuspendLayout();
             panelDetailsCard.SuspendLayout();
@@ -67,15 +67,19 @@ namespace Patient_Info_and_Billing_System
             ((System.ComponentModel.ISupportInitialize)PatBillRec_DGV).BeginInit();
             SuspendLayout();
             // 
+            // errorProvider1
+            // 
+            errorProvider1.ContainerControl = this;
+            // 
             // panelHeader
             // 
             panelHeader.BackColor = Color.Transparent;
             panelHeader.Controls.Add(panelBadge);
             panelHeader.Controls.Add(lblSubtitle);
             panelHeader.Controls.Add(lblTitle);
-            panelHeader.Location = new Point(20, 15);
+            panelHeader.Location = new Point(22, 15);
             panelHeader.Name = "panelHeader";
-            panelHeader.Size = new Size(1545, 70);
+            panelHeader.Size = new Size(1602, 70);
             panelHeader.TabIndex = 0;
             // 
             // panelBadge
@@ -295,9 +299,9 @@ namespace Patient_Info_and_Billing_System
             panelTableCard.Controls.Add(lblRecordCount);
             panelTableCard.Controls.Add(lblTableTitle);
             panelTableCard.Controls.Add(PatBillRec_DGV);
-            panelTableCard.Location = new Point(416, 95);
+            panelTableCard.Location = new Point(414, 95);
             panelTableCard.Name = "panelTableCard";
-            panelTableCard.Size = new Size(1149, 745);
+            panelTableCard.Size = new Size(1210, 765);
             panelTableCard.TabIndex = 2;
             // 
             // lblFooterRight
@@ -305,7 +309,7 @@ namespace Patient_Info_and_Billing_System
             lblFooterRight.AutoSize = true;
             lblFooterRight.Font = new Font("Segoe UI", 9F, FontStyle.Italic, GraphicsUnit.Point, 0);
             lblFooterRight.ForeColor = Color.FromArgb(37, 99, 235);
-            lblFooterRight.Location = new Point(925, 710);
+            lblFooterRight.Location = new Point(981, 739);
             lblFooterRight.Name = "lblFooterRight";
             lblFooterRight.Size = new Size(171, 15);
             lblFooterRight.TabIndex = 8;
@@ -316,7 +320,7 @@ namespace Patient_Info_and_Billing_System
             lblFooterLeft.AutoSize = true;
             lblFooterLeft.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblFooterLeft.ForeColor = Color.FromArgb(100, 116, 139);
-            lblFooterLeft.Location = new Point(18, 710);
+            lblFooterLeft.Location = new Point(18, 739);
             lblFooterLeft.Name = "lblFooterLeft";
             lblFooterLeft.Size = new Size(422, 15);
             lblFooterLeft.TabIndex = 7;
@@ -435,13 +439,9 @@ namespace Patient_Info_and_Billing_System
             PatBillRec_DGV.RowHeadersVisible = false;
             PatBillRec_DGV.RowTemplate.Height = 32;
             PatBillRec_DGV.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            PatBillRec_DGV.Size = new Size(1111, 635);
+            PatBillRec_DGV.Size = new Size(1111, 667);
             PatBillRec_DGV.TabIndex = 0;
             PatBillRec_DGV.CellClick += PatBillRec_DGV_CellClick;
-            // 
-            // errorProvider1
-            // 
-            errorProvider1.ContainerControl = this;
             // 
             // uc_PatientBillingRec
             // 
@@ -452,8 +452,9 @@ namespace Patient_Info_and_Billing_System
             Controls.Add(panelDetailsCard);
             Controls.Add(panelHeader);
             Name = "uc_PatientBillingRec";
-            Size = new Size(1585, 860);
+            Size = new Size(1799, 860);
             Load += uc_PatientBillingRec_Load;
+            ((System.ComponentModel.ISupportInitialize)errorProvider1).EndInit();
             panelHeader.ResumeLayout(false);
             panelHeader.PerformLayout();
             panelBadge.ResumeLayout(false);
@@ -463,7 +464,6 @@ namespace Patient_Info_and_Billing_System
             panelTableCard.ResumeLayout(false);
             panelTableCard.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)PatBillRec_DGV).EndInit();
-            ((System.ComponentModel.ISupportInitialize)errorProvider1).EndInit();
             ResumeLayout(false);
         }
 
