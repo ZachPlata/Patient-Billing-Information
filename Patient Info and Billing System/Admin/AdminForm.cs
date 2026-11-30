@@ -41,7 +41,7 @@ namespace Patient_Info_and_Billing_System.Admin
         {
             panelContent.Controls.Clear();
             ActiveButton((Button)sender);
-            borja1 form = new borja1();
+            admin_dashboard form = new admin_dashboard();
             form.Dock = DockStyle.Fill;
             panelContent.Controls.Add(form);
             form.Show();

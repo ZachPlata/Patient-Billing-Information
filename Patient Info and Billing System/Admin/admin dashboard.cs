@@ -93,7 +93,7 @@ namespace Patient_Info_and_Billing_System.Admin
 
         private void button1_Click(object sender, EventArgs e)
         {
-            NavigateToControl(new borja1());
+            loaddata();
         }
 
         private void button2_Click(object sender, EventArgs e)
@@ -128,13 +128,8 @@ namespace Patient_Info_and_Billing_System.Admin
                     selectedStatus = comboBox1.SelectedItem.ToString();
                 }
 
-                string query = "SELECT b.bill_id, b.patient_id, p.full_name, " +
-                    "a.admission_date, a.discharge_date, b.billing_status, " +
-                    "b.total_amount, b.due_date, b.remaining_balance " +
-                    "FROM BillingRecords b " +
-                    "INNER JOIN Patients p ON b.patient_id = p.patient_id " +
-                    "LEFT JOIN Admissions a ON b.admission_id = a.admission_id " +
-                    "WHERE 1 = 1 ";
+                string query = "SELECT b.bill_id, b.patient_id, p.full_name, " + "a.admission_date, a.discharge_date, b.billing_status, " + "b.total_amount, b.due_date, b.remaining_balance " + "FROM BillingRecords b " + "INNER JOIN Patients p ON b.patient_id = p.patient_id " +
+                    "LEFT JOIN Admissions a ON b.admission_id = a.admission_id " + "WHERE 1 = 1 ";
 
                 if (!string.IsNullOrEmpty(searchKeyword))
                 {
@@ -160,11 +155,13 @@ namespace Patient_Info_and_Billing_System.Admin
                 dataGridView1.DataMember = "billingTable";
                 conn.Close();
             }
+
             catch (Exception ex)
             {
                 MessageBox.Show("Error loading billing records: " + ex.Message, "Database Error",
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+
             finally
             {
                 if (conn.State == ConnectionState.Open)
@@ -195,6 +192,7 @@ namespace Patient_Info_and_Billing_System.Admin
             {
                 MessageBox.Show("Please select a billing record first.", "No Selection",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
+
                 return;
             }
 
@@ -211,12 +209,16 @@ namespace Patient_Info_and_Billing_System.Admin
             string billingStatus = "";
             if (row.Cells["Column6"].Value != null) billingStatus = row.Cells["Column6"].Value.ToString();
 
+
             decimal totalAmount = 0;
             decimal remainingBalance = 0;
+
+
             if (row.Cells["Column7"].Value != null)
             {
                 decimal.TryParse(row.Cells["Column7"].Value.ToString(), out totalAmount);
             }
+
             if (row.Cells["Column9"].Value != null)
             {
                 decimal.TryParse(row.Cells["Column9"].Value.ToString(), out remainingBalance);
@@ -226,6 +228,7 @@ namespace Patient_Info_and_Billing_System.Admin
             {
                 MessageBox.Show("Invalid billing record selected.", "Warning",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
+
                 return;
             }
 
@@ -233,6 +236,7 @@ namespace Patient_Info_and_Billing_System.Admin
             {
                 MessageBox.Show("This bill is already fully paid.", "Information",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
+
                 return;
             }
 
@@ -260,11 +264,7 @@ namespace Patient_Info_and_Billing_System.Admin
             lblInfo.Location = new Point(20, 15);
             lblInfo.Size = new Size(385, 110);
             lblInfo.Font = new Font("Segoe UI", 9.5F, FontStyle.Regular);
-            lblInfo.Text = "Bill Ref #: " + billId + "\n" +
-                           "Patient ID: " + patientId + "\n" +
-                           "Patient Name: " + patientName + "\n" +
-                           "Total Amount: ₱" + totalAmount.ToString("N2") + "\n" +
-                           "Remaining Balance: ₱" + remainingBalance.ToString("N2");
+            lblInfo.Text = "Bill Ref #: " + billId + "\n" + "Patient ID: " + patientId + "\n" + "Patient Name: " + patientName + "\n" + "Total Amount: ₱" + totalAmount.ToString("N2") + "\n" + "Remaining Balance: ₱" + remainingBalance.ToString("N2");
 
             Label lblMethod = new Label();
             lblMethod.Location = new Point(20, 138);
@@ -321,11 +321,13 @@ namespace Patient_Info_and_Billing_System.Admin
                 }
 
                 decimal payAmount = 0;
+
                 if (string.IsNullOrWhiteSpace(txtPayAmount.Text) || !decimal.TryParse(txtPayAmount.Text.Trim(), out payAmount))
                 {
                     MessageBox.Show("Please enter a valid numeric payment amount.", "Validation Error",
                         MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     txtPayAmount.Focus();
+
                     return;
                 }
 
@@ -334,6 +336,7 @@ namespace Patient_Info_and_Billing_System.Admin
                     MessageBox.Show("Payment amount must be greater than zero.", "Validation Error",
                         MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     txtPayAmount.Focus();
+
                     return;
                 }
 
@@ -342,14 +345,11 @@ namespace Patient_Info_and_Billing_System.Admin
                     MessageBox.Show("Payment amount cannot be greater than the remaining balance (₱" + remainingBalance.ToString("N2") + ").",
                         "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     txtPayAmount.Focus();
+
                     return;
                 }
 
-                DialogResult confirm = MessageBox.Show(
-                    "Confirm payment of ₱" + payAmount.ToString("N2") + " for Bill " + billId + "?",
-                    "Confirm Payment",
-                    MessageBoxButtons.YesNo,
-                    MessageBoxIcon.Question);
+                DialogResult confirm = MessageBox.Show("Confirm payment of ₱" + payAmount.ToString("N2") + " for Bill " + billId + "?", "Confirm Payment", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
 
                 if (confirm != DialogResult.Yes)
                 {
@@ -357,10 +357,12 @@ namespace Patient_Info_and_Billing_System.Admin
                 }
 
                 string method = "Cash";
+
                 if (cmbMethod.SelectedItem != null)
                 {
                     method = cmbMethod.SelectedItem.ToString();
                 }
+
                 string notes = txtNotes.Text.Trim();
 
                 btnConfirm.Enabled = false;
@@ -370,6 +372,7 @@ namespace Patient_Info_and_Billing_System.Admin
                 try
                 {
                     bool saved = ProcessBillPayment(billId, patientId, payAmount, method, notes);
+
                     if (saved)
                     {
                         paymentForm.DialogResult = DialogResult.OK;
@@ -381,6 +384,7 @@ namespace Patient_Info_and_Billing_System.Admin
                 {
                     isProcessingPayment = false;
                     button5.Enabled = true;
+
                     if (!paymentForm.IsDisposed)
                     {
                         btnConfirm.Enabled = true;
@@ -407,16 +411,18 @@ namespace Patient_Info_and_Billing_System.Admin
             MySqlCommand cmdUser = new MySqlCommand();
             cmdUser.Connection = conn;
             cmdUser.Transaction = trans;
-            cmdUser.CommandText = "SELECT user_id FROM Users WHERE is_active = 1 " +
-                "ORDER BY CASE WHEN role = 'Admin' THEN 0 WHEN role = 'Billing' THEN 1 ELSE 2 END LIMIT 1";
+            cmdUser.CommandText = "SELECT user_id FROM Users WHERE is_active = 1 " + "ORDER BY CASE WHEN role = 'Admin' THEN 0 WHEN role = 'Billing' THEN 1 ELSE 2 END LIMIT 1";
 
             MySqlDataReader reader = cmdUser.ExecuteReader();
             string userId = string.Empty;
+
             if (reader.Read())
             {
                 userId = reader["user_id"].ToString();
             }
+
             reader.Close();
+
             return userId;
         }
 
@@ -448,35 +454,38 @@ namespace Patient_Info_and_Billing_System.Admin
                 }
                 currentRemaining = Convert.ToDecimal(readerCheck["remaining_balance"]);
                 currentStatus = readerCheck["billing_status"].ToString();
+
                 readerCheck.Close();
 
                 if (currentStatus == "Paid" || currentStatus == "Cancelled" || currentRemaining <= 0)
                 {
                     trans.Rollback();
-                    MessageBox.Show("This bill can no longer be paid (Status: " + currentStatus + ").", "Duplicate / Invalid Payment",
-                        MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    MessageBox.Show("This bill can no longer be paid (Status: " + currentStatus + ").", "Duplicate / Invalid Payment", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    
                     return false;
                 }
 
                 if (payAmount > currentRemaining)
                 {
                     trans.Rollback();
-                    MessageBox.Show("Payment exceeds the current remaining balance of ₱" + currentRemaining.ToString("N2") + ".",
-                        "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    MessageBox.Show("Payment exceeds the current remaining balance of ₱" + currentRemaining.ToString("N2") + ".", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+
                     return false;
                 }
 
                 string cashierUserId = GetActiveCashierUserId(conn, trans);
+
                 if (string.IsNullOrEmpty(cashierUserId))
                 {
                     trans.Rollback();
-                    MessageBox.Show("No active staff user found in Users table to record as cashier.", "Error",
-                        MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show("No active staff user found in Users table to record as cashier.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+
                     return false;
                 }
 
                 decimal remainingAfter = currentRemaining - payAmount;
                 string newStatus = "Partial";
+
                 if (remainingAfter <= 0)
                 {
                     remainingAfter = 0;
@@ -490,9 +499,11 @@ namespace Patient_Info_and_Billing_System.Admin
                 MySqlCommand cmdInsert = new MySqlCommand();
                 cmdInsert.Connection = conn;
                 cmdInsert.Transaction = trans;
-                cmdInsert.CommandText = "INSERT INTO PaymentRecords " +
-                    "(payment_id, bill_id, patient_id, amount_due_before, amount_paid, remaining_balance_after, payment_method, official_receipt_number, cashier_user_id, payment_date, notes) " +
+                cmdInsert.CommandText = "INSERT INTO PaymentRecords " + "(payment_id, bill_id, patient_id, amount_due_before, amount_paid, remaining_balance_after, payment_method, official_receipt_number, cashier_user_id, payment_date, notes) " +
                     "VALUES (@paymentId, @billId, @patientId, @dueBefore, @amountPaid, @remainingAfter, @method, @receiptNo, @cashierId, NOW(), @notes)";
+
+
+
                 cmdInsert.Parameters.AddWithValue("@paymentId", paymentId);
                 cmdInsert.Parameters.AddWithValue("@billId", billId);
                 cmdInsert.Parameters.AddWithValue("@patientId", patientId);
@@ -505,6 +516,7 @@ namespace Patient_Info_and_Billing_System.Admin
                 cmdInsert.Parameters.AddWithValue("@notes", string.IsNullOrEmpty(notes) ? DBNull.Value : notes);
                 cmdInsert.ExecuteNonQuery();
 
+
                 MySqlCommand cmdUpdate = new MySqlCommand();
                 cmdUpdate.Connection = conn;
                 cmdUpdate.Transaction = trans;
@@ -515,14 +527,14 @@ namespace Patient_Info_and_Billing_System.Admin
                 cmdUpdate.ExecuteNonQuery();
 
                 trans.Commit();
+
                 conn.Close();
 
-                MessageBox.Show("Payment saved successfully.\nOfficial Receipt: " + receiptNo + "\nNew Status: " + newStatus +
-                    "\nRemaining Balance: ₱" + remainingAfter.ToString("N2"),
-                    "Payment Confirmed", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("Payment saved successfully.\nOfficial Receipt: " + receiptNo + "\nNew Status: " + newStatus + "\nRemaining Balance: ₱" + remainingAfter.ToString("N2"), "Payment Confirmed", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                 return true;
             }
+
             catch (Exception ex)
             {
                 if (trans != null)
@@ -535,10 +547,10 @@ namespace Patient_Info_and_Billing_System.Admin
                     {
                     }
                 }
-                MessageBox.Show("Database Error: " + ex.Message, "Transaction Error",
-                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Database Error: " + ex.Message, "Transaction Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return false;
             }
+
             finally
             {
                 if (conn.State == ConnectionState.Open)

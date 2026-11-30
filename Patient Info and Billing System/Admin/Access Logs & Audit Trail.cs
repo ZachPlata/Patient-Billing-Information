@@ -76,12 +76,7 @@ namespace Patient_Info_and_Billing_System.Admin
                 DateTime fromDate = dtpFrom.Value.Date;
                 DateTime toDate = dtpTo.Value.Date.AddDays(1).AddSeconds(-1);
 
-                string query = "SELECT pal.timestamp, pal.staff_id, u.full_name AS staff_member, " +
-                    "pal.patient_id, p.full_name AS patient_name, pal.action_taken " +
-                    "FROM PatientAccessLogs pal " +
-                    "INNER JOIN Users u ON pal.staff_id = u.user_id " +
-                    "INNER JOIN Patients p ON pal.patient_id = p.patient_id " +
-                    "WHERE pal.timestamp BETWEEN @fromDate AND @toDate ";
+                string query = "SELECT pal.timestamp, pal.staff_id, u.full_name AS staff_member, " + "pal.patient_id, p.full_name AS patient_name, pal.action_taken " + "FROM PatientAccessLogs pal " + "INNER JOIN Users u ON pal.staff_id = u.user_id " + "INNER JOIN Patients p ON pal.patient_id = p.patient_id " + "WHERE pal.timestamp BETWEEN @fromDate AND @toDate ";
 
                 if (!string.IsNullOrEmpty(keyword))
                 {
@@ -94,6 +89,7 @@ namespace Patient_Info_and_Billing_System.Admin
                 cmd.Parameters.AddWithValue("@toDate", toDate);
 
                 conn.Open();
+
                 cmd.CommandText = query;
                 cmd.Connection = conn;
                 da.SelectCommand = cmd;
@@ -101,13 +97,16 @@ namespace Patient_Info_and_Billing_System.Admin
 
                 dataGridView1.DataSource = ds;
                 dataGridView1.DataMember = "accessLogs";
+
                 conn.Close();
             }
+
+
             catch (Exception ex)
             {
-                MessageBox.Show("Error loading patient access logs: " + ex.Message, "Database Error",
-                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Error loading patient access logs: " + ex.Message, "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+
             finally
             {
                 if (conn.State == ConnectionState.Open)
@@ -116,6 +115,9 @@ namespace Patient_Info_and_Billing_System.Admin
                 }
             }
         }
+
+
+
 
         void LoadStaffLoginLogs()
         {
@@ -131,12 +133,8 @@ namespace Patient_Info_and_Billing_System.Admin
                 DateTime fromDate = dtpFrom.Value.Date;
                 DateTime toDate = dtpTo.Value.Date.AddDays(1).AddSeconds(-1);
 
-                string query = "SELECT sll.timestamp, sll.staff_id, u.full_name AS staff_member, " +
-                    "'N/A' AS patient_id, 'N/A' AS patient_name, " +
-                    "CONCAT(sll.event_type, ' (IP: ', sll.terminal_ip, ')') AS action_taken " +
-                    "FROM StaffLoginLogs sll " +
-                    "INNER JOIN Users u ON sll.staff_id = u.user_id " +
-                    "WHERE sll.timestamp BETWEEN @fromDate AND @toDate ";
+                string query = "SELECT sll.timestamp, sll.staff_id, u.full_name AS staff_member, " + "'N/A' AS patient_id, 'N/A' AS patient_name, " + "CONCAT(sll.event_type, ' (IP: ', sll.terminal_ip, ')') AS action_taken " + "FROM StaffLoginLogs sll " + 
+                    "INNER JOIN Users u ON sll.staff_id = u.user_id " + "WHERE sll.timestamp BETWEEN @fromDate AND @toDate ";
 
                 if (!string.IsNullOrEmpty(keyword))
                 {
@@ -158,11 +156,12 @@ namespace Patient_Info_and_Billing_System.Admin
                 dataGridView1.DataMember = "loginLogs";
                 conn.Close();
             }
+
             catch (Exception ex)
             {
-                MessageBox.Show("Error loading staff login/logout logs: " + ex.Message, "Database Error",
-                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Error loading staff login/logout logs: " + ex.Message, "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+
             finally
             {
                 if (conn.State == ConnectionState.Open)
@@ -214,6 +213,11 @@ namespace Patient_Info_and_Billing_System.Admin
         }
 
         private void dtpFrom_ValueChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnFilter_Click_1(object sender, EventArgs e)
         {
 
         }
