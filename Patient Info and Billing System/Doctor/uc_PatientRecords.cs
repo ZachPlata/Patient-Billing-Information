@@ -1,4 +1,5 @@
 using MySql.Data.MySqlClient;
+using Patient_Info_and_Billing_System.Admin;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -83,11 +84,7 @@ namespace Patient_Info_and_Billing_System.Doctor
             allergiesTxtbox.Clear();
             currentmedTxtbox.Clear();
             medhistoryTxtbox.Clear();
-            totalbillTxtbox.Clear();
-            totalpaidTxtbox.Clear();
-            balanceTxtbox.Clear();
             patrecordDataGridView.Rows.Clear();
-            visithistoryDataGridView.Rows.Clear();
         }
 
         private void patrecordDataGridView_CellClick(object sender, DataGridViewCellEventArgs e)
@@ -149,17 +146,11 @@ namespace Patient_Info_and_Billing_System.Doctor
                     "FROM HealthCheckups h LEFT JOIN Users u ON h.doctor_id = u.user_id " +
                     "WHERE h.patient_id = '" + patientId + "' ORDER BY h.checkup_date DESC";
                 rd = cmd.ExecuteReader();
-                visithistoryDataGridView.Rows.Clear();
                 string historyText = "";
 
                 while (rd.Read())
                 {
-                    string visitDate = Convert.ToDateTime(rd["checkup_date"]).ToString("yyyy-MM-dd");
-                    string doctorName = rd["full_name"].ToString() ?? "";
                     string diagnosis = rd["final_diagnosis"].ToString() ?? "";
-                    string notes = rd["clinical_notes"].ToString() ?? "";
-
-                    visithistoryDataGridView.Rows.Add(visitDate, doctorName, diagnosis, notes);
 
                     if (diagnosis != "")
                     {
@@ -178,7 +169,7 @@ namespace Patient_Info_and_Billing_System.Doctor
 
                 cmd.CommandText = "SELECT medicine_name, dosage, frequency FROM PrescriptionItems " +
                     "WHERE patient_id = '" + patientId + "' ORDER BY date_prescribed DESC";
-                rd= cmd.ExecuteReader();
+                rd = cmd.ExecuteReader();
                 string medsText = "";
 
                 while (rd.Read())
@@ -195,19 +186,6 @@ namespace Patient_Info_and_Billing_System.Doctor
                     }
                 }
                 currentmedTxtbox.Text = medsText;
-                rd.Close();
-
-                
-                cmd.CommandText = "SELECT IFNULL(SUM(total_amount), 0), IFNULL(SUM(amount_paid), 0), IFNULL(SUM(remaining_balance), 0) " +
-                    "FROM BillingRecords WHERE patient_id = '" + patientId + "'";
-                rd = cmd.ExecuteReader();
-
-                if (rd.Read())
-                {
-                    totalbillTxtbox.Text = Convert.ToDecimal(rd[0]).ToString("N2");
-                    totalpaidTxtbox.Text = Convert.ToDecimal(rd[1]).ToString("N2");
-                    balanceTxtbox.Text = Convert.ToDecimal(rd[2]).ToString("N2");
-                }
                 rd.Close();
             }
             catch (Exception ex)
@@ -625,7 +603,35 @@ namespace Patient_Info_and_Billing_System.Doctor
 
         private void currentmedTxtbox_MaskInputRejected_1(object sender, MaskInputRejectedEventArgs e)
         {
-            
+
+        }
+
+        private void visithistoryDataGridView_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
+        }
+
+        private void currentmedTxtbox_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label6_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            if (textBox5.Text.Trim() == "")
+            {
+                MessageBox.Show("Please select a patient first.");
+                return;
+            }
+
+            uc_visithistory frm = new uc_visithistory();
+            frm.LoadVisitHistory(textBox5.Text.Trim());
+            frm.Show();
         }
     }
 }

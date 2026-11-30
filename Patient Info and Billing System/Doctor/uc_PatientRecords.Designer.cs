@@ -72,26 +72,10 @@ namespace Patient_Info_and_Billing_System.Doctor
             label9 = new Label();
             allergiesTxtbox = new TextBox();
             genderCmbBox = new ComboBox();
-            panel2 = new Panel();
-            button5 = new Button();
-            label22 = new Label();
-            balanceTxtbox = new MaskedTextBox();
-            label21 = new Label();
-            totalpaidTxtbox = new TextBox();
-            totalbillTxtbox = new TextBox();
-            label20 = new Label();
-            label19 = new Label();
-            visithistoryDataGridView = new DataGridView();
-            DateColumn = new DataGridViewTextBoxColumn();
-            DoctorColumn = new DataGridViewTextBoxColumn();
-            DiagnosisColumn = new DataGridViewTextBoxColumn();
-            FollowUpColumn = new DataGridViewTextBoxColumn();
-            label18 = new Label();
             errorProvider1 = new ErrorProvider(components);
+            button1 = new Button();
             ((System.ComponentModel.ISupportInitialize)patrecordDataGridView).BeginInit();
             panel1.SuspendLayout();
-            panel2.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)visithistoryDataGridView).BeginInit();
             ((System.ComponentModel.ISupportInitialize)errorProvider1).BeginInit();
             SuspendLayout();
             // 
@@ -100,7 +84,7 @@ namespace Patient_Info_and_Billing_System.Doctor
             label1.AutoSize = true;
             label1.Font = new Font("Segoe UI", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label1.ForeColor = Color.FromArgb(17, 34, 64);
-            label1.Location = new Point(10, 10);
+            label1.Location = new Point(668, 10);
             label1.Name = "label1";
             label1.Size = new Size(151, 25);
             label1.TabIndex = 0;
@@ -110,14 +94,16 @@ namespace Patient_Info_and_Billing_System.Doctor
             // 
             patrecordDataGridView.AllowUserToAddRows = false;
             patrecordDataGridView.AllowUserToDeleteRows = false;
+            patrecordDataGridView.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             patrecordDataGridView.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             patrecordDataGridView.Columns.AddRange(new DataGridViewColumn[] { PatientIDColumn, PatientNameColumn, AgeColumn, ContactNumberColumn });
-            patrecordDataGridView.Location = new Point(10, 80);
+            patrecordDataGridView.Cursor = Cursors.IBeam;
+            patrecordDataGridView.Location = new Point(668, 80);
             patrecordDataGridView.Margin = new Padding(3, 2, 3, 2);
             patrecordDataGridView.Name = "patrecordDataGridView";
             patrecordDataGridView.ReadOnly = true;
             patrecordDataGridView.RowHeadersWidth = 51;
-            patrecordDataGridView.Size = new Size(354, 768);
+            patrecordDataGridView.Size = new Size(891, 768);
             patrecordDataGridView.TabIndex = 1;
             patrecordDataGridView.CellClick += patrecordDataGridView_CellClick;
             // 
@@ -127,7 +113,6 @@ namespace Patient_Info_and_Billing_System.Doctor
             PatientIDColumn.MinimumWidth = 6;
             PatientIDColumn.Name = "PatientIDColumn";
             PatientIDColumn.ReadOnly = true;
-            PatientIDColumn.Width = 85;
             // 
             // PatientNameColumn
             // 
@@ -135,7 +120,6 @@ namespace Patient_Info_and_Billing_System.Doctor
             PatientNameColumn.MinimumWidth = 6;
             PatientNameColumn.Name = "PatientNameColumn";
             PatientNameColumn.ReadOnly = true;
-            PatientNameColumn.Width = 115;
             // 
             // AgeColumn
             // 
@@ -143,7 +127,6 @@ namespace Patient_Info_and_Billing_System.Doctor
             AgeColumn.MinimumWidth = 6;
             AgeColumn.Name = "AgeColumn";
             AgeColumn.ReadOnly = true;
-            AgeColumn.Width = 40;
             // 
             // ContactNumberColumn
             // 
@@ -151,17 +134,16 @@ namespace Patient_Info_and_Billing_System.Doctor
             ContactNumberColumn.MinimumWidth = 6;
             ContactNumberColumn.Name = "ContactNumberColumn";
             ContactNumberColumn.ReadOnly = true;
-            ContactNumberColumn.Width = 95;
             // 
             // textBox1
             // 
             textBox1.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            textBox1.Location = new Point(10, 40);
+            textBox1.Location = new Point(668, 40);
             textBox1.Margin = new Padding(3, 2, 3, 2);
             textBox1.Multiline = true;
             textBox1.Name = "textBox1";
             textBox1.PlaceholderText = "Search Patient Name / ID";
-            textBox1.Size = new Size(242, 32);
+            textBox1.Size = new Size(626, 32);
             textBox1.TabIndex = 2;
             // 
             // searchBtn
@@ -169,10 +151,10 @@ namespace Patient_Info_and_Billing_System.Doctor
             searchBtn.BackColor = Color.FromArgb(37, 99, 235);
             searchBtn.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             searchBtn.ForeColor = Color.White;
-            searchBtn.Location = new Point(258, 40);
+            searchBtn.Location = new Point(916, 40);
             searchBtn.Margin = new Padding(3, 2, 3, 2);
             searchBtn.Name = "searchBtn";
-            searchBtn.Size = new Size(106, 32);
+            searchBtn.Size = new Size(490, 32);
             searchBtn.TabIndex = 3;
             searchBtn.Text = "Search";
             searchBtn.UseVisualStyleBackColor = false;
@@ -227,7 +209,7 @@ namespace Patient_Info_and_Billing_System.Doctor
             contactnoTxtbox.Margin = new Padding(3, 2, 3, 2);
             contactnoTxtbox.Multiline = true;
             contactnoTxtbox.Name = "contactnoTxtbox";
-            contactnoTxtbox.Size = new Size(210, 29);
+            contactnoTxtbox.Size = new Size(293, 29);
             contactnoTxtbox.TabIndex = 5;
             // 
             // label5
@@ -282,7 +264,7 @@ namespace Patient_Info_and_Billing_System.Doctor
             textBox5.Margin = new Padding(3, 2, 3, 2);
             textBox5.Name = "textBox5";
             textBox5.ReadOnly = true;
-            textBox5.Size = new Size(122, 29);
+            textBox5.Size = new Size(205, 29);
             textBox5.TabIndex = 11;
             // 
             // label8
@@ -298,6 +280,7 @@ namespace Patient_Info_and_Billing_System.Doctor
             // 
             // panel1
             // 
+            panel1.Controls.Add(button1);
             panel1.Controls.Add(addressTxtbox);
             panel1.Controls.Add(currentmedTxtbox);
             panel1.Controls.Add(emrgncycontactnoTxtbox);
@@ -332,10 +315,10 @@ namespace Patient_Info_and_Billing_System.Doctor
             panel1.Controls.Add(fullnameTxtbox);
             panel1.Controls.Add(label3);
             panel1.Controls.Add(label2);
-            panel1.Location = new Point(370, 6);
+            panel1.Location = new Point(12, 6);
             panel1.Margin = new Padding(3, 2, 3, 2);
             panel1.Name = "panel1";
-            panel1.Size = new Size(575, 842);
+            panel1.Size = new Size(650, 842);
             panel1.TabIndex = 4;
             // 
             // addressTxtbox
@@ -350,11 +333,12 @@ namespace Patient_Info_and_Billing_System.Doctor
             // currentmedTxtbox
             // 
             currentmedTxtbox.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            currentmedTxtbox.Location = new Point(12, 658);
+            currentmedTxtbox.Location = new Point(327, 527);
             currentmedTxtbox.Multiline = true;
             currentmedTxtbox.Name = "currentmedTxtbox";
-            currentmedTxtbox.Size = new Size(260, 96);
+            currentmedTxtbox.Size = new Size(320, 215);
             currentmedTxtbox.TabIndex = 39;
+            currentmedTxtbox.TextChanged += currentmedTxtbox_TextChanged;
             // 
             // emrgncycontactnoTxtbox
             // 
@@ -398,7 +382,7 @@ namespace Patient_Info_and_Billing_System.Doctor
             // deactivateBtn
             // 
             deactivateBtn.Font = new Font("Segoe UI", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            deactivateBtn.Location = new Point(356, 785);
+            deactivateBtn.Location = new Point(352, 784);
             deactivateBtn.Margin = new Padding(3, 2, 3, 2);
             deactivateBtn.Name = "deactivateBtn";
             deactivateBtn.Size = new Size(106, 42);
@@ -410,7 +394,7 @@ namespace Patient_Info_and_Billing_System.Doctor
             // clearBtn
             // 
             clearBtn.Font = new Font("Segoe UI", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            clearBtn.Location = new Point(239, 785);
+            clearBtn.Location = new Point(235, 784);
             clearBtn.Margin = new Padding(3, 2, 3, 2);
             clearBtn.Name = "clearBtn";
             clearBtn.Size = new Size(111, 42);
@@ -424,7 +408,7 @@ namespace Patient_Info_and_Billing_System.Doctor
             updateBtn.BackColor = Color.FromArgb(37, 99, 235);
             updateBtn.Font = new Font("Segoe UI", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
             updateBtn.ForeColor = Color.White;
-            updateBtn.Location = new Point(140, 785);
+            updateBtn.Location = new Point(136, 784);
             updateBtn.Margin = new Padding(3, 2, 3, 2);
             updateBtn.Name = "updateBtn";
             updateBtn.Size = new Size(93, 42);
@@ -438,7 +422,7 @@ namespace Patient_Info_and_Billing_System.Doctor
             addpatientBtn.BackColor = Color.FromArgb(37, 99, 235);
             addpatientBtn.Font = new Font("Segoe UI", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
             addpatientBtn.ForeColor = Color.White;
-            addpatientBtn.Location = new Point(12, 785);
+            addpatientBtn.Location = new Point(8, 784);
             addpatientBtn.Margin = new Padding(3, 2, 3, 2);
             addpatientBtn.Name = "addpatientBtn";
             addpatientBtn.Size = new Size(122, 42);
@@ -486,7 +470,7 @@ namespace Patient_Info_and_Billing_System.Doctor
             statusCmbBox.Location = new Point(442, 114);
             statusCmbBox.Margin = new Padding(3, 2, 3, 2);
             statusCmbBox.Name = "statusCmbBox";
-            statusCmbBox.Size = new Size(122, 29);
+            statusCmbBox.Size = new Size(205, 29);
             statusCmbBox.TabIndex = 27;
             // 
             // bloodtypeCmbbox
@@ -498,7 +482,7 @@ namespace Patient_Info_and_Billing_System.Doctor
             bloodtypeCmbbox.Location = new Point(354, 302);
             bloodtypeCmbbox.Margin = new Padding(3, 2, 3, 2);
             bloodtypeCmbbox.Name = "bloodtypeCmbbox";
-            bloodtypeCmbbox.Size = new Size(210, 29);
+            bloodtypeCmbbox.Size = new Size(293, 29);
             bloodtypeCmbbox.TabIndex = 26;
             // 
             // label15
@@ -515,7 +499,7 @@ namespace Patient_Info_and_Billing_System.Doctor
             // medhistoryTxtbox
             // 
             medhistoryTxtbox.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            medhistoryTxtbox.Location = new Point(290, 515);
+            medhistoryTxtbox.Location = new Point(12, 646);
             medhistoryTxtbox.Margin = new Padding(3, 2, 3, 2);
             medhistoryTxtbox.Multiline = true;
             medhistoryTxtbox.Name = "medhistoryTxtbox";
@@ -527,7 +511,7 @@ namespace Patient_Info_and_Billing_System.Doctor
             label13.AutoSize = true;
             label13.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label13.ForeColor = Color.FromArgb(17, 34, 64);
-            label13.Location = new Point(290, 492);
+            label13.Location = new Point(12, 623);
             label13.Name = "label13";
             label13.Size = new Size(130, 21);
             label13.TabIndex = 20;
@@ -538,7 +522,7 @@ namespace Patient_Info_and_Billing_System.Doctor
             label12.AutoSize = true;
             label12.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label12.ForeColor = Color.FromArgb(17, 34, 64);
-            label12.Location = new Point(12, 634);
+            label12.Location = new Point(327, 492);
             label12.Name = "label12";
             label12.Size = new Size(163, 21);
             label12.TabIndex = 19;
@@ -573,7 +557,7 @@ namespace Patient_Info_and_Billing_System.Doctor
             allergiesTxtbox.Margin = new Padding(3, 2, 3, 2);
             allergiesTxtbox.Multiline = true;
             allergiesTxtbox.Name = "allergiesTxtbox";
-            allergiesTxtbox.Size = new Size(260, 96);
+            allergiesTxtbox.Size = new Size(274, 96);
             allergiesTxtbox.TabIndex = 13;
             // 
             // genderCmbBox
@@ -589,176 +573,27 @@ namespace Patient_Info_and_Billing_System.Doctor
             genderCmbBox.TabIndex = 6;
             genderCmbBox.SelectedIndexChanged += genderCmbBox_SelectedIndexChanged_1;
             // 
-            // panel2
-            // 
-            panel2.Controls.Add(button5);
-            panel2.Controls.Add(label22);
-            panel2.Controls.Add(balanceTxtbox);
-            panel2.Controls.Add(label21);
-            panel2.Controls.Add(totalpaidTxtbox);
-            panel2.Controls.Add(totalbillTxtbox);
-            panel2.Controls.Add(label20);
-            panel2.Controls.Add(label19);
-            panel2.Controls.Add(visithistoryDataGridView);
-            panel2.Controls.Add(label18);
-            panel2.Location = new Point(951, 6);
-            panel2.Margin = new Padding(3, 2, 3, 2);
-            panel2.Name = "panel2";
-            panel2.Size = new Size(617, 842);
-            panel2.TabIndex = 5;
-            // 
-            // button5
-            // 
-            button5.BackColor = Color.FromArgb(37, 99, 235);
-            button5.Font = new Font("Segoe UI", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            button5.ForeColor = Color.White;
-            button5.Location = new Point(16, 785);
-            button5.Margin = new Padding(3, 2, 3, 2);
-            button5.Name = "button5";
-            button5.Size = new Size(149, 42);
-            button5.TabIndex = 9;
-            button5.Text = "New Checkup";
-            button5.UseVisualStyleBackColor = false;
-            button5.Click += button5_Click;
-            // 
-            // label22
-            // 
-            label22.AutoSize = true;
-            label22.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label22.Location = new Point(16, 663);
-            label22.Name = "label22";
-            label22.Size = new Size(66, 21);
-            label22.TabIndex = 8;
-            label22.Text = "Balance";
-            label22.Click += label22_Click;
-            // 
-            // balanceTxtbox
-            // 
-            balanceTxtbox.Font = new Font("Microsoft Sans Serif", 21.75F);
-            balanceTxtbox.Location = new Point(16, 686);
-            balanceTxtbox.Margin = new Padding(3, 2, 3, 2);
-            balanceTxtbox.Name = "balanceTxtbox";
-            balanceTxtbox.ReadOnly = true;
-            balanceTxtbox.Size = new Size(220, 40);
-            balanceTxtbox.TabIndex = 7;
-            // 
-            // label21
-            // 
-            label21.AutoSize = true;
-            label21.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label21.Location = new Point(297, 570);
-            label21.Name = "label21";
-            label21.Size = new Size(81, 21);
-            label21.TabIndex = 6;
-            label21.Text = "Total paid";
-            // 
-            // totalpaidTxtbox
-            // 
-            totalpaidTxtbox.Font = new Font("Microsoft Sans Serif", 21.75F);
-            totalpaidTxtbox.Location = new Point(297, 602);
-            totalpaidTxtbox.Margin = new Padding(3, 2, 3, 2);
-            totalpaidTxtbox.Name = "totalpaidTxtbox";
-            totalpaidTxtbox.ReadOnly = true;
-            totalpaidTxtbox.Size = new Size(226, 40);
-            totalpaidTxtbox.TabIndex = 5;
-            // 
-            // totalbillTxtbox
-            // 
-            totalbillTxtbox.Font = new Font("Microsoft Sans Serif", 21.75F);
-            totalbillTxtbox.Location = new Point(16, 602);
-            totalbillTxtbox.Margin = new Padding(3, 2, 3, 2);
-            totalbillTxtbox.Name = "totalbillTxtbox";
-            totalbillTxtbox.ReadOnly = true;
-            totalbillTxtbox.Size = new Size(220, 40);
-            totalbillTxtbox.TabIndex = 4;
-            // 
-            // label20
-            // 
-            label20.AutoSize = true;
-            label20.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label20.Location = new Point(16, 570);
-            label20.Name = "label20";
-            label20.Size = new Size(90, 21);
-            label20.TabIndex = 3;
-            label20.Text = "Total billed";
-            // 
-            // label19
-            // 
-            label19.AutoSize = true;
-            label19.Font = new Font("Segoe UI", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label19.ForeColor = Color.FromArgb(17, 34, 64);
-            label19.Location = new Point(6, 515);
-            label19.Name = "label19";
-            label19.Size = new Size(159, 25);
-            label19.TabIndex = 2;
-            label19.Text = "Billing Summary";
-            // 
-            // visithistoryDataGridView
-            // 
-            visithistoryDataGridView.AllowUserToAddRows = false;
-            visithistoryDataGridView.AllowUserToDeleteRows = false;
-            visithistoryDataGridView.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            visithistoryDataGridView.Columns.AddRange(new DataGridViewColumn[] { DateColumn, DoctorColumn, DiagnosisColumn, FollowUpColumn });
-            visithistoryDataGridView.Location = new Point(16, 34);
-            visithistoryDataGridView.Margin = new Padding(3, 2, 3, 2);
-            visithistoryDataGridView.Name = "visithistoryDataGridView";
-            visithistoryDataGridView.ReadOnly = true;
-            visithistoryDataGridView.RowHeadersWidth = 51;
-            visithistoryDataGridView.Size = new Size(581, 468);
-            visithistoryDataGridView.TabIndex = 1;
-            // 
-            // DateColumn
-            // 
-            DateColumn.HeaderText = "Date";
-            DateColumn.MinimumWidth = 6;
-            DateColumn.Name = "DateColumn";
-            DateColumn.ReadOnly = true;
-            // 
-            // DoctorColumn
-            // 
-            DoctorColumn.HeaderText = "Doctor";
-            DoctorColumn.MinimumWidth = 6;
-            DoctorColumn.Name = "DoctorColumn";
-            DoctorColumn.ReadOnly = true;
-            DoctorColumn.Width = 125;
-            // 
-            // DiagnosisColumn
-            // 
-            DiagnosisColumn.HeaderText = "Diagnosis";
-            DiagnosisColumn.MinimumWidth = 6;
-            DiagnosisColumn.Name = "DiagnosisColumn";
-            DiagnosisColumn.ReadOnly = true;
-            DiagnosisColumn.Width = 150;
-            // 
-            // FollowUpColumn
-            // 
-            FollowUpColumn.HeaderText = "Follow-up";
-            FollowUpColumn.MinimumWidth = 6;
-            FollowUpColumn.Name = "FollowUpColumn";
-            FollowUpColumn.ReadOnly = true;
-            FollowUpColumn.Width = 160;
-            // 
-            // label18
-            // 
-            label18.AutoSize = true;
-            label18.Font = new Font("Segoe UI", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label18.ForeColor = Color.FromArgb(17, 34, 64);
-            label18.Location = new Point(6, 4);
-            label18.Name = "label18";
-            label18.Size = new Size(121, 25);
-            label18.TabIndex = 0;
-            label18.Text = "Visit History";
-            // 
             // errorProvider1
             // 
             errorProvider1.ContainerControl = this;
+            // 
+            // button1
+            // 
+            button1.Font = new Font("Segoe UI", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            button1.Location = new Point(464, 784);
+            button1.Margin = new Padding(3, 2, 3, 2);
+            button1.Name = "button1";
+            button1.Size = new Size(106, 42);
+            button1.TabIndex = 41;
+            button1.Text = "Visit History";
+            button1.UseVisualStyleBackColor = true;
+            button1.Click += button1_Click;
             // 
             // PatientForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             AutoScroll = true;
-            Controls.Add(panel2);
             Controls.Add(panel1);
             Controls.Add(searchBtn);
             Controls.Add(textBox1);
@@ -770,9 +605,6 @@ namespace Patient_Info_and_Billing_System.Doctor
             ((System.ComponentModel.ISupportInitialize)patrecordDataGridView).EndInit();
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
-            panel2.ResumeLayout(false);
-            panel2.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)visithistoryDataGridView).EndInit();
             ((System.ComponentModel.ISupportInitialize)errorProvider1).EndInit();
             ResumeLayout(false);
             PerformLayout();
@@ -816,28 +648,14 @@ namespace Patient_Info_and_Billing_System.Doctor
         private Label label17;
         private Label label16;
         private TextBox ageTxtbox;
-        private Panel panel2;
-        private Label label18;
-        private DataGridView visithistoryDataGridView;
-        private Label label19;
-        private Label label21;
-        private TextBox totalpaidTxtbox;
-        private TextBox totalbillTxtbox;
-        private Label label20;
-        private Label label22;
-        private MaskedTextBox balanceTxtbox;
-        private Button button5;
         private ErrorProvider errorProvider1;
         private ComboBox genderCmbBox;
         private DataGridViewTextBoxColumn PatientIDColumn;
         private DataGridViewTextBoxColumn PatientNameColumn;
         private DataGridViewTextBoxColumn AgeColumn;
         private DataGridViewTextBoxColumn ContactNumberColumn;
-        private DataGridViewTextBoxColumn DateColumn;
-        private DataGridViewTextBoxColumn DoctorColumn;
-        private DataGridViewTextBoxColumn DiagnosisColumn;
-        private DataGridViewTextBoxColumn FollowUpColumn;
         private TextBox currentmedTxtbox;
         private TextBox addressTxtbox;
+        private Button button1;
     }
 }

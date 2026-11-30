@@ -567,5 +567,25 @@ namespace Patient_Info_and_Billing_System.Admin
         {
 
         }
+
+        private void button4_Click_1(object sender, EventArgs e)
+        {
+
+        }
+
+        private void button2_Click_1(object sender, EventArgs e)
+        {
+
+        }
+
+        private void button3_Click_1(object sender, EventArgs e)
+        {
+
+        }
+
+        private void admin_dashboard_Load_1(object sender, EventArgs e)
+        {
+
+        }
     }
 }
