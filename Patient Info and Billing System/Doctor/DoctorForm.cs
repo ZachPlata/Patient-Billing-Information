@@ -1,3 +1,4 @@
+using NurseDashBoard;
 using Patient_Info_and_Billing_System.LogIn;
 using System;
 using System.Collections.Generic;
@@ -18,6 +19,14 @@ namespace Patient_Info_and_Billing_System.Doctor
         public DoctorForm()
         {
             InitializeComponent();
+            DrDashboard frm = new DrDashboard();
+            panelContent.Controls.Clear();
+            panelContent.Controls.Add(frm);
+            frm.Show();
+
+            ActiveButton(btnDrDashboard);
+
+
         }
 
         private void Doctor_Load(object sender, EventArgs e)
