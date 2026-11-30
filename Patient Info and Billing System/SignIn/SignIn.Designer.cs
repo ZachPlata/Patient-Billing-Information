@@ -63,7 +63,7 @@ namespace Patient_Info_and_Billing_System.LogIn
             // 
             txtUser.BorderStyle = BorderStyle.None;
             txtUser.Dock = DockStyle.Fill;
-            txtUser.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtUser.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             txtUser.ForeColor = Color.Gray;
             txtUser.Location = new Point(46, 0);
             txtUser.Margin = new Padding(3, 2, 3, 2);
@@ -77,7 +77,7 @@ namespace Patient_Info_and_Billing_System.LogIn
             // 
             txtPassword.BorderStyle = BorderStyle.None;
             txtPassword.Dock = DockStyle.Fill;
-            txtPassword.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtPassword.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             txtPassword.ForeColor = Color.Gray;
             txtPassword.Location = new Point(46, 0);
             txtPassword.Margin = new Padding(3, 2, 3, 2);
