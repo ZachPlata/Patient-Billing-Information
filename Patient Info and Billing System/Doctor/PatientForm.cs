@@ -624,5 +624,10 @@ namespace Patient_Info_and_Billing_System.Doctor
         {
 
         }
+
+        private void currentmedTxtbox_MaskInputRejected_1(object sender, MaskInputRejectedEventArgs e)
+        {
+            
+        }
     }
 }
