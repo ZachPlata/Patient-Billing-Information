@@ -347,7 +347,7 @@ namespace Patient_Info_and_Billing_System.Admin
             lblMedCode.ForeColor = Color.FromArgb(71, 85, 105);
             lblMedCode.Location = new Point(16, 24);
             lblMedCode.Name = "lblMedCode";
-            lblMedCode.Size = new Size(88, 15);
+            lblMedCode.Size = new Size(89, 15);
             lblMedCode.TabIndex = 0;
             lblMedCode.Text = "Medicine Code";
             // 
@@ -378,7 +378,7 @@ namespace Patient_Info_and_Billing_System.Admin
             cmbStatus.Items.AddRange(new object[] { "Active", "Inactive" });
             cmbStatus.Location = new Point(212, 42);
             cmbStatus.Name = "cmbStatus";
-            cmbStatus.Size = new Size(182, 24);
+            cmbStatus.Size = new Size(182, 25);
             cmbStatus.TabIndex = 3;
             // 
             // lblMedName
@@ -388,7 +388,7 @@ namespace Patient_Info_and_Billing_System.Admin
             lblMedName.ForeColor = Color.FromArgb(71, 85, 105);
             lblMedName.Location = new Point(16, 74);
             lblMedName.Name = "lblMedName";
-            lblMedName.Size = new Size(92, 15);
+            lblMedName.Size = new Size(94, 15);
             lblMedName.TabIndex = 4;
             lblMedName.Text = "Medicine Name";
             // 
@@ -407,7 +407,7 @@ namespace Patient_Info_and_Billing_System.Admin
             lblDosageUnit.ForeColor = Color.FromArgb(71, 85, 105);
             lblDosageUnit.Location = new Point(16, 124);
             lblDosageUnit.Name = "lblDosageUnit";
-            lblDosageUnit.Size = new Size(77, 15);
+            lblDosageUnit.Size = new Size(75, 15);
             lblDosageUnit.TabIndex = 6;
             lblDosageUnit.Text = "Dosage Unit";
             // 
@@ -445,7 +445,7 @@ namespace Patient_Info_and_Billing_System.Admin
             lblUnitPrice.ForeColor = Color.FromArgb(71, 85, 105);
             lblUnitPrice.Location = new Point(16, 174);
             lblUnitPrice.Name = "lblUnitPrice";
-            lblUnitPrice.Size = new Size(80, 15);
+            lblUnitPrice.Size = new Size(81, 15);
             lblUnitPrice.TabIndex = 10;
             lblUnitPrice.Text = "Unit Price (₱)";
             // 
@@ -464,7 +464,7 @@ namespace Patient_Info_and_Billing_System.Admin
             lblStockQty.ForeColor = Color.FromArgb(71, 85, 105);
             lblStockQty.Location = new Point(212, 174);
             lblStockQty.Name = "lblStockQty";
-            lblStockQty.Size = new Size(92, 15);
+            lblStockQty.Size = new Size(90, 15);
             lblStockQty.TabIndex = 12;
             lblStockQty.Text = "Stock Quantity";
             // 
@@ -602,7 +602,6 @@ namespace Patient_Info_and_Billing_System.Admin
             dgvMedicines.AllowUserToResizeRows = false;
             dgvMedicines.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvMedicines.BackgroundColor = Color.White;
-            dgvMedicines.BorderStyle = BorderStyle.FixedSingle;
             dgvMedicines.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
             dgvMedicines.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
             dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleLeft;

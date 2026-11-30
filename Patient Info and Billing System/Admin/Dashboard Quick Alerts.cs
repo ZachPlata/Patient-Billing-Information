@@ -28,6 +28,36 @@ namespace Patient_Info_and_Billing_System.Admin
             label3.Cursor = Cursors.Hand;
             panel11.Click += OpenBillingDashboard_Click;
             label3.Click += OpenBillingDashboard_Click;
+            SetupTopButtonHover();
+        }
+
+        void SetupTopButtonHover()
+        {
+            Button[] topButtons = new Button[] { button1, button2, button3, button4 };
+            foreach (Button btn in topButtons)
+            {
+                btn.BackColor = System.Drawing.Color.White;
+                btn.ForeColor = System.Drawing.Color.FromArgb(17, 34, 64);
+                btn.FlatStyle = FlatStyle.Flat;
+                btn.FlatAppearance.BorderSize = 1;
+                btn.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(203, 213, 225);
+                btn.MouseEnter += TopButton_MouseEnter;
+                btn.MouseLeave += TopButton_MouseLeave;
+            }
+        }
+
+        private void TopButton_MouseEnter(object sender, EventArgs e)
+        {
+            Button btn = (Button)sender;
+            btn.BackColor = System.Drawing.Color.FromArgb(17, 34, 64);
+            btn.ForeColor = System.Drawing.Color.White;
+        }
+
+        private void TopButton_MouseLeave(object sender, EventArgs e)
+        {
+            Button btn = (Button)sender;
+            btn.BackColor = System.Drawing.Color.White;
+            btn.ForeColor = System.Drawing.Color.FromArgb(17, 34, 64);
         }
 
         void NavigateToControl(UserControl nextControl)

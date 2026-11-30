@@ -33,6 +33,36 @@ namespace Patient_Info_and_Billing_System.Admin
             button4.Click += button4_Click;
             button5.Click += button5_Click;
             button6.Click += button6_Click;
+            SetupTopButtonHover();
+        }
+
+        void SetupTopButtonHover()
+        {
+            Button[] topButtons = new Button[] { button1, button2, button3, button4 };
+            foreach (Button btn in topButtons)
+            {
+                btn.BackColor = Color.White;
+                btn.ForeColor = Color.FromArgb(17, 34, 64);
+                btn.FlatStyle = FlatStyle.Flat;
+                btn.FlatAppearance.BorderSize = 1;
+                btn.FlatAppearance.BorderColor = Color.FromArgb(203, 213, 225);
+                btn.MouseEnter += TopButton_MouseEnter;
+                btn.MouseLeave += TopButton_MouseLeave;
+            }
+        }
+
+        private void TopButton_MouseEnter(object sender, EventArgs e)
+        {
+            Button btn = (Button)sender;
+            btn.BackColor = Color.FromArgb(17, 34, 64);
+            btn.ForeColor = Color.White;
+        }
+
+        private void TopButton_MouseLeave(object sender, EventArgs e)
+        {
+            Button btn = (Button)sender;
+            btn.BackColor = Color.White;
+            btn.ForeColor = Color.FromArgb(17, 34, 64);
         }
 
         void NavigateToControl(UserControl nextControl)
@@ -76,8 +106,8 @@ namespace Patient_Info_and_Billing_System.Admin
 
         void SetActiveTab(Button activeButton)
         {
-            button5.BackColor = Color.FromArgb(56, 173, 238);
-            button6.BackColor = Color.FromArgb(56, 173, 238);
+            button5.BackColor = Color.FromArgb(37, 99, 235);
+            button6.BackColor = Color.FromArgb(37, 99, 235);
             activeButton.BackColor = Color.FromArgb(37, 99, 235);
         }
 

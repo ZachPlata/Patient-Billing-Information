@@ -42,12 +42,41 @@ namespace Patient_Info_and_Billing_System.Admin
             this.Load += admin_dashboard_Load;
             textBox1.TextChanged += textBox1_TextChanged;
             comboBox1.SelectedIndexChanged += comboBox1_SelectedIndexChanged;
-            button1.Click += button1_Click;
             button2.Click += button2_Click;
 
             button3.Click += button3_Click;
 
             button5.Click += button5_Click;
+            SetupTopButtonHover();
+        }
+
+        void SetupTopButtonHover()
+        {
+            Button[] topButtons = new Button[] { button2, button3, button4 };
+            foreach (Button btn in topButtons)
+            {
+                btn.BackColor = Color.White;
+                btn.ForeColor = Color.FromArgb(17, 34, 64);
+                btn.FlatStyle = FlatStyle.Flat;
+                btn.FlatAppearance.BorderSize = 1;
+                btn.FlatAppearance.BorderColor = Color.FromArgb(203, 213, 225);
+                btn.MouseEnter += TopButton_MouseEnter;
+                btn.MouseLeave += TopButton_MouseLeave;
+            }
+        }
+
+        private void TopButton_MouseEnter(object sender, EventArgs e)
+        {
+            Button btn = (Button)sender;
+            btn.BackColor = Color.FromArgb(17, 34, 64);
+            btn.ForeColor = Color.White;
+        }
+
+        private void TopButton_MouseLeave(object sender, EventArgs e)
+        {
+            Button btn = (Button)sender;
+            btn.BackColor = Color.White;
+            btn.ForeColor = Color.FromArgb(17, 34, 64);
         }
 
         void NavigateToControl(UserControl nextControl)
@@ -530,6 +559,11 @@ namespace Patient_Info_and_Billing_System.Admin
         }
 
         private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
+        }
+
+        private void button5_Click_1(object sender, EventArgs e)
         {
 
         }

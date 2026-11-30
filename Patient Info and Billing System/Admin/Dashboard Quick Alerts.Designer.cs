@@ -28,9 +28,9 @@ namespace Patient_Info_and_Billing_System.Admin
         /// </summary>
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle6 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
             panel1 = new Panel();
             panel4 = new Panel();
             label11 = new Label();
@@ -94,9 +94,10 @@ namespace Patient_Info_and_Billing_System.Admin
             // panel4
             // 
             panel4.BackColor = Color.White;
+            panel4.BorderStyle = BorderStyle.FixedSingle;
             panel4.Controls.Add(label11);
             panel4.Controls.Add(label10);
-            panel4.Location = new Point(14, 25);
+            panel4.Location = new Point(58, 25);
             panel4.Margin = new Padding(3, 2, 3, 2);
             panel4.Name = "panel4";
             panel4.Size = new Size(298, 94);
@@ -126,9 +127,10 @@ namespace Patient_Info_and_Billing_System.Admin
             // panel5
             // 
             panel5.BackColor = Color.White;
+            panel5.BorderStyle = BorderStyle.FixedSingle;
             panel5.Controls.Add(label12);
             panel5.Controls.Add(label5);
-            panel5.Location = new Point(366, 25);
+            panel5.Location = new Point(436, 25);
             panel5.Margin = new Padding(3, 2, 3, 2);
             panel5.Name = "panel5";
             panel5.Size = new Size(298, 94);
@@ -159,9 +161,10 @@ namespace Patient_Info_and_Billing_System.Admin
             // panel8
             // 
             panel8.BackColor = Color.White;
+            panel8.BorderStyle = BorderStyle.FixedSingle;
             panel8.Controls.Add(label7);
             panel8.Controls.Add(label13);
-            panel8.Location = new Point(710, 25);
+            panel8.Location = new Point(817, 25);
             panel8.Margin = new Padding(3, 2, 3, 2);
             panel8.Name = "panel8";
             panel8.Size = new Size(298, 94);
@@ -196,10 +199,10 @@ namespace Patient_Info_and_Billing_System.Admin
             panel7.Controls.Add(panel10);
             panel7.Controls.Add(panel2);
             panel7.Controls.Add(label4);
-            panel7.Location = new Point(5, 262);
+            panel7.Location = new Point(24, 263);
             panel7.Margin = new Padding(3, 2, 3, 2);
             panel7.Name = "panel7";
-            panel7.Size = new Size(1444, 232);
+            panel7.Size = new Size(1544, 232);
             panel7.TabIndex = 0;
             panel7.Paint += panel7_Paint;
             // 
@@ -207,20 +210,20 @@ namespace Patient_Info_and_Billing_System.Admin
             // 
             panel11.BackColor = SystemColors.Control;
             panel11.Controls.Add(label3);
-            panel11.Location = new Point(24, 150);
+            panel11.Location = new Point(25, 170);
             panel11.Margin = new Padding(3, 2, 3, 2);
             panel11.Name = "panel11";
-            panel11.Size = new Size(1015, 38);
+            panel11.Size = new Size(1015, 46);
             panel11.TabIndex = 6;
             // 
             // label3
             // 
             label3.AutoSize = true;
-            label3.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label3.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label3.ForeColor = SystemColors.HotTrack;
-            label3.Location = new Point(9, 7);
+            label3.Location = new Point(9, 12);
             label3.Name = "label3";
-            label3.Size = new Size(363, 19);
+            label3.Size = new Size(416, 21);
             label3.TabIndex = 0;
             label3.Text = "BILLING NOTICE: PENDING OUTSTANDING BALANCES";
             // 
@@ -228,20 +231,20 @@ namespace Patient_Info_and_Billing_System.Admin
             // 
             panel10.BackColor = SystemColors.Control;
             panel10.Controls.Add(label2);
-            panel10.Location = new Point(24, 98);
+            panel10.Location = new Point(25, 106);
             panel10.Margin = new Padding(3, 2, 3, 2);
             panel10.Name = "panel10";
-            panel10.Size = new Size(1015, 38);
+            panel10.Size = new Size(1015, 41);
             panel10.TabIndex = 6;
             // 
             // label2
             // 
             label2.AutoSize = true;
-            label2.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label2.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label2.ForeColor = Color.Red;
-            label2.Location = new Point(9, 7);
+            label2.Location = new Point(8, 11);
             label2.Name = "label2";
-            label2.Size = new Size(325, 19);
+            label2.Size = new Size(373, 21);
             label2.TabIndex = 0;
             label2.Text = "INVENTORY NOTICE: CRITICAL MEDICINE STOCK";
             // 
@@ -252,17 +255,17 @@ namespace Patient_Info_and_Billing_System.Admin
             panel2.Location = new Point(24, 46);
             panel2.Margin = new Padding(3, 2, 3, 2);
             panel2.Name = "panel2";
-            panel2.Size = new Size(1015, 38);
+            panel2.Size = new Size(1015, 42);
             panel2.TabIndex = 5;
             // 
             // label1
             // 
             label1.AutoSize = true;
-            label1.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label1.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label1.ForeColor = Color.Gold;
-            label1.Location = new Point(9, 8);
+            label1.Location = new Point(9, 10);
             label1.Name = "label1";
-            label1.Size = new Size(332, 19);
+            label1.Size = new Size(375, 21);
             label1.TabIndex = 0;
             label1.Text = "SYSTEM WARNING: LOW BED OCCUPANCY RATE";
             // 
@@ -280,9 +283,10 @@ namespace Patient_Info_and_Billing_System.Admin
             // panel9
             // 
             panel9.BackColor = Color.White;
+            panel9.BorderStyle = BorderStyle.FixedSingle;
             panel9.Controls.Add(label14);
             panel9.Controls.Add(label6);
-            panel9.Location = new Point(1062, 25);
+            panel9.Location = new Point(1197, 25);
             panel9.Margin = new Padding(3, 2, 3, 2);
             panel9.Name = "panel9";
             panel9.Size = new Size(298, 94);
@@ -311,7 +315,7 @@ namespace Patient_Info_and_Billing_System.Admin
             // 
             // panel3
             // 
-            panel3.BackColor = SystemColors.ControlLight;
+            panel3.BackColor = Color.FromArgb(248, 250, 252);
             panel3.Controls.Add(panel13);
             panel3.Controls.Add(panel12);
             panel3.Controls.Add(panel6);
@@ -334,7 +338,7 @@ namespace Patient_Info_and_Billing_System.Admin
             panel13.Location = new Point(24, 103);
             panel13.Margin = new Padding(3, 2, 3, 2);
             panel13.Name = "panel13";
-            panel13.Size = new Size(1424, 146);
+            panel13.Size = new Size(1544, 146);
             panel13.TabIndex = 14;
             panel13.Paint += panel13_Paint;
             // 
@@ -348,13 +352,13 @@ namespace Patient_Info_and_Billing_System.Admin
             panel12.Location = new Point(-3, 22);
             panel12.Margin = new Padding(3, 2, 3, 2);
             panel12.Name = "panel12";
-            panel12.Size = new Size(1666, 64);
+            panel12.Size = new Size(1571, 64);
             panel12.TabIndex = 13;
             // 
             // button1
             // 
             button1.BackColor = Color.FromArgb(11, 27, 52);
-            button1.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            button1.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             button1.ForeColor = Color.Transparent;
             button1.Location = new Point(27, 7);
             button1.Margin = new Padding(3, 2, 3, 2);
@@ -367,7 +371,7 @@ namespace Patient_Info_and_Billing_System.Admin
             // button4
             // 
             button4.BackColor = Color.FromArgb(11, 27, 52);
-            button4.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            button4.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             button4.ForeColor = Color.White;
             button4.Location = new Point(748, 7);
             button4.Margin = new Padding(3, 2, 3, 2);
@@ -380,7 +384,7 @@ namespace Patient_Info_and_Billing_System.Admin
             // button2
             // 
             button2.BackColor = Color.FromArgb(11, 27, 52);
-            button2.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            button2.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             button2.ForeColor = Color.White;
             button2.Location = new Point(282, 7);
             button2.Margin = new Padding(3, 2, 3, 2);
@@ -393,7 +397,7 @@ namespace Patient_Info_and_Billing_System.Admin
             // button3
             // 
             button3.BackColor = Color.FromArgb(11, 27, 52);
-            button3.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            button3.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             button3.ForeColor = Color.White;
             button3.Location = new Point(519, 7);
             button3.Margin = new Padding(3, 2, 3, 2);
@@ -407,10 +411,10 @@ namespace Patient_Info_and_Billing_System.Admin
             // 
             panel6.BackColor = Color.White;
             panel6.Controls.Add(label9);
-            panel6.Location = new Point(5, 499);
+            panel6.Location = new Point(24, 499);
             panel6.Margin = new Padding(3, 2, 3, 2);
             panel6.Name = "panel6";
-            panel6.Size = new Size(1444, 40);
+            panel6.Size = new Size(1544, 40);
             panel6.TabIndex = 7;
             // 
             // label9
@@ -425,66 +429,69 @@ namespace Patient_Info_and_Billing_System.Admin
             // 
             // dataGridView1
             // 
-            dataGridView1.BackgroundColor = SystemColors.Control;
-            dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle4.BackColor = Color.FromArgb(11, 27, 52);
-            dataGridViewCellStyle4.Font = new Font("Segoe UI", 9F);
-            dataGridViewCellStyle4.ForeColor = Color.White;
-            dataGridViewCellStyle4.SelectionBackColor = SystemColors.Control;
-            dataGridViewCellStyle4.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle4.WrapMode = DataGridViewTriState.True;
-            dataGridView1.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle4;
-            dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dataGridView1.AllowUserToAddRows = false;
+            dataGridView1.AllowUserToDeleteRows = false;
+            dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dataGridView1.BackgroundColor = Color.White;
+            dataGridView1.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+            dataGridView1.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
+            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle1.BackColor = Color.FromArgb(248, 250, 252);
+            dataGridViewCellStyle1.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            dataGridViewCellStyle1.ForeColor = Color.FromArgb(100, 116, 139);
+            dataGridViewCellStyle1.SelectionBackColor = Color.FromArgb(248, 250, 252);
+            dataGridViewCellStyle1.SelectionForeColor = Color.FromArgb(100, 116, 139);
+            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
+            dataGridView1.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridView1.ColumnHeadersHeight = 40;
+            dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             dataGridView1.Columns.AddRange(new DataGridViewColumn[] { Column1, Column2, Column4, Column3 });
-            dataGridViewCellStyle6.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle6.BackColor = SystemColors.Window;
-            dataGridViewCellStyle6.Font = new Font("Segoe UI", 9F);
-            dataGridViewCellStyle6.ForeColor = SystemColors.ControlText;
-            dataGridViewCellStyle6.SelectionBackColor = Color.White;
-            dataGridViewCellStyle6.SelectionForeColor = Color.Black;
-            dataGridViewCellStyle6.WrapMode = DataGridViewTriState.False;
-            dataGridView1.DefaultCellStyle = dataGridViewCellStyle6;
+            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle3.BackColor = SystemColors.Window;
+            dataGridViewCellStyle3.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle3.ForeColor = SystemColors.ControlText;
+            dataGridViewCellStyle3.SelectionBackColor = Color.White;
+            dataGridViewCellStyle3.SelectionForeColor = Color.Black;
+            dataGridViewCellStyle3.WrapMode = DataGridViewTriState.False;
+            dataGridView1.DefaultCellStyle = dataGridViewCellStyle3;
             dataGridView1.EnableHeadersVisualStyles = false;
-            dataGridView1.Location = new Point(3, 544);
+            dataGridView1.Location = new Point(24, 543);
             dataGridView1.Margin = new Padding(3, 2, 3, 2);
             dataGridView1.Name = "dataGridView1";
+            dataGridView1.RowHeadersVisible = false;
             dataGridView1.RowHeadersWidth = 51;
-            dataGridView1.Size = new Size(1446, 247);
+            dataGridView1.Size = new Size(1544, 265);
             dataGridView1.TabIndex = 8;
             dataGridView1.CellContentClick += dataGridView1_CellContentClick;
             // 
             // Column1
             // 
-            dataGridViewCellStyle5.BackColor = Color.White;
-            dataGridViewCellStyle5.ForeColor = Color.White;
-            dataGridViewCellStyle5.SelectionBackColor = Color.White;
-            dataGridViewCellStyle5.SelectionForeColor = Color.White;
-            Column1.DefaultCellStyle = dataGridViewCellStyle5;
+            dataGridViewCellStyle2.BackColor = Color.White;
+            dataGridViewCellStyle2.ForeColor = Color.White;
+            dataGridViewCellStyle2.SelectionBackColor = Color.White;
+            dataGridViewCellStyle2.SelectionForeColor = Color.White;
+            Column1.DefaultCellStyle = dataGridViewCellStyle2;
             Column1.HeaderText = "Timestamp";
             Column1.MinimumWidth = 6;
             Column1.Name = "Column1";
-            Column1.Width = 400;
             // 
             // Column2
             // 
             Column2.HeaderText = "Staff Members";
             Column2.MinimumWidth = 6;
             Column2.Name = "Column2";
-            Column2.Width = 400;
             // 
             // Column4
             // 
             Column4.HeaderText = "Patient";
             Column4.MinimumWidth = 6;
             Column4.Name = "Column4";
-            Column4.Width = 400;
             // 
             // Column3
             // 
             Column3.HeaderText = "Action Taken";
             Column3.MinimumWidth = 6;
             Column3.Name = "Column3";
-            Column3.Width = 400;
             // 
             // borja1
             // 
