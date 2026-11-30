@@ -68,7 +68,7 @@ namespace Patient_Info_and_Billing_System.Admin
             panel1.Location = new Point(15, 102);
             panel1.Margin = new Padding(3, 2, 3, 2);
             panel1.Name = "panel1";
-            panel1.Size = new Size(1180, 702);
+            panel1.Size = new Size(1225, 756);
             panel1.TabIndex = 10;
             // 
             // dataGridView1
@@ -99,12 +99,12 @@ namespace Patient_Info_and_Billing_System.Admin
             dataGridViewCellStyle3.WrapMode = DataGridViewTriState.False;
             dataGridView1.DefaultCellStyle = dataGridViewCellStyle3;
             dataGridView1.EnableHeadersVisualStyles = false;
-            dataGridView1.Location = new Point(31, 72);
+            dataGridView1.Location = new Point(12, 72);
             dataGridView1.Margin = new Padding(3, 2, 3, 2);
             dataGridView1.Name = "dataGridView1";
             dataGridView1.RowHeadersVisible = false;
             dataGridView1.RowHeadersWidth = 51;
-            dataGridView1.Size = new Size(1130, 612);
+            dataGridView1.Size = new Size(1208, 667);
             dataGridView1.TabIndex = 5;
             dataGridView1.CellContentClick += dataGridView1_CellContentClick;
             // 
