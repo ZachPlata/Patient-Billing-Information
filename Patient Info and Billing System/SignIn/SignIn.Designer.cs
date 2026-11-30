@@ -71,6 +71,7 @@ namespace Patient_Info_and_Billing_System.LogIn
             txtUser.Name = "txtUser";
             txtUser.Size = new Size(369, 22);
             txtUser.TabIndex = 1;
+            txtUser.Text = "nurs";
             txtUser.WordWrap = false;
             txtUser.TextChanged += txtUser_TextChanged;
             // 
