@@ -37,16 +37,17 @@ namespace Patient_Info_and_Billing_System.Admin
             label2 = new Label();
             button5 = new Button();
             dataGridView1 = new DataGridView();
-            Column9 = new DataGridViewTextBoxColumn();
-            Column8 = new DataGridViewTextBoxColumn();
-            Column7 = new DataGridViewTextBoxColumn();
-            Column6 = new DataGridViewTextBoxColumn();
-            Column5 = new DataGridViewTextBoxColumn();
-            Column4 = new DataGridViewTextBoxColumn();
-            Column3 = new DataGridViewTextBoxColumn();
-            Column2 = new DataGridViewTextBoxColumn();
             Column1 = new DataGridViewTextBoxColumn();
+            Column2 = new DataGridViewTextBoxColumn();
+            Column3 = new DataGridViewTextBoxColumn();
+            Column4 = new DataGridViewTextBoxColumn();
+            Column5 = new DataGridViewTextBoxColumn();
+            Column6 = new DataGridViewTextBoxColumn();
+            Column7 = new DataGridViewTextBoxColumn();
+            Column8 = new DataGridViewTextBoxColumn();
+            Column9 = new DataGridViewTextBoxColumn();
             panel1 = new Panel();
+            label3 = new Label();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             panel1.SuspendLayout();
             SuspendLayout();
@@ -54,48 +55,48 @@ namespace Patient_Info_and_Billing_System.Admin
             // label1
             // 
             label1.AutoSize = true;
-            label1.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
-            label1.Location = new Point(31, 34);
+            label1.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            label1.Location = new Point(19, 103);
             label1.Name = "label1";
-            label1.Size = new Size(124, 17);
+            label1.Size = new Size(153, 21);
             label1.TabIndex = 0;
             label1.Text = "Search(Id / Name):";
             // 
             // textBox1
             // 
-            textBox1.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
-            textBox1.Location = new Point(158, 32);
+            textBox1.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            textBox1.Location = new Point(169, 102);
             textBox1.Margin = new Padding(3, 2, 3, 2);
             textBox1.Name = "textBox1";
-            textBox1.Size = new Size(146, 25);
+            textBox1.Size = new Size(146, 29);
             textBox1.TabIndex = 1;
             // 
             // comboBox1
             // 
-            comboBox1.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
+            comboBox1.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
             comboBox1.FormattingEnabled = true;
-            comboBox1.Location = new Point(404, 32);
+            comboBox1.Location = new Point(451, 100);
             comboBox1.Margin = new Padding(3, 2, 3, 2);
             comboBox1.Name = "comboBox1";
-            comboBox1.Size = new Size(160, 25);
+            comboBox1.Size = new Size(160, 29);
             comboBox1.TabIndex = 2;
             // 
             // label2
             // 
             label2.AutoSize = true;
-            label2.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
-            label2.Location = new Point(316, 34);
+            label2.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            label2.Location = new Point(343, 103);
             label2.Name = "label2";
-            label2.Size = new Size(87, 17);
+            label2.Size = new Size(105, 21);
             label2.TabIndex = 3;
             label2.Text = "Status Filter:";
             // 
             // button5
             // 
             button5.BackColor = Color.FromArgb(37, 99, 235);
-            button5.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            button5.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
             button5.ForeColor = Color.White;
-            button5.Location = new Point(606, 25);
+            button5.Location = new Point(638, 100);
             button5.Margin = new Padding(3, 2, 3, 2);
             button5.Name = "button5";
             button5.Size = new Size(187, 32);
@@ -131,62 +132,14 @@ namespace Patient_Info_and_Billing_System.Admin
             dataGridViewCellStyle3.WrapMode = DataGridViewTriState.False;
             dataGridView1.DefaultCellStyle = dataGridViewCellStyle3;
             dataGridView1.EnableHeadersVisualStyles = false;
-            dataGridView1.Location = new Point(12, 72);
+            dataGridView1.Location = new Point(12, 155);
             dataGridView1.Margin = new Padding(3, 2, 3, 2);
             dataGridView1.Name = "dataGridView1";
             dataGridView1.RowHeadersVisible = false;
             dataGridView1.RowHeadersWidth = 51;
-            dataGridView1.Size = new Size(1192, 763);
+            dataGridView1.Size = new Size(1192, 680);
             dataGridView1.TabIndex = 5;
             dataGridView1.CellContentClick += dataGridView1_CellContentClick;
-            // 
-            // Column9
-            // 
-            Column9.HeaderText = "Remaining Balance";
-            Column9.MinimumWidth = 6;
-            Column9.Name = "Column9";
-            // 
-            // Column8
-            // 
-            Column8.HeaderText = "Total Amount Due Date";
-            Column8.MinimumWidth = 6;
-            Column8.Name = "Column8";
-            // 
-            // Column7
-            // 
-            Column7.HeaderText = "Total Amount";
-            Column7.MinimumWidth = 6;
-            Column7.Name = "Column7";
-            // 
-            // Column6
-            // 
-            Column6.HeaderText = "Billing Status";
-            Column6.MinimumWidth = 6;
-            Column6.Name = "Column6";
-            // 
-            // Column5
-            // 
-            Column5.HeaderText = "Discharge Date";
-            Column5.MinimumWidth = 6;
-            Column5.Name = "Column5";
-            // 
-            // Column4
-            // 
-            Column4.HeaderText = "Admission Date";
-            Column4.MinimumWidth = 6;
-            Column4.Name = "Column4";
-            // 
-            // Column3
-            // 
-            Column3.HeaderText = "Patient Name";
-            Column3.MinimumWidth = 6;
-            Column3.Name = "Column3";
-            // 
-            // Column2
-            // 
-            Column2.HeaderText = "Patient ID";
-            Column2.MinimumWidth = 6;
-            Column2.Name = "Column2";
             // 
             // Column1
             // 
@@ -199,10 +152,59 @@ namespace Patient_Info_and_Billing_System.Admin
             Column1.MinimumWidth = 6;
             Column1.Name = "Column1";
             // 
+            // Column2
+            // 
+            Column2.HeaderText = "Patient ID";
+            Column2.MinimumWidth = 6;
+            Column2.Name = "Column2";
+            // 
+            // Column3
+            // 
+            Column3.HeaderText = "Patient Name";
+            Column3.MinimumWidth = 6;
+            Column3.Name = "Column3";
+            // 
+            // Column4
+            // 
+            Column4.HeaderText = "Admission Date";
+            Column4.MinimumWidth = 6;
+            Column4.Name = "Column4";
+            // 
+            // Column5
+            // 
+            Column5.HeaderText = "Discharge Date";
+            Column5.MinimumWidth = 6;
+            Column5.Name = "Column5";
+            // 
+            // Column6
+            // 
+            Column6.HeaderText = "Billing Status";
+            Column6.MinimumWidth = 6;
+            Column6.Name = "Column6";
+            // 
+            // Column7
+            // 
+            Column7.HeaderText = "Total Amount";
+            Column7.MinimumWidth = 6;
+            Column7.Name = "Column7";
+            // 
+            // Column8
+            // 
+            Column8.HeaderText = "Total Amount Due Date";
+            Column8.MinimumWidth = 6;
+            Column8.Name = "Column8";
+            // 
+            // Column9
+            // 
+            Column9.HeaderText = "Remaining Balance";
+            Column9.MinimumWidth = 6;
+            Column9.Name = "Column9";
+            // 
             // panel1
             // 
             panel1.BackColor = Color.White;
             panel1.BorderStyle = BorderStyle.FixedSingle;
+            panel1.Controls.Add(label3);
             panel1.Controls.Add(dataGridView1);
             panel1.Controls.Add(button5);
             panel1.Controls.Add(label2);
@@ -214,6 +216,16 @@ namespace Patient_Info_and_Billing_System.Admin
             panel1.Name = "panel1";
             panel1.Size = new Size(1225, 856);
             panel1.TabIndex = 10;
+            // 
+            // label3
+            // 
+            label3.AutoSize = true;
+            label3.Font = new Font("Segoe UI", 24F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label3.Location = new Point(29, 38);
+            label3.Name = "label3";
+            label3.Size = new Size(293, 45);
+            label3.TabIndex = 7;
+            label3.Text = "Admin Dashboard";
             // 
             // admin_dashboard
             // 
@@ -252,5 +264,6 @@ namespace Patient_Info_and_Billing_System.Admin
         private Button button4;
         private Button button3;
         private Button button2;
+        private Label label3;
     }
 }
