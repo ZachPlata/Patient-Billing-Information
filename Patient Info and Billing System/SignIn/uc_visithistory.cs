@@ -11,6 +11,8 @@ namespace Patient_Info_and_Billing_System
 {
     public partial class uc_visithistory : Form
     {
+        public Control mainPanel;
+
         public uc_visithistory()
         {
             InitializeComponent();
@@ -90,7 +92,15 @@ namespace Patient_Info_and_Billing_System
 
         private void button5_Click(object sender, EventArgs e)
         {
-
+            if (mainPanel != null)
+            {
+                NurseDashBoard.uc_PatientAppointment uc = new NurseDashBoard.uc_PatientAppointment();
+                uc.Dock = DockStyle.Fill;
+                mainPanel.Controls.Clear();
+                mainPanel.Controls.Add(uc);
+                uc.Show();
+            }
+            this.Close();
         }
     }
 }

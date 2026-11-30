@@ -116,16 +116,6 @@ namespace Patient_Info_and_Billing_System.Admin
             {
                 conn.Open();
 
-                MySqlCommand cmdPatients = new MySqlCommand();
-                cmdPatients.Connection = conn;
-                cmdPatients.CommandText = "SELECT COUNT(*) FROM Patients WHERE current_status IN ('Outpatient', 'Admitted')";
-                MySqlDataReader readerPatients = cmdPatients.ExecuteReader();
-                if (readerPatients.Read())
-                {
-                    label10.Text = readerPatients[0].ToString();
-                }
-                readerPatients.Close();
-
                 int totalBeds = 0;
                 int occupiedBeds = 0;
                 double occupancyRate = 0;
@@ -145,28 +135,6 @@ namespace Patient_Info_and_Billing_System.Admin
                 {
                     occupancyRate = ((double)occupiedBeds / totalBeds) * 100.0;
                 }
-                label5.Text = occupancyRate.ToString("0.0") + "%";
-
-                MySqlCommand cmdStaff = new MySqlCommand();
-                cmdStaff.Connection = conn;
-                cmdStaff.CommandText = "SELECT COUNT(*) FROM Users WHERE is_active = 1";
-                MySqlDataReader readerStaff = cmdStaff.ExecuteReader();
-                if (readerStaff.Read())
-                {
-                    label13.Text = readerStaff[0].ToString();
-                }
-                readerStaff.Close();
-
-                MySqlCommand cmdPaid = new MySqlCommand();
-                cmdPaid.Connection = conn;
-                cmdPaid.CommandText = "SELECT IFNULL(SUM(amount_paid), 0) FROM BillingRecords WHERE billing_status <> 'Cancelled'";
-                MySqlDataReader readerPaid = cmdPaid.ExecuteReader();
-                if (readerPaid.Read())
-                {
-                    decimal totalPaid = Convert.ToDecimal(readerPaid[0]);
-                    label6.Text = "₱" + totalPaid.ToString("N2");
-                }
-                readerPaid.Close();
 
                 if (totalBeds == 0)
                 {

@@ -77,6 +77,7 @@ namespace Patient_Info_and_Billing_System
             button5.TabIndex = 9;
             button5.Text = "New Checkup";
             button5.UseVisualStyleBackColor = false;
+            button5.Click += button5_Click;
             // 
             // label22
             // 

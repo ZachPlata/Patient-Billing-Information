@@ -630,6 +630,7 @@ namespace Patient_Info_and_Billing_System.Doctor
             }
 
             uc_visithistory frm = new uc_visithistory();
+            frm.mainPanel = this.Parent;
             frm.LoadVisitHistory(textBox5.Text.Trim());
             frm.Show();
         }
