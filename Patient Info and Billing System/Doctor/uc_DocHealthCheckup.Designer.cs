@@ -336,7 +336,7 @@ namespace Patient_Info_and_Billing_System.Doctor
             groupBox2.Controls.Add(label8);
             groupBox2.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             groupBox2.ForeColor = Color.FromArgb(17, 34, 64);
-            groupBox2.Location = new Point(532, 126);
+            groupBox2.Location = new Point(532, 137);
             groupBox2.Margin = new Padding(3, 2, 3, 2);
             groupBox2.Name = "groupBox2";
             groupBox2.Padding = new Padding(3, 2, 3, 2);
@@ -561,7 +561,7 @@ namespace Patient_Info_and_Billing_System.Doctor
             groupBox3.Controls.Add(dataGridView2);
             groupBox3.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             groupBox3.ForeColor = Color.FromArgb(17, 34, 64);
-            groupBox3.Location = new Point(532, 378);
+            groupBox3.Location = new Point(532, 389);
             groupBox3.Margin = new Padding(3, 2, 3, 2);
             groupBox3.Name = "groupBox3";
             groupBox3.Padding = new Padding(3, 2, 3, 2);
@@ -617,11 +617,11 @@ namespace Patient_Info_and_Billing_System.Doctor
             groupBox4.Controls.Add(dataGridView3);
             groupBox4.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             groupBox4.ForeColor = Color.FromArgb(17, 34, 64);
-            groupBox4.Location = new Point(536, 605);
+            groupBox4.Location = new Point(536, 616);
             groupBox4.Margin = new Padding(3, 2, 3, 2);
             groupBox4.Name = "groupBox4";
             groupBox4.Padding = new Padding(3, 2, 3, 2);
-            groupBox4.Size = new Size(1037, 215);
+            groupBox4.Size = new Size(1037, 204);
             groupBox4.TabIndex = 13;
             groupBox4.TabStop = false;
             groupBox4.Text = "Laboratory Request";

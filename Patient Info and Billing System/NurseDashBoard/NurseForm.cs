@@ -44,8 +44,6 @@ namespace NurseDashBoard
             btn_ptntrec.BackColor = normalColor;
             btn_ptntreg.BackColor = normalColor;
             btn_util.BackColor = normalColor;
-            btn_util.BackColor = normalColor;
-            btn_shiftlog.BackColor = normalColor;
             btn_shiftlog.BackColor = normalColor;
 
             selectedButton.BackColor = activeColor;
@@ -130,7 +128,12 @@ namespace NurseDashBoard
 
         private void btn_shiftlog_Click(object sender, EventArgs e)
         {
-
+            uc_PatientAppointment frm = new uc_PatientAppointment();
+            frm.Dock = DockStyle.Fill;
+            panelContent.Controls.Clear();
+            panelContent.Controls.Add(frm);
+            frm.Show();
+            SetActiveButton(btn_shiftlog);
         }
 
         private void date_Click(object sender, EventArgs e)

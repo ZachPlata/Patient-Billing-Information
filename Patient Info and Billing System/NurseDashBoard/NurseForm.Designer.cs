@@ -172,7 +172,7 @@ namespace NurseDashBoard
             btn_shiftlog.Name = "btn_shiftlog";
             btn_shiftlog.Size = new Size(266, 40);
             btn_shiftlog.TabIndex = 8;
-            btn_shiftlog.Text = "Shift Logs";
+            btn_shiftlog.Text = "Patient Appointment";
             btn_shiftlog.TextAlign = ContentAlignment.MiddleLeft;
             btn_shiftlog.UseVisualStyleBackColor = true;
             btn_shiftlog.Click += btn_shiftlog_Click;

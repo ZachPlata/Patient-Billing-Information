@@ -100,20 +100,40 @@ CREATE TABLE IF NOT EXISTS `Patients` (
   CONSTRAINT `fk_patients_doctor` FOREIGN KEY (`assigned_doctor_id`) REFERENCES `Users` (`user_id`) ON DELETE SET NULL ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+CREATE TABLE IF NOT EXISTS `rooms` (
+  `room_id` INT NOT NULL AUTO_INCREMENT,
+  `room_name` VARCHAR(50) NOT NULL,
+  `room_type` VARCHAR(50) NOT NULL DEFAULT 'Consultation',
+  `doctor_id` INT DEFAULT NULL,
+  `status` ENUM('Available', 'Maintenance') NOT NULL DEFAULT 'Available',
+  PRIMARY KEY (`room_id`),
+  UNIQUE KEY `uq_rooms_doctor` (`doctor_id`),
+  CONSTRAINT `fk_rooms_doctor` FOREIGN KEY (`doctor_id`) REFERENCES `Users` (`user_id`) ON DELETE SET NULL ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+INSERT INTO `rooms` (`room_name`, `room_type`) VALUES
+('Room 101', 'Consultation'),
+('Room 102', 'Consultation'),
+('Room 103', 'Consultation'),
+('Room 104', 'Consultation');
+
 CREATE TABLE IF NOT EXISTS `Appointments` (
   `appointment_id` INT NOT NULL AUTO_INCREMENT,
   `patient_id` VARCHAR(20) NOT NULL,
   `doctor_id` INT NOT NULL,
+  `room_id` INT DEFAULT NULL,
   `scheduled_date` DATE NOT NULL,
   `scheduled_time` VARCHAR(10) NOT NULL,
   `reason` VARCHAR(255) NOT NULL,
-  `status` ENUM('Scheduled', 'Completed', 'Cancelled', 'No-Show') NOT NULL DEFAULT 'Scheduled',
+  `status` ENUM('Scheduled', 'In Consultation', 'Completed', 'Cancelled', 'No-Show') NOT NULL DEFAULT 'Scheduled',
   `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`appointment_id`),
   KEY `fk_appointments_patient` (`patient_id`),
   KEY `fk_appointments_doctor` (`doctor_id`),
+  KEY `fk_appointments_room` (`room_id`),
   CONSTRAINT `fk_appointments_patient` FOREIGN KEY (`patient_id`) REFERENCES `Patients` (`patient_id`) ON DELETE CASCADE ON UPDATE CASCADE,
-  CONSTRAINT `fk_appointments_doctor` FOREIGN KEY (`doctor_id`) REFERENCES `Users` (`user_id`) ON DELETE RESTRICT ON UPDATE CASCADE
+  CONSTRAINT `fk_appointments_doctor` FOREIGN KEY (`doctor_id`) REFERENCES `Users` (`user_id`) ON DELETE RESTRICT ON UPDATE CASCADE,
+  CONSTRAINT `fk_appointments_room` FOREIGN KEY (`room_id`) REFERENCES `rooms` (`room_id`) ON DELETE SET NULL ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS `Admissions` (

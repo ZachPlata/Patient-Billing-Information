@@ -117,9 +117,13 @@ namespace Patient_Info_and_Billing_System.Doctor
             {
                 conn.Open();
 
-                cmd.CommandText = "SELECT a.appointment_id, a.patient_id, p.full_name, a.reason, a.scheduled_time " +
-                                  "FROM Appointments a INNER JOIN Patients p ON a.patient_id = p.patient_id " +
-                                  "WHERE a.status = 'Scheduled' AND a.scheduled_date = CURDATE() AND a.doctor_id = @did " +
+                cmd.CommandText = "SELECT a.appointment_id, a.patient_id, p.full_name, " +
+                                  "COALESCE(r.room_name, 'Not assigned') AS room_name, " +
+                                  "a.reason, a.scheduled_time, a.status " +
+                                  "FROM Appointments a " +
+                                  "INNER JOIN Patients p ON a.patient_id = p.patient_id " +
+                                  "LEFT JOIN rooms r ON a.room_id = r.room_id " +
+                                  "WHERE a.status IN ('Scheduled', 'In Consultation') AND a.scheduled_date = CURDATE() AND a.doctor_id = @did " +
                                   "AND (p.full_name LIKE @search OR p.patient_id LIKE @search) " +
                                   "ORDER BY a.scheduled_time ASC, a.appointment_id ASC";
                 cmd.Connection = conn;
@@ -134,8 +138,10 @@ namespace Patient_Info_and_Billing_System.Doctor
                 dgvQueue.Columns["appointment_id"].Visible = false;
                 dgvQueue.Columns["patient_id"].HeaderText = "Patient ID";
                 dgvQueue.Columns["full_name"].HeaderText = "Patient Name";
+                dgvQueue.Columns["room_name"].HeaderText = "Room";
                 dgvQueue.Columns["reason"].HeaderText = "Complaint";
                 dgvQueue.Columns["scheduled_time"].HeaderText = "Time";
+                dgvQueue.Columns["status"].HeaderText = "Status";
 
                 dgvQueue.ClearSelection();
                 for (int i = 0; i < dgvQueue.Rows.Count; i++)
@@ -196,11 +202,40 @@ namespace Patient_Info_and_Billing_System.Doctor
                 selectedComplaint = dgvQueue.Rows[e.RowIndex].Cells["reason"].Value.ToString();
 
                 loadPatientDetails(selectedPatientId);
+                updateAppointmentStatus(selectedAppointmentId, "In Consultation");
                 logPatientAccess(selectedPatientId, "Opened patient for consultation");
+                loaddata();
             }
             catch (Exception ex)
             {
                 MessageBox.Show("Error selecting patient: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        void updateAppointmentStatus(int appointmentId, string newStatus)
+        {
+            MySqlConnection conn = new MySqlConnection(connstring);
+            MySqlCommand cmd = new MySqlCommand();
+
+            try
+            {
+                conn.Open();
+                cmd.CommandText = "UPDATE Appointments SET status = @status WHERE appointment_id = @aid";
+                cmd.Connection = conn;
+                cmd.Parameters.AddWithValue("@status", newStatus);
+                cmd.Parameters.AddWithValue("@aid", appointmentId);
+                cmd.ExecuteNonQuery();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error updating appointment status: " + ex.Message, "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                if (conn.State == ConnectionState.Open)
+                {
+                    conn.Close();
+                }
             }
         }
 
@@ -289,10 +324,15 @@ namespace Patient_Info_and_Billing_System.Doctor
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Error logging access: " + ex.Message, "Database Error",
-                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Error logging access: " + ex.Message, "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-       
+            finally
+            {
+                if (conn.State == ConnectionState.Open)
+                {
+                    conn.Close();
+                }
+            }
         }
 
         private void button1_Click(object sender, EventArgs e)
@@ -529,8 +569,7 @@ namespace Patient_Info_and_Billing_System.Doctor
 
                 trans.Commit();
 
-                MessageBox.Show("RECORD SAVE", "Success",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("RECORD SAVE", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                 clearFields();
                 loaddata();
@@ -549,7 +588,13 @@ namespace Patient_Info_and_Billing_System.Doctor
                 }
                 MessageBox.Show("Error saving record: " + ex.Message, "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-           
+            finally
+            {
+                if (conn.State == ConnectionState.Open)
+                {
+                    conn.Close();
+                }
+            }
         }
 
         private void button5_Click(object sender, EventArgs e)

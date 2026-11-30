@@ -31,6 +31,8 @@ namespace Patient_Info_and_Billing_System.Admin
             btnClncDtSet.BackColor = Color.FromArgb(17, 34, 64);
             btnUserManagement.BackColor = Color.FromArgb(17, 34, 64);
             btnALAT.BackColor = Color.FromArgb(17, 34, 64);
+            btnRoomDoctors.BackColor = Color.FromArgb(17, 34, 64);
+            btnAssignRoom.BackColor = Color.FromArgb(17, 34, 64);
             currentButton.BackColor = Color.FromArgb(37, 99, 235);
 
         }
@@ -68,6 +70,26 @@ namespace Patient_Info_and_Billing_System.Admin
             panelContent.Controls.Clear();
             ActiveButton((Button)sender);
             Access_Logs___Audit_Trail form = new Access_Logs___Audit_Trail();
+            form.Dock = DockStyle.Fill;
+            panelContent.Controls.Add(form);
+            form.Show();
+        }
+
+        private void btnRoomDoctors_Click(object sender, EventArgs e)
+        {
+            panelContent.Controls.Clear();
+            ActiveButton((Button)sender);
+            uc_RoomDoctors form = new uc_RoomDoctors();
+            form.Dock = DockStyle.Fill;
+            panelContent.Controls.Add(form);
+            form.Show();
+        }
+
+        private void btnAssignRoom_Click(object sender, EventArgs e)
+        {
+            panelContent.Controls.Clear();
+            ActiveButton((Button)sender);
+            uc_AssignRoom form = new uc_AssignRoom();
             form.Dock = DockStyle.Fill;
             panelContent.Controls.Add(form);
             form.Show();

@@ -53,6 +53,8 @@ namespace Patient_Info_and_Billing_System.Admin
             label4 = new Label();
             btnClncDtSet = new Button();
             btnUserManagement = new Button();
+            btnRoomDoctors = new Button();
+            btnAssignRoom = new Button();
             timer1 = new System.Windows.Forms.Timer(components);
             panelContent = new Panel();
             Header.SuspendLayout();
@@ -152,6 +154,8 @@ namespace Patient_Info_and_Billing_System.Admin
             // 
             SideNavBar.BackColor = Color.FromArgb(17, 34, 64);
             SideNavBar.Controls.Add(LogOut);
+            SideNavBar.Controls.Add(btnAssignRoom);
+            SideNavBar.Controls.Add(btnRoomDoctors);
             SideNavBar.Controls.Add(btnALAT);
             SideNavBar.Controls.Add(label3);
             SideNavBar.Controls.Add(userLabel);
@@ -207,6 +211,44 @@ namespace Patient_Info_and_Billing_System.Admin
             btnALAT.TextAlign = ContentAlignment.MiddleLeft;
             btnALAT.UseVisualStyleBackColor = true;
             btnALAT.Click += btnALAT_Click;
+            // 
+            // btnRoomDoctors
+            // 
+            btnRoomDoctors.FlatAppearance.BorderSize = 0;
+            btnRoomDoctors.FlatAppearance.CheckedBackColor = Color.FromArgb(37, 99, 235);
+            btnRoomDoctors.FlatAppearance.MouseDownBackColor = Color.FromArgb(30, 64, 175);
+            btnRoomDoctors.FlatAppearance.MouseOverBackColor = Color.FromArgb(37, 99, 235);
+            btnRoomDoctors.FlatStyle = FlatStyle.Flat;
+            btnRoomDoctors.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnRoomDoctors.ForeColor = Color.White;
+            btnRoomDoctors.Location = new Point(3, 326);
+            btnRoomDoctors.Margin = new Padding(3, 2, 3, 2);
+            btnRoomDoctors.Name = "btnRoomDoctors";
+            btnRoomDoctors.Size = new Size(233, 30);
+            btnRoomDoctors.TabIndex = 22;
+            btnRoomDoctors.Text = "Room Doctors";
+            btnRoomDoctors.TextAlign = ContentAlignment.MiddleLeft;
+            btnRoomDoctors.UseVisualStyleBackColor = true;
+            btnRoomDoctors.Click += btnRoomDoctors_Click;
+            // 
+            // btnAssignRoom
+            // 
+            btnAssignRoom.FlatAppearance.BorderSize = 0;
+            btnAssignRoom.FlatAppearance.CheckedBackColor = Color.FromArgb(37, 99, 235);
+            btnAssignRoom.FlatAppearance.MouseDownBackColor = Color.FromArgb(30, 64, 175);
+            btnAssignRoom.FlatAppearance.MouseOverBackColor = Color.FromArgb(37, 99, 235);
+            btnAssignRoom.FlatStyle = FlatStyle.Flat;
+            btnAssignRoom.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnAssignRoom.ForeColor = Color.White;
+            btnAssignRoom.Location = new Point(3, 362);
+            btnAssignRoom.Margin = new Padding(3, 2, 3, 2);
+            btnAssignRoom.Name = "btnAssignRoom";
+            btnAssignRoom.Size = new Size(233, 30);
+            btnAssignRoom.TabIndex = 23;
+            btnAssignRoom.Text = "Assign Room";
+            btnAssignRoom.TextAlign = ContentAlignment.MiddleLeft;
+            btnAssignRoom.UseVisualStyleBackColor = true;
+            btnAssignRoom.Click += btnAssignRoom_Click;
             // 
             // label3
             // 
@@ -441,6 +483,8 @@ namespace Patient_Info_and_Billing_System.Admin
         private Button btnClncDtSet;
         private Button btnUserManagement;
         private Button btnALAT;
+        private Button btnRoomDoctors;
+        private Button btnAssignRoom;
         private System.Windows.Forms.Timer timer1;
         private Panel panelContent;
         private Panel panel2;
