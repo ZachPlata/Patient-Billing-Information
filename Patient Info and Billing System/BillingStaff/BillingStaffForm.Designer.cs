@@ -70,6 +70,7 @@ namespace Patient_Info_and_Billing_System.BillingStaff
             button4 = new Button();
             label10 = new Label();
             timer1 = new System.Windows.Forms.Timer(components);
+            LogOut = new Button();
             Header.SuspendLayout();
             SideNavBar.SuspendLayout();
             panel1.SuspendLayout();
@@ -89,10 +90,10 @@ namespace Patient_Info_and_Billing_System.BillingStaff
             Header.Controls.Add(panel5);
             Header.Controls.Add(label6);
             Header.Dock = DockStyle.Top;
-            Header.Location = new Point(0, 0);
+            Header.Location = new Point(260, 0);
             Header.Margin = new Padding(3, 2, 3, 2);
             Header.Name = "Header";
-            Header.Size = new Size(1664, 94);
+            Header.Size = new Size(1404, 94);
             Header.TabIndex = 2;
             // 
             // panel7
@@ -166,6 +167,7 @@ namespace Patient_Info_and_Billing_System.BillingStaff
             // SideNavBar
             // 
             SideNavBar.BackColor = Color.FromArgb(17, 34, 64);
+            SideNavBar.Controls.Add(LogOut);
             SideNavBar.Controls.Add(button1);
             SideNavBar.Controls.Add(label3);
             SideNavBar.Controls.Add(userLabel);
@@ -175,10 +177,11 @@ namespace Patient_Info_and_Billing_System.BillingStaff
             SideNavBar.Controls.Add(panel1);
             SideNavBar.Controls.Add(btnHlthCheckup);
             SideNavBar.Controls.Add(btnPatientRecord);
+            SideNavBar.Dock = DockStyle.Left;
             SideNavBar.Location = new Point(0, 0);
             SideNavBar.Margin = new Padding(3, 2, 3, 2);
             SideNavBar.Name = "SideNavBar";
-            SideNavBar.Size = new Size(233, 881);
+            SideNavBar.Size = new Size(260, 775);
             SideNavBar.TabIndex = 4;
             // 
             // button1
@@ -357,10 +360,11 @@ namespace Patient_Info_and_Billing_System.BillingStaff
             dataGridView1.BackgroundColor = SystemColors.ControlLight;
             dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dataGridView1.Columns.AddRange(new DataGridViewColumn[] { payment_id, Column1, Column2, Column3, Column4, Column5, Column6, Column7 });
-            dataGridView1.Location = new Point(0, 177);
+            dataGridView1.Dock = DockStyle.Fill;
+            dataGridView1.Location = new Point(0, 0);
             dataGridView1.Name = "dataGridView1";
             dataGridView1.RowHeadersWidth = 51;
-            dataGridView1.Size = new Size(1582, 644);
+            dataGridView1.Size = new Size(1387, 645);
             dataGridView1.TabIndex = 3;
             // 
             // payment_id
@@ -524,6 +528,26 @@ namespace Patient_Info_and_Billing_System.BillingStaff
             timer1.Interval = 1000;
             timer1.Tick += timer1_Tick;
             // 
+            // LogOut
+            // 
+            LogOut.BackColor = Color.DarkRed;
+            LogOut.Dock = DockStyle.Bottom;
+            LogOut.FlatAppearance.BorderSize = 0;
+            LogOut.FlatAppearance.MouseDownBackColor = Color.FromArgb(30, 64, 175);
+            LogOut.FlatAppearance.MouseOverBackColor = Color.FromArgb(37, 99, 235);
+            LogOut.FlatStyle = FlatStyle.Flat;
+            LogOut.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            LogOut.ForeColor = SystemColors.ButtonHighlight;
+            LogOut.Location = new Point(0, 735);
+            LogOut.Name = "LogOut";
+            LogOut.Size = new Size(260, 40);
+            LogOut.TabIndex = 15;
+            LogOut.Text = "➜] Log Out";
+            LogOut.TextAlign = ContentAlignment.MiddleLeft;
+            LogOut.TextImageRelation = TextImageRelation.TextAboveImage;
+            LogOut.UseVisualStyleBackColor = false;
+            LogOut.Click += LogOut_Click;
+            // 
             // BillingStaffForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -593,5 +617,6 @@ namespace Patient_Info_and_Billing_System.BillingStaff
         private Button button4;
         private Label label10;
         public Label userLabel;
+        private Button LogOut;
     }
 }
