@@ -125,7 +125,7 @@ namespace Patient_Info_and_Billing_System.LogIn
 
         private void SelectedButton(Button selected)
         {
-            foreach (Button btn in new[] { button3, button4, button5 })
+            foreach (Button btn in new[] { button3, button4, button5, button6 })
             {
                 btn.BackColor = Color.White;
                 btn.ForeColor = Color.FromArgb(17, 34, 64);
