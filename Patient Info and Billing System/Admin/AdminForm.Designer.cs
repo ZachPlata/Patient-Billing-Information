@@ -38,6 +38,7 @@ namespace Patient_Info_and_Billing_System.Admin
             label7 = new Label();
             label6 = new Label();
             SideNavBar = new Panel();
+            LogOut = new Button();
             btnALAT = new Button();
             label3 = new Label();
             userLabel = new Label();
@@ -150,6 +151,7 @@ namespace Patient_Info_and_Billing_System.Admin
             // SideNavBar
             // 
             SideNavBar.BackColor = Color.FromArgb(17, 34, 64);
+            SideNavBar.Controls.Add(LogOut);
             SideNavBar.Controls.Add(btnALAT);
             SideNavBar.Controls.Add(label3);
             SideNavBar.Controls.Add(userLabel);
@@ -166,6 +168,26 @@ namespace Patient_Info_and_Billing_System.Admin
             SideNavBar.Size = new Size(233, 791);
             SideNavBar.TabIndex = 3;
             SideNavBar.Paint += SideNavBar_Paint;
+            // 
+            // LogOut
+            // 
+            LogOut.BackColor = Color.DarkRed;
+            LogOut.Dock = DockStyle.Bottom;
+            LogOut.FlatAppearance.BorderSize = 0;
+            LogOut.FlatAppearance.MouseDownBackColor = Color.FromArgb(30, 64, 175);
+            LogOut.FlatAppearance.MouseOverBackColor = Color.FromArgb(37, 99, 235);
+            LogOut.FlatStyle = FlatStyle.Flat;
+            LogOut.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            LogOut.ForeColor = SystemColors.ButtonHighlight;
+            LogOut.Location = new Point(0, 751);
+            LogOut.Name = "LogOut";
+            LogOut.Size = new Size(233, 40);
+            LogOut.TabIndex = 15;
+            LogOut.Text = "➜] Log Out";
+            LogOut.TextAlign = ContentAlignment.MiddleLeft;
+            LogOut.TextImageRelation = TextImageRelation.TextAboveImage;
+            LogOut.UseVisualStyleBackColor = false;
+            LogOut.Click += LogOut_Click_1;
             // 
             // btnALAT
             // 

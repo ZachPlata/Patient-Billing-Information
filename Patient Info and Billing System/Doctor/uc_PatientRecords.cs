@@ -129,7 +129,7 @@ namespace Patient_Info_and_Billing_System.Doctor
                     contactnoTxtbox.Text = rd["contact_number"].ToString();
                     addressTxtbox.Text = rd["address"].ToString();
                     emrgncycontactpersonTxtbox.Text = rd["emergency_contact_name"].ToString();
-                    emrgncycontactnoTxtbox.Text = rdr["emergency_contact_phone"].ToString();
+                    emrgncycontactnoTxtbox.Text = rd["emergency_contact_phone"].ToString();
                     bloodtypeCmbbox.Text = rd["blood_type"].ToString();
                     allergiesTxtbox.Text = rd["allergies"].ToString();
 

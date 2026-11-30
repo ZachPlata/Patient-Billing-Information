@@ -64,7 +64,7 @@ namespace Patient_Info_and_Billing_System.Doctor
                         lblCompletedCount.Text = rd["total_completed"].ToString();
                     }
                 }
-                reader.Close();
+                rd.Close();
             }
             catch (Exception ex)
             {
