@@ -1,4 +1,4 @@
-﻿namespace Patient_Info_and_Billing_System.Admin
+namespace Patient_Info_and_Billing_System.Admin
 {
     partial class DoctorManage
     {
@@ -60,7 +60,7 @@
             searchText = new TextBox();
             errorProvider1 = new ErrorProvider(components);
             label5 = new Label();
-            textSpecialty = new TextBox();
+            cmbSpecialty = new ComboBox();
             groupBox1.SuspendLayout();
             groupBox2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)doctorTable).BeginInit();
@@ -81,7 +81,7 @@
             groupBox1.Controls.Add(label6);
             groupBox1.Controls.Add(textEmail);
             groupBox1.Controls.Add(label5);
-            groupBox1.Controls.Add(textSpecialty);
+            groupBox1.Controls.Add(cmbSpecialty);
             groupBox1.Controls.Add(label3);
             groupBox1.Controls.Add(txt_Password);
             groupBox1.Controls.Add(label2);
@@ -433,14 +433,16 @@
             label5.TabIndex = 9;
             label5.Text = "Specialty";
             // 
-            // textSpecialty
+            // cmbSpecialty
             // 
-            textSpecialty.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            textSpecialty.Location = new Point(15, 331);
-            textSpecialty.Margin = new Padding(3, 2, 3, 2);
-            textSpecialty.Name = "textSpecialty";
-            textSpecialty.Size = new Size(434, 23);
-            textSpecialty.TabIndex = 8;
+            cmbSpecialty.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbSpecialty.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            cmbSpecialty.FormattingEnabled = true;
+            cmbSpecialty.Location = new Point(15, 331);
+            cmbSpecialty.Margin = new Padding(3, 2, 3, 2);
+            cmbSpecialty.Name = "cmbSpecialty";
+            cmbSpecialty.Size = new Size(434, 23);
+            cmbSpecialty.TabIndex = 8;
             // 
             // DoctorManage
             // 
@@ -494,6 +496,6 @@
         private Button button6;
         private ErrorProvider errorProvider1;
         private Label label5;
-        private TextBox textSpecialty;
+        private ComboBox cmbSpecialty;
     }
 }

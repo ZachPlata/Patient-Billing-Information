@@ -1,4 +1,4 @@
-﻿using MySql.Data.MySqlClient;
+using MySql.Data.MySqlClient;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -18,7 +18,33 @@ namespace Patient_Info_and_Billing_System.Admin
         public DoctorManage()
         {
             InitializeComponent();
+            loadSpecialties();
             loadstaffdata(doctorTable, "Doctor");
+        }
+
+        private void loadSpecialties()
+        {
+            try
+            {
+                using (MySqlConnection conn = new MySqlConnection(connStr))
+                using (MySqlCommand cmd = new MySqlCommand(
+                    "SELECT specialty_name FROM DoctorSpecialties WHERE is_active = 1 ORDER BY specialty_name ASC", conn))
+                {
+                    conn.Open();
+                    cmbSpecialty.Items.Clear();
+                    using (MySqlDataReader reader = cmd.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+                            cmbSpecialty.Items.Add(reader["specialty_name"].ToString());
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error loading specialties: " + ex.Message);
+            }
         }
 
         private void userTable_CellContentClick(object sender, DataGridViewCellEventArgs e)
@@ -46,7 +72,7 @@ namespace Patient_Info_and_Billing_System.Admin
             txt_Password.Clear();
             textEmail.Clear();
             textPNum.Clear();
-            textSpecialty.Clear();
+            cmbSpecialty.SelectedIndex = -1;
         }
 
         private void button1_Click(object sender, EventArgs e)
@@ -78,15 +104,15 @@ namespace Patient_Info_and_Billing_System.Admin
                 errorProvider1.SetError(textPNum, "Phone Number is required.");
                 isValid = false;
             }
-            if (string.IsNullOrWhiteSpace(textSpecialty.Text))
+            if (cmbSpecialty.SelectedIndex == -1 || string.IsNullOrWhiteSpace(cmbSpecialty.Text))
             {
-                errorProvider1.SetError(textSpecialty, "Specialty is required.");
+                errorProvider1.SetError(cmbSpecialty, "Specialty is required.");
                 isValid = false;
             }
 
             if (isValid)
             {
-                CreateStaffAccount(txt_Fullname.Text, txt_Username.Text, txt_Password.Text, "Doctor", textSpecialty.Text, textEmail.Text, textPNum.Text, getStatus());
+                CreateStaffAccount(txt_Fullname.Text, txt_Username.Text, txt_Password.Text, "Doctor", cmbSpecialty.Text, textEmail.Text, textPNum.Text, getStatus());
                 loadstaffdata(doctorTable, "Doctor");
                 clearFields();
             }
@@ -142,7 +168,19 @@ namespace Patient_Info_and_Billing_System.Admin
                 txt_Username.Text = row.Cells["username"].Value.ToString();
                 textEmail.Text = row.Cells["email"].Value.ToString();
                 textPNum.Text = row.Cells["contact_number"].Value.ToString();
-                textSpecialty.Text = row.Cells["specialty"].Value.ToString();
+                string specialty = row.Cells["specialty"].Value?.ToString() ?? "";
+                if (!string.IsNullOrWhiteSpace(specialty) && !cmbSpecialty.Items.Contains(specialty))
+                {
+                    cmbSpecialty.Items.Add(specialty);
+                }
+                if (string.IsNullOrWhiteSpace(specialty))
+                {
+                    cmbSpecialty.SelectedIndex = -1;
+                }
+                else
+                {
+                    cmbSpecialty.SelectedItem = specialty;
+                }
 
 
                 string status = row.Cells["status"].Value.ToString();
@@ -183,7 +221,7 @@ namespace Patient_Info_and_Billing_System.Admin
                 txt_Username.Text,
                 txt_Password.Text,
                 "Doctor",
-                textSpecialty.Text,
+                cmbSpecialty.Text,
                 textEmail.Text,
                 textPNum.Text,
                 getStatus()

@@ -246,5 +246,15 @@ namespace NurseDashBoard
             dtpTime.Value = DateTime.Now;
             txtReason.Clear();
         }
+
+        private void lblReason_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void txtReason_TextChanged(object sender, EventArgs e)
+        {
+
+        }
     }
 }

@@ -1,3 +1,4 @@
+using MySql.Data.MySqlClient;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -16,7 +17,33 @@ namespace Patient_Info_and_Billing_System.Admin
         public NurseManage()
         {
             InitializeComponent();
+            loadSpecialties();
             loadstaffdata(nurseTable, "Nurse");
+        }
+
+        private void loadSpecialties()
+        {
+            try
+            {
+                using (MySqlConnection conn = new MySqlConnection(connStr))
+                using (MySqlCommand cmd = new MySqlCommand(
+                    "SELECT specialty_name FROM DoctorSpecialties WHERE is_active = 1 ORDER BY specialty_name ASC", conn))
+                {
+                    conn.Open();
+                    cmbTitle.Items.Clear();
+                    using (MySqlDataReader reader = cmd.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+                            cmbTitle.Items.Add(reader["specialty_name"].ToString());
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error loading specialties: " + ex.Message);
+            }
         }
         private string getStatus()
         {
@@ -40,7 +67,7 @@ namespace Patient_Info_and_Billing_System.Admin
             txt_Password.Clear();
             textEmail.Clear();
             textPNum.Clear();
-            textTitle.Clear();
+            cmbTitle.SelectedIndex = -1;
             rbtnActive.Checked = false;
             rbtnInactive.Checked = false;
             button1.Enabled = true;
@@ -69,7 +96,7 @@ namespace Patient_Info_and_Billing_System.Admin
                 txt_Username.Text,
                 txt_Password.Text,
                 "Nurse",
-                textTitle.Text,
+                cmbTitle.Text,
                 textEmail.Text,
                 textPNum.Text,
                 getStatus()
@@ -107,15 +134,15 @@ namespace Patient_Info_and_Billing_System.Admin
                 errorProvider1.SetError(textPNum, "Phone Number is required.");
                 isValid = false;
             }
-            if (string.IsNullOrWhiteSpace(textTitle.Text))
+            if (cmbTitle.SelectedIndex == -1 || string.IsNullOrWhiteSpace(cmbTitle.Text))
             {
-                errorProvider1.SetError(textTitle, "Nurse Title is required.");
+                errorProvider1.SetError(cmbTitle, "Nurse Title is required.");
                 isValid = false;
             }
 
             if (isValid)
             {
-                CreateStaffAccount(txt_Fullname.Text, txt_Username.Text, txt_Password.Text, "Nurse", textTitle.Text, textEmail.Text, textPNum.Text, getStatus());
+                CreateStaffAccount(txt_Fullname.Text, txt_Username.Text, txt_Password.Text, "Nurse", cmbTitle.Text, textEmail.Text, textPNum.Text, getStatus());
                 loadstaffdata(nurseTable, "Nurse");
                 clearFields();
             }
@@ -158,7 +185,19 @@ namespace Patient_Info_and_Billing_System.Admin
                 txt_Username.Text = row.Cells["username"].Value.ToString();
                 textEmail.Text = row.Cells["email"].Value.ToString();
                 textPNum.Text = row.Cells["contact_number"].Value.ToString();
-                textTitle.Text = row.Cells["specialty"].Value.ToString();
+                string specialty = row.Cells["specialty"].Value?.ToString() ?? "";
+                if (!string.IsNullOrWhiteSpace(specialty) && !cmbTitle.Items.Contains(specialty))
+                {
+                    cmbTitle.Items.Add(specialty);
+                }
+                if (string.IsNullOrWhiteSpace(specialty))
+                {
+                    cmbTitle.SelectedIndex = -1;
+                }
+                else
+                {
+                    cmbTitle.SelectedItem = specialty;
+                }
 
 
                 string status = row.Cells["status"].Value.ToString();

@@ -53,7 +53,7 @@ namespace Patient_Info_and_Billing_System.Admin
             label6 = new Label();
             textEmail = new TextBox();
             label5 = new Label();
-            textTitle = new TextBox();
+            cmbTitle = new ComboBox();
             label3 = new Label();
             txt_Password = new TextBox();
             label2 = new Label();
@@ -209,7 +209,7 @@ namespace Patient_Info_and_Billing_System.Admin
             groupBox1.Controls.Add(label6);
             groupBox1.Controls.Add(textEmail);
             groupBox1.Controls.Add(label5);
-            groupBox1.Controls.Add(textTitle);
+            groupBox1.Controls.Add(cmbTitle);
             groupBox1.Controls.Add(label3);
             groupBox1.Controls.Add(txt_Password);
             groupBox1.Controls.Add(label2);
@@ -366,14 +366,16 @@ namespace Patient_Info_and_Billing_System.Admin
             label5.TabIndex = 9;
             label5.Text = "Nurse Title";
             // 
-            // textTitle
+            // cmbTitle
             // 
-            textTitle.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            textTitle.Location = new Point(15, 331);
-            textTitle.Margin = new Padding(3, 2, 3, 2);
-            textTitle.Name = "textTitle";
-            textTitle.Size = new Size(434, 23);
-            textTitle.TabIndex = 8;
+            cmbTitle.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbTitle.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            cmbTitle.FormattingEnabled = true;
+            cmbTitle.Location = new Point(15, 331);
+            cmbTitle.Margin = new Padding(3, 2, 3, 2);
+            cmbTitle.Name = "cmbTitle";
+            cmbTitle.Size = new Size(434, 23);
+            cmbTitle.TabIndex = 8;
             // 
             // label3
             // 
@@ -478,7 +480,7 @@ namespace Patient_Info_and_Billing_System.Admin
         private Label label6;
         private TextBox textEmail;
         private Label label5;
-        private TextBox textTitle;
+        private ComboBox cmbTitle;
         private Label label3;
         private TextBox txt_Password;
         private Label label2;
