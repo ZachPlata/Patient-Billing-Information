@@ -26,7 +26,7 @@ namespace Patient_Info_and_Billing_System.Admin
             try
             {
                 conn.Open();
-                cmd.CommandText = "SELECT bed_id, room_number, bed_number, room_type, daily_rate, is_occupied FROM RoomsBeds ORDER BY room_number ASC, bed_number ASC";
+                cmd.CommandText = "SELECT bed_id, room_number, bed_number, room_type, daily_rate, CASE WHEN is_occupied = 1 THEN 'Occupied' ELSE 'Available' END AS Status FROM RoomsBeds ORDER BY room_number ASC, bed_number ASC";
                 cmd.Connection = conn;
                 da.SelectCommand = cmd;
                 da.Fill(ds, "abc");
@@ -445,7 +445,7 @@ namespace Patient_Info_and_Billing_System.Admin
             try
             {
                 conn.Open();
-                cmd.CommandText = "SELECT bed_id, room_number, bed_number, room_type, daily_rate, is_occupied FROM RoomsBeds WHERE bed_id LIKE @search OR room_number LIKE @search OR room_type LIKE @search ORDER BY room_number ASC, bed_number ASC";
+                cmd.CommandText = "SELECT bed_id, room_number, bed_number, room_type, daily_rate, CASE WHEN is_occupied = 1 THEN 'Occupied' ELSE 'Available' END AS Status FROM RoomsBeds WHERE bed_id LIKE @search OR room_number LIKE @search OR room_type LIKE @search ORDER BY room_number ASC, bed_number ASC";
                 cmd.Connection = conn;
                 cmd.Parameters.AddWithValue("@search", "%" + txtSearch.Text.Trim() + "%");
                 da.SelectCommand = cmd;
@@ -486,7 +486,7 @@ namespace Patient_Info_and_Billing_System.Admin
                 cmbRoomType.Text = row.Cells[3].Value.ToString();
                 txtDailyRate.Text = row.Cells[4].Value.ToString();
                 string occVal = row.Cells[5].Value.ToString();
-                if (occVal == "1" || occVal == "True")
+                if (occVal == "1" || occVal == "True" || occVal == "Occupied")
                 {
                     cmbStatus.Text = "Occupied";
                 }

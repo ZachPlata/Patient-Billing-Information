@@ -100,7 +100,7 @@ namespace Patient_Info_and_Billing_System.Admin
             try
             {
                 conn.Open();
-                cmd.CommandText = "SELECT d.fee_schedule_id, u.full_name, u.specialty, d.standard_fee, d.follow_up_fee, d.schedule_days, u.is_active FROM DoctorFeeSchedules d INNER JOIN Users u ON d.doctor_id = u.user_id ORDER BY u.full_name ASC";
+                cmd.CommandText = "SELECT d.fee_schedule_id, u.full_name, u.specialty, d.standard_fee, d.follow_up_fee, d.schedule_days, CASE WHEN u.status = 'ACTIVE' THEN 'Active' ELSE 'Inactive' END AS Status FROM DoctorFeeSchedules d INNER JOIN Users u ON d.doctor_id = u.user_id ORDER BY u.full_name ASC";
                 cmd.Connection = conn;
                 da.SelectCommand = cmd;
                 da.Fill(ds, "abc");
@@ -135,7 +135,7 @@ namespace Patient_Info_and_Billing_System.Admin
                 conn.Open();
                 cmd.Connection = conn;
 
-                cmd.CommandText = "SELECT COUNT(*) FROM DoctorFeeSchedules d INNER JOIN Users u ON d.doctor_id = u.user_id WHERE u.is_active = 1";
+                cmd.CommandText = "SELECT COUNT(*) FROM DoctorFeeSchedules d INNER JOIN Users u ON d.doctor_id = u.user_id WHERE u.status = 'ACTIVE'";
                 reader = cmd.ExecuteReader();
                 if (reader.Read())
                 {
@@ -476,7 +476,7 @@ namespace Patient_Info_and_Billing_System.Admin
             try
             {
                 conn.Open();
-                cmd.CommandText = "SELECT d.fee_schedule_id, u.full_name, u.specialty, d.standard_fee, d.follow_up_fee, d.schedule_days, u.is_active FROM DoctorFeeSchedules d INNER JOIN Users u ON d.doctor_id = u.user_id WHERE u.full_name LIKE @search OR u.specialty LIKE @search OR d.schedule_days LIKE @search ORDER BY u.full_name ASC";
+                cmd.CommandText = "SELECT d.fee_schedule_id, u.full_name, u.specialty, d.standard_fee, d.follow_up_fee, d.schedule_days, CASE WHEN u.status = 'ACTIVE' THEN 'Active' ELSE 'Inactive' END AS Status FROM DoctorFeeSchedules d INNER JOIN Users u ON d.doctor_id = u.user_id WHERE u.full_name LIKE @search OR u.specialty LIKE @search OR d.schedule_days LIKE @search ORDER BY u.full_name ASC";
                 cmd.Connection = conn;
                 cmd.Parameters.AddWithValue("@search", "%" + txtSearch.Text.Trim() + "%");
                 da.SelectCommand = cmd;
