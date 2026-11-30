@@ -180,5 +180,10 @@ namespace Patient_Info_and_Billing_System.Admin
         {
 
         }
+
+        private void button5_Click_1(object sender, EventArgs e)
+        {
+
+        }
     }
 }

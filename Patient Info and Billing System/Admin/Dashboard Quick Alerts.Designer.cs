@@ -28,8 +28,9 @@ namespace Patient_Info_and_Billing_System.Admin
         /// </summary>
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle6 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
             panel1 = new Panel();
             panel4 = new Panel();
             label11 = new Label();
@@ -319,7 +320,7 @@ namespace Patient_Info_and_Billing_System.Admin
             panel3.Location = new Point(1, 0);
             panel3.Margin = new Padding(3, 2, 3, 2);
             panel3.Name = "panel3";
-            panel3.Size = new Size(1663, 808);
+            panel3.Size = new Size(1777, 848);
             panel3.TabIndex = 2;
             panel3.Paint += panel3_Paint;
             // 
@@ -355,10 +356,10 @@ namespace Patient_Info_and_Billing_System.Admin
             button1.BackColor = Color.FromArgb(11, 27, 52);
             button1.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             button1.ForeColor = Color.Transparent;
-            button1.Location = new Point(27, 16);
+            button1.Location = new Point(27, 7);
             button1.Margin = new Padding(3, 2, 3, 2);
             button1.Name = "button1";
-            button1.Size = new Size(193, 34);
+            button1.Size = new Size(193, 48);
             button1.TabIndex = 9;
             button1.Text = "Dashboard Quick Alerts";
             button1.UseVisualStyleBackColor = false;
@@ -368,10 +369,10 @@ namespace Patient_Info_and_Billing_System.Admin
             button4.BackColor = Color.FromArgb(11, 27, 52);
             button4.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             button4.ForeColor = Color.White;
-            button4.Location = new Point(746, 16);
+            button4.Location = new Point(748, 7);
             button4.Margin = new Padding(3, 2, 3, 2);
             button4.Name = "button4";
-            button4.Size = new Size(188, 34);
+            button4.Size = new Size(188, 48);
             button4.TabIndex = 12;
             button4.Text = "Access Logs Audit Trail";
             button4.UseVisualStyleBackColor = false;
@@ -381,10 +382,10 @@ namespace Patient_Info_and_Billing_System.Admin
             button2.BackColor = Color.FromArgb(11, 27, 52);
             button2.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             button2.ForeColor = Color.White;
-            button2.Location = new Point(275, 16);
+            button2.Location = new Point(282, 7);
             button2.Margin = new Padding(3, 2, 3, 2);
             button2.Name = "button2";
-            button2.Size = new Size(186, 34);
+            button2.Size = new Size(186, 48);
             button2.TabIndex = 10;
             button2.Text = "Staff User Credentials";
             button2.UseVisualStyleBackColor = false;
@@ -394,10 +395,10 @@ namespace Patient_Info_and_Billing_System.Admin
             button3.BackColor = Color.FromArgb(11, 27, 52);
             button3.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             button3.ForeColor = Color.White;
-            button3.Location = new Point(519, 16);
+            button3.Location = new Point(519, 7);
             button3.Margin = new Padding(3, 2, 3, 2);
             button3.Name = "button3";
-            button3.Size = new Size(172, 34);
+            button3.Size = new Size(172, 48);
             button3.TabIndex = 11;
             button3.Text = "Clinic Data Setups";
             button3.UseVisualStyleBackColor = false;
@@ -425,16 +426,24 @@ namespace Patient_Info_and_Billing_System.Admin
             // dataGridView1
             // 
             dataGridView1.BackgroundColor = SystemColors.Control;
-            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle1.BackColor = Color.FromArgb(11, 27, 52);
-            dataGridViewCellStyle1.Font = new Font("Segoe UI", 9F);
-            dataGridViewCellStyle1.ForeColor = Color.White;
-            dataGridViewCellStyle1.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
-            dataGridView1.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle4.BackColor = Color.FromArgb(11, 27, 52);
+            dataGridViewCellStyle4.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle4.ForeColor = Color.White;
+            dataGridViewCellStyle4.SelectionBackColor = SystemColors.Control;
+            dataGridViewCellStyle4.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle4.WrapMode = DataGridViewTriState.True;
+            dataGridView1.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle4;
             dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dataGridView1.Columns.AddRange(new DataGridViewColumn[] { Column1, Column2, Column4, Column3 });
+            dataGridViewCellStyle6.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle6.BackColor = SystemColors.Window;
+            dataGridViewCellStyle6.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle6.ForeColor = SystemColors.ControlText;
+            dataGridViewCellStyle6.SelectionBackColor = Color.White;
+            dataGridViewCellStyle6.SelectionForeColor = Color.Black;
+            dataGridViewCellStyle6.WrapMode = DataGridViewTriState.False;
+            dataGridView1.DefaultCellStyle = dataGridViewCellStyle6;
             dataGridView1.EnableHeadersVisualStyles = false;
             dataGridView1.Location = new Point(3, 544);
             dataGridView1.Margin = new Padding(3, 2, 3, 2);
@@ -446,11 +455,11 @@ namespace Patient_Info_and_Billing_System.Admin
             // 
             // Column1
             // 
-            dataGridViewCellStyle2.BackColor = Color.FromArgb(8, 121, 209);
-            dataGridViewCellStyle2.ForeColor = Color.White;
-            dataGridViewCellStyle2.SelectionBackColor = Color.White;
-            dataGridViewCellStyle2.SelectionForeColor = Color.White;
-            Column1.DefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle5.BackColor = Color.White;
+            dataGridViewCellStyle5.ForeColor = Color.White;
+            dataGridViewCellStyle5.SelectionBackColor = Color.White;
+            dataGridViewCellStyle5.SelectionForeColor = Color.White;
+            Column1.DefaultCellStyle = dataGridViewCellStyle5;
             Column1.HeaderText = "Timestamp";
             Column1.MinimumWidth = 6;
             Column1.Name = "Column1";
