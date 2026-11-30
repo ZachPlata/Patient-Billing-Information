@@ -75,9 +75,9 @@
             pnlAvailableBeds.Controls.Add(label5);
             pnlAvailableBeds.Controls.Add(label1);
             pnlAvailableBeds.Location = new Point(3, 3);
-            pnlAvailableBeds.Margin = new Padding(3, 3, 90, 3);
+            pnlAvailableBeds.Margin = new Padding(3, 3, 40, 3);
             pnlAvailableBeds.Name = "pnlAvailableBeds";
-            pnlAvailableBeds.Size = new Size(230, 140);
+            pnlAvailableBeds.Size = new Size(245, 140);
             pnlAvailableBeds.TabIndex = 0;
             // 
             // TT_Availablebeds
@@ -130,10 +130,10 @@
             panel6.Controls.Add(TT_ClinicPatients);
             panel6.Controls.Add(label15);
             panel6.Controls.Add(label16);
-            panel6.Location = new Point(972, 3);
-            panel6.Margin = new Padding(3, 3, 90, 3);
+            panel6.Location = new Point(867, 3);
+            panel6.Margin = new Padding(3, 3, 20, 3);
             panel6.Name = "panel6";
-            panel6.Size = new Size(230, 140);
+            panel6.Size = new Size(245, 140);
             panel6.TabIndex = 7;
             // 
             // panel7
@@ -185,10 +185,10 @@
             pnlAdmittedPatients.Controls.Add(Admitted_Patients);
             pnlAdmittedPatients.Controls.Add(label6);
             pnlAdmittedPatients.Controls.Add(label2);
-            pnlAdmittedPatients.Location = new Point(649, 3);
-            pnlAdmittedPatients.Margin = new Padding(3, 3, 90, 3);
+            pnlAdmittedPatients.Location = new Point(579, 3);
+            pnlAdmittedPatients.Margin = new Padding(3, 3, 40, 3);
             pnlAdmittedPatients.Name = "pnlAdmittedPatients";
-            pnlAdmittedPatients.Size = new Size(230, 140);
+            pnlAdmittedPatients.Size = new Size(245, 140);
             pnlAdmittedPatients.TabIndex = 2;
             // 
             // panel2
@@ -241,10 +241,10 @@
             pnlBedOccupancyRate.Controls.Add(panel4);
             pnlBedOccupancyRate.Controls.Add(Bed_OccuRate);
             pnlBedOccupancyRate.Controls.Add(label8);
-            pnlBedOccupancyRate.Location = new Point(326, 3);
-            pnlBedOccupancyRate.Margin = new Padding(3, 3, 90, 3);
+            pnlBedOccupancyRate.Location = new Point(291, 3);
+            pnlBedOccupancyRate.Margin = new Padding(3, 3, 40, 3);
             pnlBedOccupancyRate.Name = "pnlBedOccupancyRate";
-            pnlBedOccupancyRate.Size = new Size(230, 140);
+            pnlBedOccupancyRate.Size = new Size(245, 140);
             pnlBedOccupancyRate.TabIndex = 3;
             // 
             // label4
@@ -317,7 +317,7 @@
             flowLayoutPanel1.Controls.Add(pnlAdmittedPatients);
             flowLayoutPanel1.Controls.Add(panel6);
             flowLayoutPanel1.Controls.Add(panel3);
-            flowLayoutPanel1.Location = new Point(28, 31);
+            flowLayoutPanel1.Location = new Point(56, 32);
             flowLayoutPanel1.Margin = new Padding(2);
             flowLayoutPanel1.Name = "flowLayoutPanel1";
             flowLayoutPanel1.Size = new Size(1529, 143);
@@ -332,7 +332,7 @@
             panel3.Controls.Add(Available_Doctors);
             panel3.Controls.Add(label7);
             panel3.Controls.Add(label11);
-            panel3.Location = new Point(1295, 3);
+            panel3.Location = new Point(1135, 3);
             panel3.Name = "panel3";
             panel3.Size = new Size(230, 140);
             panel3.TabIndex = 8;

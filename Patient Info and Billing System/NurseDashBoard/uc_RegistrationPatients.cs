@@ -186,7 +186,7 @@ namespace NurseDashBoard
                     vitalsCmd.Connection = conn;
                     vitalsCmd.CommandText = "INSERT INTO PatientVitalsHistory (patient_id, taken_by_nurse_id, blood_pressure, pulse_rate, temperature, weight_kg) " +
                         "VALUES (" +
-                        "'" + patientID + "', 'USR-NUR-001', '" + bp + "', " + pulse + ", " + temp + ", " + weight + ")";
+                        "'" + patientID + "', 7, '" + bp + "', " + pulse + ", " + temp + ", " + weight + ")";
                     vitalsCmd.ExecuteNonQuery();
                 }
                 conn.Close();

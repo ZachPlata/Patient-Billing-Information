@@ -256,7 +256,7 @@ namespace Patient_Info_and_Billing_System
             conn.Open();
             cmd.Connection = conn;
 
-            // 1. Get unit price from Admin's Clinic & Data Setup tables
+
             string unitPrice = "50.00";
             if (category == "Medication")
             {
@@ -372,7 +372,7 @@ namespace Patient_Info_and_Billing_System
             conn.Open();
             cmd.Connection = conn;
 
-            // Find active bill for this patient (or create one)
+       
             string billId = "";
             cmd.CommandText = "SELECT bill_id FROM BillingRecords WHERE patient_id = '" + PatUtil_PatIdTxtBox.Text.Trim() + "' AND billing_status != 'Paid' ORDER BY created_at DESC LIMIT 1";
             reader = cmd.ExecuteReader();
@@ -390,7 +390,7 @@ namespace Patient_Info_and_Billing_System
                 cmd.ExecuteNonQuery();
             }
 
-            // Insert each newly logged item into BillingLineItems
+
             foreach (DataRow row in dt.Rows)
             {
                 if (row.RowState == DataRowState.Added)
@@ -410,7 +410,7 @@ namespace Patient_Info_and_Billing_System
                 }
             }
 
-            // Update total_amount on BillingRecords
+  
             cmd.CommandText = "UPDATE BillingRecords SET total_amount = (SELECT COALESCE(SUM(subtotal), 0) FROM BillingLineItems WHERE bill_id = '" + billId + "') WHERE bill_id = '" + billId + "'";
             cmd.ExecuteNonQuery();
 
