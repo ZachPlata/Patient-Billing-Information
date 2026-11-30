@@ -29,9 +29,9 @@
         private void InitializeComponent()
         {
             components = new System.ComponentModel.Container();
-            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle7 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle8 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle9 = new DataGridViewCellStyle();
             groupBox1 = new GroupBox();
             button4 = new Button();
             groupBox2 = new GroupBox();
@@ -44,8 +44,6 @@
             textPNum = new TextBox();
             label6 = new Label();
             textEmail = new TextBox();
-            label5 = new Label();
-            textSpecialty = new TextBox();
             label3 = new Label();
             txt_Password = new TextBox();
             label2 = new Label();
@@ -61,6 +59,8 @@
             cmbBoxFilter = new ComboBox();
             searchText = new TextBox();
             errorProvider1 = new ErrorProvider(components);
+            label5 = new Label();
+            textSpecialty = new TextBox();
             groupBox1.SuspendLayout();
             groupBox2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)doctorTable).BeginInit();
@@ -230,25 +230,6 @@
             textEmail.Size = new Size(434, 23);
             textEmail.TabIndex = 10;
             // 
-            // label5
-            // 
-            label5.AutoSize = true;
-            label5.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label5.Location = new Point(15, 314);
-            label5.Name = "label5";
-            label5.Size = new Size(57, 15);
-            label5.TabIndex = 9;
-            label5.Text = "Specialty";
-            // 
-            // textSpecialty
-            // 
-            textSpecialty.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            textSpecialty.Location = new Point(15, 331);
-            textSpecialty.Margin = new Padding(3, 2, 3, 2);
-            textSpecialty.Name = "textSpecialty";
-            textSpecialty.Size = new Size(434, 23);
-            textSpecialty.TabIndex = 8;
-            // 
             // label3
             // 
             label3.AutoSize = true;
@@ -315,26 +296,26 @@
             doctorTable.BorderStyle = BorderStyle.None;
             doctorTable.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
             doctorTable.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
-            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle1.BackColor = Color.FromArgb(13, 27, 48);
-            dataGridViewCellStyle1.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            dataGridViewCellStyle1.ForeColor = Color.White;
-            dataGridViewCellStyle1.Padding = new Padding(10, 0, 10, 0);
-            dataGridViewCellStyle1.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
-            doctorTable.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle7.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle7.BackColor = Color.FromArgb(13, 27, 48);
+            dataGridViewCellStyle7.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle7.ForeColor = Color.White;
+            dataGridViewCellStyle7.Padding = new Padding(10, 0, 10, 0);
+            dataGridViewCellStyle7.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle7.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle7.WrapMode = DataGridViewTriState.True;
+            doctorTable.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle7;
             doctorTable.ColumnHeadersHeight = 42;
             doctorTable.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle2.BackColor = Color.FromArgb(13, 27, 48);
-            dataGridViewCellStyle2.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            dataGridViewCellStyle2.ForeColor = Color.White;
-            dataGridViewCellStyle2.Padding = new Padding(10, 0, 10, 0);
-            dataGridViewCellStyle2.SelectionBackColor = Color.FromArgb(13, 27, 48);
-            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
-            doctorTable.DefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle8.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle8.BackColor = Color.FromArgb(13, 27, 48);
+            dataGridViewCellStyle8.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle8.ForeColor = Color.White;
+            dataGridViewCellStyle8.Padding = new Padding(10, 0, 10, 0);
+            dataGridViewCellStyle8.SelectionBackColor = Color.FromArgb(13, 27, 48);
+            dataGridViewCellStyle8.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle8.WrapMode = DataGridViewTriState.False;
+            doctorTable.DefaultCellStyle = dataGridViewCellStyle8;
             doctorTable.EnableHeadersVisualStyles = false;
             doctorTable.GridColor = Color.FromArgb(235, 238, 242);
             doctorTable.Location = new Point(511, 119);
@@ -344,13 +325,13 @@
             doctorTable.ReadOnly = true;
             doctorTable.RowHeadersVisible = false;
             doctorTable.RowHeadersWidth = 51;
-            dataGridViewCellStyle3.BackColor = Color.White;
-            dataGridViewCellStyle3.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            dataGridViewCellStyle3.ForeColor = Color.FromArgb(45, 52, 64);
-            dataGridViewCellStyle3.Padding = new Padding(10, 0, 10, 0);
-            dataGridViewCellStyle3.SelectionBackColor = Color.FromArgb(235, 242, 252);
-            dataGridViewCellStyle3.SelectionForeColor = Color.FromArgb(45, 52, 64);
-            doctorTable.RowsDefaultCellStyle = dataGridViewCellStyle3;
+            dataGridViewCellStyle9.BackColor = Color.White;
+            dataGridViewCellStyle9.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle9.ForeColor = Color.FromArgb(45, 52, 64);
+            dataGridViewCellStyle9.Padding = new Padding(10, 0, 10, 0);
+            dataGridViewCellStyle9.SelectionBackColor = Color.FromArgb(235, 242, 252);
+            dataGridViewCellStyle9.SelectionForeColor = Color.FromArgb(45, 52, 64);
+            doctorTable.RowsDefaultCellStyle = dataGridViewCellStyle9;
             doctorTable.RowTemplate.Height = 38;
             doctorTable.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             doctorTable.Size = new Size(1010, 514);
@@ -442,6 +423,25 @@
             // 
             errorProvider1.ContainerControl = this;
             // 
+            // label5
+            // 
+            label5.AutoSize = true;
+            label5.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label5.Location = new Point(15, 314);
+            label5.Name = "label5";
+            label5.Size = new Size(57, 15);
+            label5.TabIndex = 9;
+            label5.Text = "Specialty";
+            // 
+            // textSpecialty
+            // 
+            textSpecialty.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            textSpecialty.Location = new Point(15, 331);
+            textSpecialty.Margin = new Padding(3, 2, 3, 2);
+            textSpecialty.Name = "textSpecialty";
+            textSpecialty.Size = new Size(434, 23);
+            textSpecialty.TabIndex = 8;
+            // 
             // DoctorManage
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -474,8 +474,6 @@
         private TextBox textPNum;
         private Label label6;
         private TextBox textEmail;
-        private Label label5;
-        private TextBox textSpecialty;
         private Label label3;
         private TextBox txt_Password;
         private Label label2;
@@ -495,5 +493,7 @@
         private Label label4;
         private Button button6;
         private ErrorProvider errorProvider1;
+        private Label label5;
+        private TextBox textSpecialty;
     }
 }
