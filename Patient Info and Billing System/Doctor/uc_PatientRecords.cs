@@ -259,7 +259,7 @@ namespace Patient_Info_and_Billing_System.Doctor
                     rd.Close();
                 }
 
-                // Load Schedule of Visit (Appointments)
+                
                 cmd.CommandText = "SELECT DATE_FORMAT(a.scheduled_date, '%Y-%m-%d') AS visit_date, a.scheduled_time, " +
                     "COALESCE(u.full_name, 'Unassigned') AS doctor_name, COALESCE(r.room_name, 'No room') AS room_name, a.status, a.reason " +
                     "FROM Appointments a " +
@@ -290,7 +290,7 @@ namespace Patient_Info_and_Billing_System.Doctor
                 txtScheduleVisit.Text = scheduleText;
                 rd.Close();
 
-                // Load Admission / Discharge Record
+                
                 cmd.CommandText = "SELECT DATE_FORMAT(ad.admission_date, '%Y-%m-%d %h:%i %p') AS admit_dt, " +
                     "CASE WHEN ad.discharge_date IS NULL THEN 'Not discharged' ELSE DATE_FORMAT(ad.discharge_date, '%Y-%m-%d %h:%i %p') END AS disch_dt, " +
                     "rb.room_number, rb.bed_number, rb.room_type, ad.status, COALESCE(ad.discharge_notes, '') AS notes " +

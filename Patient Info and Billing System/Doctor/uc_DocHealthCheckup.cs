@@ -17,10 +17,10 @@ namespace Patient_Info_and_Billing_System.Doctor
         public string currentDoctorID = "";
         public string currentDoctorName = "";
 
-        // Set by DoctorForm when navigating from dashboard row double-click
+        // sinet ng doctor dashboard para ma pre-select ung appointment sa queue
         public int PreSelectAppointmentId = 0;
 
-        // Fires after a checkup record is successfully saved
+        // checkup record saved event after ma successfully ma save ung checkup record, para ma refresh ung dashboard queue
         public Action OnCheckupSaved;
 
         int selectedAppointmentId = 0;
@@ -556,7 +556,7 @@ namespace Patient_Info_and_Billing_System.Doctor
                 clearFields();
                 loaddata();
 
-                // Notify DoctorForm so the dashboard refreshes its counts
+                // notify ung doctorform para ma refresh ungyng dashboard queue
                 OnCheckupSaved.Invoke();
             }
             catch (Exception ex)
