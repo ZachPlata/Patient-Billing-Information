@@ -32,15 +32,6 @@ namespace Patient_Info_and_Billing_System.Admin
             DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
             panel1 = new Panel();
-            panel4 = new Panel();
-            label11 = new Label();
-            label10 = new Label();
-            panel5 = new Panel();
-            label12 = new Label();
-            label5 = new Label();
-            panel8 = new Panel();
-            label7 = new Label();
-            label13 = new Label();
             panel7 = new Panel();
             panel11 = new Panel();
             label3 = new Label();
@@ -49,11 +40,7 @@ namespace Patient_Info_and_Billing_System.Admin
             panel2 = new Panel();
             label1 = new Label();
             label4 = new Label();
-            panel9 = new Panel();
-            label14 = new Label();
-            label6 = new Label();
             panel3 = new Panel();
-            panel13 = new Panel();
             panel12 = new Panel();
             button1 = new Button();
             button4 = new Button();
@@ -66,16 +53,11 @@ namespace Patient_Info_and_Billing_System.Admin
             Column2 = new DataGridViewTextBoxColumn();
             Column4 = new DataGridViewTextBoxColumn();
             Column3 = new DataGridViewTextBoxColumn();
-            panel4.SuspendLayout();
-            panel5.SuspendLayout();
-            panel8.SuspendLayout();
             panel7.SuspendLayout();
             panel11.SuspendLayout();
             panel10.SuspendLayout();
             panel2.SuspendLayout();
-            panel9.SuspendLayout();
             panel3.SuspendLayout();
-            panel13.SuspendLayout();
             panel12.SuspendLayout();
             panel6.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
@@ -91,107 +73,6 @@ namespace Patient_Info_and_Billing_System.Admin
             panel1.Size = new Size(0, 0);
             panel1.TabIndex = 0;
             // 
-            // panel4
-            // 
-            panel4.BackColor = Color.White;
-            panel4.BorderStyle = BorderStyle.FixedSingle;
-            panel4.Controls.Add(label11);
-            panel4.Controls.Add(label10);
-            panel4.Location = new Point(58, 25);
-            panel4.Margin = new Padding(3, 2, 3, 2);
-            panel4.Name = "panel4";
-            panel4.Size = new Size(298, 94);
-            panel4.TabIndex = 4;
-            // 
-            // label11
-            // 
-            label11.AutoSize = true;
-            label11.Font = new Font("Segoe UI", 10.8F, FontStyle.Bold);
-            label11.Location = new Point(50, 12);
-            label11.Name = "label11";
-            label11.Size = new Size(183, 20);
-            label11.TabIndex = 2;
-            label11.Text = "TOTAL ACTIVE PATIENTS";
-            // 
-            // label10
-            // 
-            label10.Font = new Font("Segoe UI Black", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label10.Location = new Point(0, 44);
-            label10.Name = "label10";
-            label10.Size = new Size(298, 34);
-            label10.TabIndex = 1;
-            label10.Text = "__________________";
-            label10.TextAlign = ContentAlignment.MiddleCenter;
-            label10.Click += label10_Click;
-            // 
-            // panel5
-            // 
-            panel5.BackColor = Color.White;
-            panel5.BorderStyle = BorderStyle.FixedSingle;
-            panel5.Controls.Add(label12);
-            panel5.Controls.Add(label5);
-            panel5.Location = new Point(436, 25);
-            panel5.Margin = new Padding(3, 2, 3, 2);
-            panel5.Name = "panel5";
-            panel5.Size = new Size(298, 94);
-            panel5.TabIndex = 5;
-            // 
-            // label12
-            // 
-            label12.AutoSize = true;
-            label12.Font = new Font("Segoe UI", 10.8F, FontStyle.Bold);
-            label12.Location = new Point(58, 14);
-            label12.Name = "label12";
-            label12.Size = new Size(172, 20);
-            label12.TabIndex = 4;
-            label12.Text = "BED OCCUPANCY RATE";
-            label12.Click += label12_Click;
-            // 
-            // label5
-            // 
-            label5.Font = new Font("Segoe UI Black", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label5.ForeColor = Color.Gold;
-            label5.Location = new Point(0, 44);
-            label5.Name = "label5";
-            label5.Size = new Size(298, 34);
-            label5.TabIndex = 3;
-            label5.Text = "__________________";
-            label5.TextAlign = ContentAlignment.MiddleCenter;
-            // 
-            // panel8
-            // 
-            panel8.BackColor = Color.White;
-            panel8.BorderStyle = BorderStyle.FixedSingle;
-            panel8.Controls.Add(label7);
-            panel8.Controls.Add(label13);
-            panel8.Location = new Point(817, 25);
-            panel8.Margin = new Padding(3, 2, 3, 2);
-            panel8.Name = "panel8";
-            panel8.Size = new Size(298, 94);
-            panel8.TabIndex = 6;
-            // 
-            // label7
-            // 
-            label7.AutoSize = true;
-            label7.Font = new Font("Segoe UI", 10.8F, FontStyle.Bold);
-            label7.Location = new Point(64, 14);
-            label7.Name = "label7";
-            label7.Size = new Size(153, 20);
-            label7.TabIndex = 6;
-            label7.Text = "TOTAL CLINIC STAFF";
-            // 
-            // label13
-            // 
-            label13.Font = new Font("Segoe UI Black", 16.2F);
-            label13.ForeColor = Color.RoyalBlue;
-            label13.Location = new Point(0, 44);
-            label13.Name = "label13";
-            label13.Size = new Size(298, 34);
-            label13.TabIndex = 5;
-            label13.Text = "__________________";
-            label13.TextAlign = ContentAlignment.MiddleCenter;
-            label13.Click += label13_Click;
-            // 
             // panel7
             // 
             panel7.BackColor = Color.White;
@@ -199,7 +80,7 @@ namespace Patient_Info_and_Billing_System.Admin
             panel7.Controls.Add(panel10);
             panel7.Controls.Add(panel2);
             panel7.Controls.Add(label4);
-            panel7.Location = new Point(24, 263);
+            panel7.Location = new Point(24, 107);
             panel7.Margin = new Padding(3, 2, 3, 2);
             panel7.Name = "panel7";
             panel7.Size = new Size(1544, 232);
@@ -280,43 +161,9 @@ namespace Patient_Info_and_Billing_System.Admin
             label4.TabIndex = 0;
             label4.Text = "Quick Alert Panel System Warning Notifications";
             // 
-            // panel9
-            // 
-            panel9.BackColor = Color.White;
-            panel9.BorderStyle = BorderStyle.FixedSingle;
-            panel9.Controls.Add(label14);
-            panel9.Controls.Add(label6);
-            panel9.Location = new Point(1197, 25);
-            panel9.Margin = new Padding(3, 2, 3, 2);
-            panel9.Name = "panel9";
-            panel9.Size = new Size(298, 94);
-            panel9.TabIndex = 7;
-            // 
-            // label14
-            // 
-            label14.AutoSize = true;
-            label14.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label14.Location = new Point(52, 12);
-            label14.Name = "label14";
-            label14.Size = new Size(197, 21);
-            label14.TabIndex = 8;
-            label14.Text = "TOTAL PAID COLLECTION";
-            // 
-            // label6
-            // 
-            label6.Font = new Font("Segoe UI Black", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label6.ForeColor = Color.Green;
-            label6.Location = new Point(0, 44);
-            label6.Name = "label6";
-            label6.Size = new Size(298, 34);
-            label6.TabIndex = 7;
-            label6.Text = "__________________";
-            label6.TextAlign = ContentAlignment.MiddleCenter;
-            // 
             // panel3
             // 
             panel3.BackColor = Color.FromArgb(248, 250, 252);
-            panel3.Controls.Add(panel13);
             panel3.Controls.Add(panel12);
             panel3.Controls.Add(panel6);
             panel3.Controls.Add(dataGridView1);
@@ -324,23 +171,9 @@ namespace Patient_Info_and_Billing_System.Admin
             panel3.Location = new Point(1, 0);
             panel3.Margin = new Padding(3, 2, 3, 2);
             panel3.Name = "panel3";
-            panel3.Size = new Size(1777, 848);
+            panel3.Size = new Size(1777, 839);
             panel3.TabIndex = 2;
             panel3.Paint += panel3_Paint;
-            // 
-            // panel13
-            // 
-            panel13.BackColor = SystemColors.Control;
-            panel13.Controls.Add(panel4);
-            panel13.Controls.Add(panel5);
-            panel13.Controls.Add(panel8);
-            panel13.Controls.Add(panel9);
-            panel13.Location = new Point(24, 103);
-            panel13.Margin = new Padding(3, 2, 3, 2);
-            panel13.Name = "panel13";
-            panel13.Size = new Size(1544, 146);
-            panel13.TabIndex = 14;
-            panel13.Paint += panel13_Paint;
             // 
             // panel12
             // 
@@ -411,7 +244,7 @@ namespace Patient_Info_and_Billing_System.Admin
             // 
             panel6.BackColor = Color.White;
             panel6.Controls.Add(label9);
-            panel6.Location = new Point(24, 499);
+            panel6.Location = new Point(24, 366);
             panel6.Margin = new Padding(3, 2, 3, 2);
             panel6.Name = "panel6";
             panel6.Size = new Size(1544, 40);
@@ -455,12 +288,12 @@ namespace Patient_Info_and_Billing_System.Admin
             dataGridViewCellStyle3.WrapMode = DataGridViewTriState.False;
             dataGridView1.DefaultCellStyle = dataGridViewCellStyle3;
             dataGridView1.EnableHeadersVisualStyles = false;
-            dataGridView1.Location = new Point(24, 543);
+            dataGridView1.Location = new Point(24, 418);
             dataGridView1.Margin = new Padding(3, 2, 3, 2);
             dataGridView1.Name = "dataGridView1";
             dataGridView1.RowHeadersVisible = false;
             dataGridView1.RowHeadersWidth = 51;
-            dataGridView1.Size = new Size(1544, 265);
+            dataGridView1.Size = new Size(1544, 373);
             dataGridView1.TabIndex = 8;
             dataGridView1.CellContentClick += dataGridView1_CellContentClick;
             // 
@@ -502,12 +335,6 @@ namespace Patient_Info_and_Billing_System.Admin
             Margin = new Padding(3, 2, 3, 2);
             Name = "borja1";
             Size = new Size(1680, 810);
-            panel4.ResumeLayout(false);
-            panel4.PerformLayout();
-            panel5.ResumeLayout(false);
-            panel5.PerformLayout();
-            panel8.ResumeLayout(false);
-            panel8.PerformLayout();
             panel7.ResumeLayout(false);
             panel7.PerformLayout();
             panel11.ResumeLayout(false);
@@ -516,10 +343,7 @@ namespace Patient_Info_and_Billing_System.Admin
             panel10.PerformLayout();
             panel2.ResumeLayout(false);
             panel2.PerformLayout();
-            panel9.ResumeLayout(false);
-            panel9.PerformLayout();
             panel3.ResumeLayout(false);
-            panel13.ResumeLayout(false);
             panel12.ResumeLayout(false);
             panel6.ResumeLayout(false);
             panel6.PerformLayout();
@@ -530,9 +354,6 @@ namespace Patient_Info_and_Billing_System.Admin
         #endregion
 
         private Panel panel1;
-        private Panel panel4;
-        private Panel panel5;
-        private Panel panel8;
         private Panel panel7;
         private Panel panel11;
         private Label label3;
@@ -541,25 +362,15 @@ namespace Patient_Info_and_Billing_System.Admin
         private Panel panel2;
         private Label label1;
         private Label label4;
-        private Panel panel9;
         private Panel panel3;
         private DataGridView dataGridView1;
         private Panel panel6;
         private Label label9;
-        private Label label10;
-        private Label label11;
-        private Label label12;
-        private Label label5;
-        private Label label7;
-        private Label label13;
-        private Label label14;
-        private Label label6;
         private Panel panel12;
         private Button button1;
         private Button button2;
         private Button button4;
         private Button button3;
-        private Panel panel13;
         private DataGridViewTextBoxColumn Column1;
         private DataGridViewTextBoxColumn Column2;
         private DataGridViewTextBoxColumn Column4;
