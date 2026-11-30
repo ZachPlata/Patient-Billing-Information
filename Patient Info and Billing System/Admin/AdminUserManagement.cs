@@ -276,8 +276,13 @@ namespace Patient_Info_and_Billing_System.Admin
             currentTab = SetupTab.BillingManagement;
             panelContent.Controls.Clear();
             BillingManage form = new BillingManage();
-            panelContent.Controls.Add(form);    
+            panelContent.Controls.Add(form);
             form.Show();
+        }
+
+        private void panelContent_Paint(object sender, PaintEventArgs e)
+        {
+
         }
     }
 }

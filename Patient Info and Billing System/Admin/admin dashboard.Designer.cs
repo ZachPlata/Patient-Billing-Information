@@ -103,6 +103,7 @@ namespace Patient_Info_and_Billing_System.Admin
             button5.TabIndex = 4;
             button5.Text = "Settle / Pay Selected Bill";
             button5.UseVisualStyleBackColor = false;
+            button5.Click += button5_Click_2;
             // 
             // dataGridView1
             // 

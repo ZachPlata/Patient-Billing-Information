@@ -228,6 +228,7 @@ namespace Patient_Info_and_Billing_System.Admin
             panelContent.Name = "panelContent";
             panelContent.Size = new Size(1546, 653);
             panelContent.TabIndex = 15;
+            panelContent.Paint += panelContent_Paint;
             // 
             // AdminUserManagement
             // 
