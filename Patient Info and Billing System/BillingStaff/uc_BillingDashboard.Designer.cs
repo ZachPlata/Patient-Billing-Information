@@ -39,12 +39,12 @@ namespace Patient_Info_and_Billing_System.BillingStaff
             lblTotalBalance = new Label();
             lblCardTitle4 = new Label();
             panelTableCard = new Panel();
-            lblTableTitle = new Label();
-            txtSearch = new TextBox();
-            cmbStatus = new ComboBox();
-            btnSearch = new Button();
-            btnRefresh = new Button();
             dgvBillingOverview = new DataGridView();
+            btnRefresh = new Button();
+            btnSearch = new Button();
+            cmbStatus = new ComboBox();
+            txtSearch = new TextBox();
+            lblTableTitle = new Label();
             panelHeader.SuspendLayout();
             panelCard1.SuspendLayout();
             panelCard2.SuspendLayout();
@@ -64,17 +64,6 @@ namespace Patient_Info_and_Billing_System.BillingStaff
             panelHeader.Size = new Size(1545, 76);
             panelHeader.TabIndex = 0;
             // 
-            // lblTitle
-            // 
-            lblTitle.AutoSize = true;
-            lblTitle.Font = new Font("Segoe UI", 16F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblTitle.ForeColor = Color.FromArgb(17, 34, 64);
-            lblTitle.Location = new Point(20, 12);
-            lblTitle.Name = "lblTitle";
-            lblTitle.Size = new Size(218, 30);
-            lblTitle.TabIndex = 0;
-            lblTitle.Text = "BILLING DASHBOARD";
-            // 
             // lblSubtitle
             // 
             lblSubtitle.AutoSize = true;
@@ -82,9 +71,21 @@ namespace Patient_Info_and_Billing_System.BillingStaff
             lblSubtitle.ForeColor = Color.FromArgb(100, 116, 139);
             lblSubtitle.Location = new Point(22, 45);
             lblSubtitle.Name = "lblSubtitle";
-            lblSubtitle.Size = new Size(368, 17);
+            lblSubtitle.Size = new Size(372, 17);
             lblSubtitle.TabIndex = 1;
             lblSubtitle.Text = "Overview of pending bills, daily collections, and billing records";
+            lblSubtitle.Click += lblSubtitle_Click;
+            // 
+            // lblTitle
+            // 
+            lblTitle.AutoSize = true;
+            lblTitle.Font = new Font("Segoe UI", 16F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblTitle.ForeColor = Color.FromArgb(17, 34, 64);
+            lblTitle.Location = new Point(20, 12);
+            lblTitle.Name = "lblTitle";
+            lblTitle.Size = new Size(238, 30);
+            lblTitle.TabIndex = 0;
+            lblTitle.Text = "BILLING DASHBOARD";
             // 
             // panelCard1
             // 
@@ -106,6 +107,17 @@ namespace Patient_Info_and_Billing_System.BillingStaff
             panelAccent1.Size = new Size(6, 120);
             panelAccent1.TabIndex = 0;
             // 
+            // lblUnpaidBills
+            // 
+            lblUnpaidBills.AutoSize = true;
+            lblUnpaidBills.Font = new Font("Segoe UI", 24F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblUnpaidBills.ForeColor = Color.FromArgb(220, 38, 38);
+            lblUnpaidBills.Location = new Point(20, 48);
+            lblUnpaidBills.Name = "lblUnpaidBills";
+            lblUnpaidBills.Size = new Size(38, 45);
+            lblUnpaidBills.TabIndex = 2;
+            lblUnpaidBills.Text = "0";
+            // 
             // lblCardTitle1
             // 
             lblCardTitle1.AutoSize = true;
@@ -116,17 +128,6 @@ namespace Patient_Info_and_Billing_System.BillingStaff
             lblCardTitle1.Size = new Size(101, 19);
             lblCardTitle1.TabIndex = 1;
             lblCardTitle1.Text = "UNPAID BILLS";
-            // 
-            // lblUnpaidBills
-            // 
-            lblUnpaidBills.AutoSize = true;
-            lblUnpaidBills.Font = new Font("Segoe UI", 24F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblUnpaidBills.ForeColor = Color.FromArgb(220, 38, 38);
-            lblUnpaidBills.Location = new Point(20, 48);
-            lblUnpaidBills.Name = "lblUnpaidBills";
-            lblUnpaidBills.Size = new Size(36, 45);
-            lblUnpaidBills.TabIndex = 2;
-            lblUnpaidBills.Text = "0";
             // 
             // panelCard2
             // 
@@ -148,17 +149,6 @@ namespace Patient_Info_and_Billing_System.BillingStaff
             panelAccent2.Size = new Size(6, 120);
             panelAccent2.TabIndex = 0;
             // 
-            // lblCardTitle2
-            // 
-            lblCardTitle2.AutoSize = true;
-            lblCardTitle2.Font = new Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblCardTitle2.ForeColor = Color.FromArgb(100, 116, 139);
-            lblCardTitle2.Location = new Point(22, 18);
-            lblCardTitle2.Name = "lblCardTitle2";
-            lblCardTitle2.Size = new Size(121, 19);
-            lblCardTitle2.TabIndex = 1;
-            lblCardTitle2.Text = "PARTIALLY PAID";
-            // 
             // lblPartialBills
             // 
             lblPartialBills.AutoSize = true;
@@ -166,9 +156,20 @@ namespace Patient_Info_and_Billing_System.BillingStaff
             lblPartialBills.ForeColor = Color.FromArgb(217, 119, 6);
             lblPartialBills.Location = new Point(20, 48);
             lblPartialBills.Name = "lblPartialBills";
-            lblPartialBills.Size = new Size(36, 45);
+            lblPartialBills.Size = new Size(38, 45);
             lblPartialBills.TabIndex = 2;
             lblPartialBills.Text = "0";
+            // 
+            // lblCardTitle2
+            // 
+            lblCardTitle2.AutoSize = true;
+            lblCardTitle2.Font = new Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblCardTitle2.ForeColor = Color.FromArgb(100, 116, 139);
+            lblCardTitle2.Location = new Point(22, 18);
+            lblCardTitle2.Name = "lblCardTitle2";
+            lblCardTitle2.Size = new Size(116, 19);
+            lblCardTitle2.TabIndex = 1;
+            lblCardTitle2.Text = "PARTIALLY PAID";
             // 
             // panelCard3
             // 
@@ -190,17 +191,6 @@ namespace Patient_Info_and_Billing_System.BillingStaff
             panelAccent3.Size = new Size(6, 120);
             panelAccent3.TabIndex = 0;
             // 
-            // lblCardTitle3
-            // 
-            lblCardTitle3.AutoSize = true;
-            lblCardTitle3.Font = new Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblCardTitle3.ForeColor = Color.FromArgb(100, 116, 139);
-            lblCardTitle3.Location = new Point(22, 18);
-            lblCardTitle3.Name = "lblCardTitle3";
-            lblCardTitle3.Size = new Size(129, 19);
-            lblCardTitle3.TabIndex = 1;
-            lblCardTitle3.Text = "COLLECTED TODAY";
-            // 
             // lblPaidToday
             // 
             lblPaidToday.AutoSize = true;
@@ -208,9 +198,20 @@ namespace Patient_Info_and_Billing_System.BillingStaff
             lblPaidToday.ForeColor = Color.FromArgb(16, 185, 129);
             lblPaidToday.Location = new Point(20, 50);
             lblPaidToday.Name = "lblPaidToday";
-            lblPaidToday.Size = new Size(98, 41);
+            lblPaidToday.Size = new Size(104, 41);
             lblPaidToday.TabIndex = 2;
             lblPaidToday.Text = "₱ 0.00";
+            // 
+            // lblCardTitle3
+            // 
+            lblCardTitle3.AutoSize = true;
+            lblCardTitle3.Font = new Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblCardTitle3.ForeColor = Color.FromArgb(100, 116, 139);
+            lblCardTitle3.Location = new Point(22, 18);
+            lblCardTitle3.Name = "lblCardTitle3";
+            lblCardTitle3.Size = new Size(134, 19);
+            lblCardTitle3.TabIndex = 1;
+            lblCardTitle3.Text = "COLLECTED TODAY";
             // 
             // panelCard4
             // 
@@ -232,17 +233,6 @@ namespace Patient_Info_and_Billing_System.BillingStaff
             panelAccent4.Size = new Size(6, 120);
             panelAccent4.TabIndex = 0;
             // 
-            // lblCardTitle4
-            // 
-            lblCardTitle4.AutoSize = true;
-            lblCardTitle4.Font = new Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblCardTitle4.ForeColor = Color.FromArgb(100, 116, 139);
-            lblCardTitle4.Location = new Point(22, 18);
-            lblCardTitle4.Name = "lblCardTitle4";
-            lblCardTitle4.Size = new Size(166, 19);
-            lblCardTitle4.TabIndex = 1;
-            lblCardTitle4.Text = "OUTSTANDING BALANCE";
-            // 
             // lblTotalBalance
             // 
             lblTotalBalance.AutoSize = true;
@@ -250,9 +240,20 @@ namespace Patient_Info_and_Billing_System.BillingStaff
             lblTotalBalance.ForeColor = Color.FromArgb(37, 99, 235);
             lblTotalBalance.Location = new Point(20, 50);
             lblTotalBalance.Name = "lblTotalBalance";
-            lblTotalBalance.Size = new Size(98, 41);
+            lblTotalBalance.Size = new Size(104, 41);
             lblTotalBalance.TabIndex = 2;
             lblTotalBalance.Text = "₱ 0.00";
+            // 
+            // lblCardTitle4
+            // 
+            lblCardTitle4.AutoSize = true;
+            lblCardTitle4.Font = new Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblCardTitle4.ForeColor = Color.FromArgb(100, 116, 139);
+            lblCardTitle4.Location = new Point(22, 18);
+            lblCardTitle4.Name = "lblCardTitle4";
+            lblCardTitle4.Size = new Size(176, 19);
+            lblCardTitle4.TabIndex = 1;
+            lblCardTitle4.Text = "OUTSTANDING BALANCE";
             // 
             // panelTableCard
             // 
@@ -267,70 +268,6 @@ namespace Patient_Info_and_Billing_System.BillingStaff
             panelTableCard.Name = "panelTableCard";
             panelTableCard.Size = new Size(1545, 596);
             panelTableCard.TabIndex = 5;
-            // 
-            // lblTableTitle
-            // 
-            lblTableTitle.AutoSize = true;
-            lblTableTitle.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblTableTitle.ForeColor = Color.FromArgb(37, 99, 235);
-            lblTableTitle.Location = new Point(20, 18);
-            lblTableTitle.Name = "lblTableTitle";
-            lblTableTitle.Size = new Size(134, 21);
-            lblTableTitle.TabIndex = 0;
-            lblTableTitle.Text = "Billing Overview";
-            // 
-            // txtSearch
-            // 
-            txtSearch.BackColor = Color.FromArgb(248, 250, 252);
-            txtSearch.BorderStyle = BorderStyle.FixedSingle;
-            txtSearch.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtSearch.Location = new Point(925, 15);
-            txtSearch.Name = "txtSearch";
-            txtSearch.PlaceholderText = "Search bill ID or patient...";
-            txtSearch.Size = new Size(240, 25);
-            txtSearch.TabIndex = 1;
-            // 
-            // cmbStatus
-            // 
-            cmbStatus.DropDownStyle = ComboBoxStyle.DropDownList;
-            cmbStatus.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            cmbStatus.FormattingEnabled = true;
-            cmbStatus.Items.AddRange(new object[] { "All", "Unpaid", "Partial", "Paid", "Cancelled" });
-            cmbStatus.Location = new Point(1175, 15);
-            cmbStatus.Name = "cmbStatus";
-            cmbStatus.Size = new Size(150, 25);
-            cmbStatus.TabIndex = 2;
-            cmbStatus.SelectedIndexChanged += cmbStatus_SelectedIndexChanged;
-            // 
-            // btnSearch
-            // 
-            btnSearch.BackColor = Color.FromArgb(16, 185, 129);
-            btnSearch.FlatAppearance.BorderSize = 0;
-            btnSearch.FlatStyle = FlatStyle.Flat;
-            btnSearch.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnSearch.ForeColor = Color.White;
-            btnSearch.Location = new Point(1335, 14);
-            btnSearch.Name = "btnSearch";
-            btnSearch.Size = new Size(90, 28);
-            btnSearch.TabIndex = 3;
-            btnSearch.Text = "Search";
-            btnSearch.UseVisualStyleBackColor = false;
-            btnSearch.Click += btnSearch_Click;
-            // 
-            // btnRefresh
-            // 
-            btnRefresh.BackColor = Color.FromArgb(37, 99, 235);
-            btnRefresh.FlatAppearance.BorderSize = 0;
-            btnRefresh.FlatStyle = FlatStyle.Flat;
-            btnRefresh.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnRefresh.ForeColor = Color.White;
-            btnRefresh.Location = new Point(1435, 14);
-            btnRefresh.Name = "btnRefresh";
-            btnRefresh.Size = new Size(90, 28);
-            btnRefresh.TabIndex = 4;
-            btnRefresh.Text = "Refresh";
-            btnRefresh.UseVisualStyleBackColor = false;
-            btnRefresh.Click += btnRefresh_Click;
             // 
             // dgvBillingOverview
             // 
@@ -365,6 +302,70 @@ namespace Patient_Info_and_Billing_System.BillingStaff
             dgvBillingOverview.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvBillingOverview.Size = new Size(1505, 522);
             dgvBillingOverview.TabIndex = 5;
+            // 
+            // btnRefresh
+            // 
+            btnRefresh.BackColor = Color.FromArgb(37, 99, 235);
+            btnRefresh.FlatAppearance.BorderSize = 0;
+            btnRefresh.FlatStyle = FlatStyle.Flat;
+            btnRefresh.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnRefresh.ForeColor = Color.White;
+            btnRefresh.Location = new Point(1435, 14);
+            btnRefresh.Name = "btnRefresh";
+            btnRefresh.Size = new Size(90, 28);
+            btnRefresh.TabIndex = 4;
+            btnRefresh.Text = "Refresh";
+            btnRefresh.UseVisualStyleBackColor = false;
+            btnRefresh.Click += btnRefresh_Click;
+            // 
+            // btnSearch
+            // 
+            btnSearch.BackColor = Color.FromArgb(16, 185, 129);
+            btnSearch.FlatAppearance.BorderSize = 0;
+            btnSearch.FlatStyle = FlatStyle.Flat;
+            btnSearch.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnSearch.ForeColor = Color.White;
+            btnSearch.Location = new Point(1335, 14);
+            btnSearch.Name = "btnSearch";
+            btnSearch.Size = new Size(90, 28);
+            btnSearch.TabIndex = 3;
+            btnSearch.Text = "Search";
+            btnSearch.UseVisualStyleBackColor = false;
+            btnSearch.Click += btnSearch_Click;
+            // 
+            // cmbStatus
+            // 
+            cmbStatus.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbStatus.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            cmbStatus.FormattingEnabled = true;
+            cmbStatus.Items.AddRange(new object[] { "All", "Unpaid", "Partial", "Paid", "Cancelled" });
+            cmbStatus.Location = new Point(1175, 15);
+            cmbStatus.Name = "cmbStatus";
+            cmbStatus.Size = new Size(150, 25);
+            cmbStatus.TabIndex = 2;
+            cmbStatus.SelectedIndexChanged += cmbStatus_SelectedIndexChanged;
+            // 
+            // txtSearch
+            // 
+            txtSearch.BackColor = Color.FromArgb(248, 250, 252);
+            txtSearch.BorderStyle = BorderStyle.FixedSingle;
+            txtSearch.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtSearch.Location = new Point(925, 15);
+            txtSearch.Name = "txtSearch";
+            txtSearch.PlaceholderText = "Search bill ID or patient...";
+            txtSearch.Size = new Size(240, 25);
+            txtSearch.TabIndex = 1;
+            // 
+            // lblTableTitle
+            // 
+            lblTableTitle.AutoSize = true;
+            lblTableTitle.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblTableTitle.ForeColor = Color.FromArgb(37, 99, 235);
+            lblTableTitle.Location = new Point(20, 18);
+            lblTableTitle.Name = "lblTableTitle";
+            lblTableTitle.Size = new Size(137, 21);
+            lblTableTitle.TabIndex = 0;
+            lblTableTitle.Text = "Billing Overview";
             // 
             // uc_BillingDashboard
             // 

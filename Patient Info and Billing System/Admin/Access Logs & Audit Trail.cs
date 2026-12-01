@@ -29,9 +29,10 @@ namespace Patient_Info_and_Billing_System.Admin
 
         void LoadPatientLogs()
         {
+            MySqlConnection conn = new MySqlConnection(connStr);
+
             try
             {
-                MySqlConnection conn = new MySqlConnection(connStr);
                 MySqlCommand cmd = new MySqlCommand();
                 DataSet ds = new DataSet();
                 MySqlDataAdapter da = new MySqlDataAdapter();
@@ -52,23 +53,31 @@ namespace Patient_Info_and_Billing_System.Admin
                     "ORDER BY l.timestamp DESC";
                 cmd.Connection = conn;
                 da.SelectCommand = cmd;
-                da.Fill(ds);
-                dataGridView1.DataSource = ds.Tables[0];
+                da.Fill(ds, "abc");
+                dataGridView1.DataSource = ds;
+                dataGridView1.DataMember = "abc";
 
                 conn.Close();
             }
-
             catch (Exception ex)
             {
                 MessageBox.Show("Error loading data: " + ex.Message);
+            }
+            finally
+            {
+                if (conn.State == ConnectionState.Open)
+                {
+                    conn.Close();
+                }
             }
         }
 
         void LoadStaffLogs()
         {
+            MySqlConnection conn = new MySqlConnection(connStr);
+
             try
             {
-                MySqlConnection conn = new MySqlConnection(connStr);
                 MySqlCommand cmd = new MySqlCommand();
                 DataSet ds = new DataSet();
                 MySqlDataAdapter da = new MySqlDataAdapter();
@@ -88,40 +97,28 @@ namespace Patient_Info_and_Billing_System.Admin
                     "ORDER BY l.timestamp DESC";
                 cmd.Connection = conn;
                 da.SelectCommand = cmd;
-                da.Fill(ds);
-                dataGridView1.DataSource = ds.Tables[0];
+                da.Fill(ds, "abc");
+                dataGridView1.DataSource = ds;
+                dataGridView1.DataMember = "abc";
                 conn.Close();
             }
-
             catch (Exception ex)
             {
                 MessageBox.Show("Error loading data: " + ex.Message);
             }
-        }
-
-        private void button5_Click(object sender, EventArgs e)
-        {
-            isPatientLogs = true;
-            LoadPatientLogs();
+            finally
+            {
+                if (conn.State == ConnectionState.Open)
+                {
+                    conn.Close();
+                }
+            }
         }
 
         private void button6_Click(object sender, EventArgs e)
         {
             isPatientLogs = false;
             LoadStaffLogs();
-        }
-
-        private void btnFilter_Click(object sender, EventArgs e)
-        {
-            if (isPatientLogs)
-            {
-                LoadPatientLogs();
-            }
-
-            if (!isPatientLogs)
-            {
-                LoadStaffLogs();
-            }
         }
 
         private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)

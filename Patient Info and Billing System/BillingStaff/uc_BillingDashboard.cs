@@ -144,5 +144,10 @@ namespace Patient_Info_and_Billing_System.BillingStaff
         {
             loaddata();
         }
+
+        private void lblSubtitle_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
