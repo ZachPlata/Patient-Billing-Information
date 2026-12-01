@@ -720,8 +720,8 @@ namespace Patient_Info_and_Billing_System.Doctor
         private TextBox currentmedTxtbox;
         private TextBox addressTxtbox;
         private Button button1;
-        private Label lblAssignedDoctor;
-        private ComboBox cboAssignedDoctor;
+        public Label lblAssignedDoctor;
+        public ComboBox cboAssignedDoctor;
         private Label lblScheduleVisit;
         private TextBox txtScheduleVisit;
         private Label lblAdmissionRecord;

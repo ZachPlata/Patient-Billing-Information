@@ -15,6 +15,22 @@ namespace Patient_Info_and_Billing_System.BillingStaff
         public BillingStaffForm()
         {
             InitializeComponent();
+            uc_BillingDashboard frm = new uc_BillingDashboard();
+            frm.Dock = DockStyle.Fill;
+            panelContent.Controls.Clear();
+            panelContent.Controls.Add(frm);
+            frm.Show();
+            SetActiveButton(btnDrDashboard);
+        }
+
+        private void btnDrDashboard_Click(object sender, EventArgs e)
+        {
+            uc_BillingDashboard frm = new uc_BillingDashboard();
+            frm.Dock = DockStyle.Fill;
+            panelContent.Controls.Clear();
+            panelContent.Controls.Add(frm);
+            frm.Show();
+            SetActiveButton(btnDrDashboard);
         }
         private void SetActiveButton(Button selectedButton)
         {
@@ -75,11 +91,6 @@ namespace Patient_Info_and_Billing_System.BillingStaff
             SignIn frm = new SignIn();
             frm.Show();
             this.Close();
-        }
-
-        private void btnDrDashboard_Click(object sender, EventArgs e)
-        {
-
         }
     }
 }

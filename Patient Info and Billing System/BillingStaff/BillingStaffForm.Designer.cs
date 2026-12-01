@@ -353,10 +353,11 @@ namespace Patient_Info_and_Billing_System.BillingStaff
             // panelContent
             // 
             panelContent.BackColor = Color.FromArgb(250, 249, 246);
-            panelContent.Location = new Point(266, 112);
+            panelContent.Dock = DockStyle.Fill;
+            panelContent.Location = new Point(260, 94);
             panelContent.Margin = new Padding(3, 2, 3, 2);
             panelContent.Name = "panelContent";
-            panelContent.Size = new Size(1378, 645);
+            panelContent.Size = new Size(1404, 681);
             panelContent.TabIndex = 5;
             // 
             // BillingStaffForm

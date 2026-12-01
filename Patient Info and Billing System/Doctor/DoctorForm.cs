@@ -58,6 +58,8 @@ namespace Patient_Info_and_Billing_System.Doctor
         private void button2_Click(object sender, EventArgs e)
         {
             uc_PatientRecords patientform = new uc_PatientRecords();
+            patientform.lblAssignedDoctor.Visible = false;
+            patientform.cboAssignedDoctor.Visible = false;
             patientform.Dock = DockStyle.Fill;
             panelContent.Controls.Clear();
             panelContent.Controls.Add(patientform);
