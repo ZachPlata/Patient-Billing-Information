@@ -39,6 +39,7 @@
             button6 = new Button();
             button5 = new Button();
             label1 = new Label();
+            button1 = new Button();
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             SuspendLayout();
@@ -47,6 +48,7 @@
             // 
             panel1.BackColor = Color.White;
             panel1.BorderStyle = BorderStyle.FixedSingle;
+            panel1.Controls.Add(button1);
             panel1.Controls.Add(btnFilter);
             panel1.Controls.Add(dtpTo);
             panel1.Controls.Add(dtpFrom);
@@ -68,7 +70,7 @@
             btnFilter.FlatStyle = FlatStyle.Flat;
             btnFilter.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
             btnFilter.ForeColor = Color.White;
-            btnFilter.Location = new Point(589, 26);
+            btnFilter.Location = new Point(720, 29);
             btnFilter.Name = "btnFilter";
             btnFilter.Size = new Size(90, 32);
             btnFilter.TabIndex = 6;
@@ -80,7 +82,7 @@
             // 
             dtpTo.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
             dtpTo.Format = DateTimePickerFormat.Short;
-            dtpTo.Location = new Point(435, 29);
+            dtpTo.Location = new Point(542, 29);
             dtpTo.Name = "dtpTo";
             dtpTo.Size = new Size(135, 29);
             dtpTo.TabIndex = 5;
@@ -89,7 +91,7 @@
             // 
             dtpFrom.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
             dtpFrom.Format = DateTimePickerFormat.Short;
-            dtpFrom.Location = new Point(288, 29);
+            dtpFrom.Location = new Point(395, 29);
             dtpFrom.Name = "dtpFrom";
             dtpFrom.Size = new Size(135, 29);
             dtpFrom.TabIndex = 4;
@@ -179,6 +181,16 @@
             label1.TabIndex = 6;
             label1.Text = "Access Logs & Audit Trail";
             // 
+            // button1
+            // 
+            button1.Location = new Point(282, 29);
+            button1.Name = "button1";
+            button1.Size = new Size(107, 29);
+            button1.TabIndex = 7;
+            button1.Text = "Search";
+            button1.UseVisualStyleBackColor = true;
+            button1.Click += button1_Click;
+            // 
             // Access_Logs___Audit_Trail
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -206,5 +218,6 @@
         private Button btnFilter;
         private DataGridView dataGridView1;
         private Label label1;
+        private Button button1;
     }
 }

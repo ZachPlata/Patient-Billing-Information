@@ -157,5 +157,10 @@ namespace Patient_Info_and_Billing_System.Admin
                 LoadStaffLogs();
             }
         }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            LoadPatientLogs();
+        }
     }
 }

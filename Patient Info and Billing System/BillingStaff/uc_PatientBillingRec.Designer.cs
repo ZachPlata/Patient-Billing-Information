@@ -87,7 +87,7 @@ namespace Patient_Info_and_Billing_System
             panelBadge.BackColor = Color.White;
             panelBadge.BorderStyle = BorderStyle.FixedSingle;
             panelBadge.Controls.Add(lblBadge);
-            panelBadge.Location = new Point(1385, 18);
+            panelBadge.Location = new Point(1241, 25);
             panelBadge.Name = "panelBadge";
             panelBadge.Size = new Size(160, 34);
             panelBadge.TabIndex = 2;
@@ -97,7 +97,7 @@ namespace Patient_Info_and_Billing_System
             lblBadge.AutoSize = true;
             lblBadge.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblBadge.ForeColor = Color.FromArgb(16, 185, 129);
-            lblBadge.Location = new Point(14, 7);
+            lblBadge.Location = new Point(19, 8);
             lblBadge.Name = "lblBadge";
             lblBadge.Size = new Size(114, 17);
             lblBadge.TabIndex = 0;
@@ -333,7 +333,7 @@ namespace Patient_Info_and_Billing_System
             btnClearSearch.FlatStyle = FlatStyle.Flat;
             btnClearSearch.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnClearSearch.ForeColor = Color.FromArgb(71, 85, 105);
-            btnClearSearch.Location = new Point(1095, 14);
+            btnClearSearch.Location = new Point(973, 15);
             btnClearSearch.Name = "btnClearSearch";
             btnClearSearch.Size = new Size(34, 30);
             btnClearSearch.TabIndex = 6;
@@ -348,7 +348,7 @@ namespace Patient_Info_and_Billing_System
             btnReload.FlatStyle = FlatStyle.Flat;
             btnReload.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnReload.ForeColor = Color.FromArgb(15, 23, 42);
-            btnReload.Location = new Point(1014, 14);
+            btnReload.Location = new Point(892, 15);
             btnReload.Name = "btnReload";
             btnReload.Size = new Size(75, 30);
             btnReload.TabIndex = 5;
@@ -363,7 +363,7 @@ namespace Patient_Info_and_Billing_System
             btnSearch.FlatStyle = FlatStyle.Flat;
             btnSearch.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnSearch.ForeColor = Color.White;
-            btnSearch.Location = new Point(923, 14);
+            btnSearch.Location = new Point(801, 15);
             btnSearch.Name = "btnSearch";
             btnSearch.Size = new Size(85, 30);
             btnSearch.TabIndex = 4;
@@ -377,7 +377,7 @@ namespace Patient_Info_and_Billing_System
             txtSearch.BorderStyle = BorderStyle.FixedSingle;
             txtSearch.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
             txtSearch.ForeColor = Color.FromArgb(15, 23, 42);
-            txtSearch.Location = new Point(685, 16);
+            txtSearch.Location = new Point(563, 17);
             txtSearch.Name = "txtSearch";
             txtSearch.PlaceholderText = "Search patient ID or name...";
             txtSearch.Size = new Size(230, 25);
@@ -439,7 +439,7 @@ namespace Patient_Info_and_Billing_System
             PatBillRec_DGV.RowHeadersVisible = false;
             PatBillRec_DGV.RowTemplate.Height = 32;
             PatBillRec_DGV.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            PatBillRec_DGV.Size = new Size(1111, 667);
+            PatBillRec_DGV.Size = new Size(990, 667);
             PatBillRec_DGV.TabIndex = 0;
             PatBillRec_DGV.CellClick += PatBillRec_DGV_CellClick;
             // 
