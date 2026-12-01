@@ -176,7 +176,7 @@ FROM (
 ORDER BY seq.n;
 
 -- ----------------------------------------------------------------------------
--- 2. RoomsBeds (1,000 rows)
+-- 2. RoomsBeds (50 rows)
 -- ----------------------------------------------------------------------------
 INSERT INTO `RoomsBeds` (
   `bed_id`, `room_number`, `bed_number`, `room_type`, `daily_rate`, `is_occupied`
@@ -194,10 +194,9 @@ SELECT
   END,
   CASE WHEN seq.n % 3 = 0 THEN 1 ELSE 0 END
 FROM (
-  SELECT a.d + b.d * 10 + c.d * 100 + 1 AS n
+  SELECT a.d + b.d * 10 + 1 AS n
   FROM (SELECT 0 AS d UNION ALL SELECT 1 UNION ALL SELECT 2 UNION ALL SELECT 3 UNION ALL SELECT 4 UNION ALL SELECT 5 UNION ALL SELECT 6 UNION ALL SELECT 7 UNION ALL SELECT 8 UNION ALL SELECT 9) a
-  CROSS JOIN (SELECT 0 AS d UNION ALL SELECT 1 UNION ALL SELECT 2 UNION ALL SELECT 3 UNION ALL SELECT 4 UNION ALL SELECT 5 UNION ALL SELECT 6 UNION ALL SELECT 7 UNION ALL SELECT 8 UNION ALL SELECT 9) b
-  CROSS JOIN (SELECT 0 AS d UNION ALL SELECT 1 UNION ALL SELECT 2 UNION ALL SELECT 3 UNION ALL SELECT 4 UNION ALL SELECT 5 UNION ALL SELECT 6 UNION ALL SELECT 7 UNION ALL SELECT 8 UNION ALL SELECT 9) c
+  CROSS JOIN (SELECT 0 AS d UNION ALL SELECT 1 UNION ALL SELECT 2 UNION ALL SELECT 3 UNION ALL SELECT 4) b
 ) seq
 ORDER BY seq.n;
 
@@ -339,7 +338,7 @@ FROM (
 ORDER BY seq.n;
 
 -- ----------------------------------------------------------------------------
--- 8. rooms (1,000 rows; first 100 linked 1-to-1 to Doctors due to uq_rooms_doctor)
+-- 8. rooms (50 rows; linked 1-to-1 to Doctors 101..150 due to uq_rooms_doctor)
 -- ----------------------------------------------------------------------------
 INSERT INTO `rooms` (
   `room_id`, `room_name`, `room_type`, `doctor_id`, `status`
@@ -348,13 +347,12 @@ SELECT
   seq.n,
   CONCAT('Room ', 100 + seq.n),
   ELT(((seq.n - 1) % 3) + 1, 'Consultation', 'Triage', 'Procedure'),
-  CASE WHEN seq.n <= 100 THEN 100 + seq.n ELSE NULL END,
+  100 + seq.n,
   CASE WHEN seq.n % 15 = 0 THEN 'Maintenance' ELSE 'Available' END
 FROM (
-  SELECT a.d + b.d * 10 + c.d * 100 + 1 AS n
+  SELECT a.d + b.d * 10 + 1 AS n
   FROM (SELECT 0 AS d UNION ALL SELECT 1 UNION ALL SELECT 2 UNION ALL SELECT 3 UNION ALL SELECT 4 UNION ALL SELECT 5 UNION ALL SELECT 6 UNION ALL SELECT 7 UNION ALL SELECT 8 UNION ALL SELECT 9) a
-  CROSS JOIN (SELECT 0 AS d UNION ALL SELECT 1 UNION ALL SELECT 2 UNION ALL SELECT 3 UNION ALL SELECT 4 UNION ALL SELECT 5 UNION ALL SELECT 6 UNION ALL SELECT 7 UNION ALL SELECT 8 UNION ALL SELECT 9) b
-  CROSS JOIN (SELECT 0 AS d UNION ALL SELECT 1 UNION ALL SELECT 2 UNION ALL SELECT 3 UNION ALL SELECT 4 UNION ALL SELECT 5 UNION ALL SELECT 6 UNION ALL SELECT 7 UNION ALL SELECT 8 UNION ALL SELECT 9) c
+  CROSS JOIN (SELECT 0 AS d UNION ALL SELECT 1 UNION ALL SELECT 2 UNION ALL SELECT 3 UNION ALL SELECT 4) b
 ) seq
 ORDER BY seq.n;
 
@@ -370,7 +368,7 @@ INSERT INTO `Appointments` (
 SELECT
   CONCAT('PAT-', LPAD(seq.n, 4, '0')),
   101 + ((seq.n - 1) % 100),
-  seq.n,
+  ((seq.n - 1) % 50) + 1,
   CASE WHEN seq.n <= 300 THEN CURDATE() ELSE DATE_ADD(CURDATE(), INTERVAL ((seq.n * 7) % 31) - 15 DAY) END,
   ELT(((seq.n - 1) % 6) + 1, '08:30 AM', '09:30 AM', '10:30 AM', '01:30 PM', '02:30 PM', '03:30 PM'),
   ELT(((seq.n - 1) % 5) + 1, 'Annual Checkup', 'Follow-up Consultation', 'Fever & Cough', 'Blood Pressure Monitoring', 'Lab Result Review'),
@@ -394,7 +392,7 @@ INSERT INTO `Admissions` (
 SELECT
   seq.n,
   CONCAT('PAT-', LPAD(seq.n, 4, '0')),
-  CONCAT('BED-', LPAD(seq.n, 4, '0')),
+  CONCAT('BED-', LPAD(((seq.n - 1) % 50) + 1, 4, '0')),
   201 + ((seq.n - 1) % 100),
   DATE_SUB(NOW(), INTERVAL ((seq.n % 30) + 2) DAY),
   CASE WHEN ((seq.n - 1) % 3) + 1 = 1 THEN NULL ELSE DATE_SUB(NOW(), INTERVAL (seq.n % 2) DAY) END,
@@ -659,7 +657,7 @@ FROM (
 ORDER BY seq.n;
 
 ALTER TABLE `Users` AUTO_INCREMENT = 401;
-ALTER TABLE `rooms` AUTO_INCREMENT = 1001;
+ALTER TABLE `rooms` AUTO_INCREMENT = 51;
 ALTER TABLE `Admissions` AUTO_INCREMENT = 1001;
 
 SET FOREIGN_KEY_CHECKS = 1;

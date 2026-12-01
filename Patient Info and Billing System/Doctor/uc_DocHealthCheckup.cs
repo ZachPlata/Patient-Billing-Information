@@ -47,6 +47,7 @@ namespace Patient_Info_and_Billing_System.Doctor
                 return;
             }
 
+            setupGridColumns();
             loadCatalogs();
             clearFields();
             loaddata();
@@ -64,6 +65,31 @@ namespace Patient_Info_and_Billing_System.Doctor
                         break;
                     }
                 }
+            }
+        }
+
+        void setupGridColumns()
+        {
+            dataGridView2.AllowUserToAddRows = false;
+            if (dataGridView2.Columns.Count == 0)
+            {
+                dataGridView2.Columns.Add("Medicine", "Medicine");
+                dataGridView2.Columns.Add("Dosage", "Dosage Unit");
+                dataGridView2.Columns.Add("Frequency", "Frequency");
+                dataGridView2.Columns.Add("Duration", "Duration");
+                dataGridView2.Columns.Add("Instruction", "Instruction");
+                dataGridView2.Columns.Add("MedicineCode", "Medicine Code");
+                dataGridView2.Columns["MedicineCode"].Visible = false;
+            }
+
+            dataGridView3.AllowUserToAddRows = false;
+            if (dataGridView3.Columns.Count == 0)
+            {
+                dataGridView3.Columns.Add("TestName", "Diagnostic Test");
+                dataGridView3.Columns.Add("Urgency", "Urgency");
+                dataGridView3.Columns.Add("Indication", "Clinical Indication");
+                dataGridView3.Columns.Add("TestCode", "Test Code");
+                dataGridView3.Columns["TestCode"].Visible = false;
             }
         }
 
@@ -491,6 +517,11 @@ namespace Patient_Info_and_Billing_System.Doctor
 
                 for (int i = 0; i < dataGridView2.Rows.Count; i++)
                 {
+                    if (dataGridView2.Rows[i].IsNewRow)
+                    {
+                        continue;
+                    }
+
                     MySqlCommand rxCmd = new MySqlCommand();
                     rxCmd.CommandText = "INSERT INTO PrescriptionItems (checkup_id, patient_id, medicine_code, medicine_name, dosage, frequency, duration, instructions) " +
                                         "VALUES (@cid, @pid, @code, @medicine, @dosage, @frequency, @duration, @instruction)";
@@ -499,7 +530,12 @@ namespace Patient_Info_and_Billing_System.Doctor
                     rxCmd.Parameters.AddWithValue("@cid", checkupId);
                     rxCmd.Parameters.AddWithValue("@pid", selectedPatientId);
 
-                    string medicineCode = dataGridView2.Rows[i].Cells[5].Value.ToString();
+                    string medicineCode = "";
+                    if (dataGridView2.Rows[i].Cells[5].Value != null)
+                    {
+                        medicineCode = dataGridView2.Rows[i].Cells[5].Value.ToString();
+                    }
+
                     if (string.IsNullOrEmpty(medicineCode))
                     {
                         rxCmd.Parameters.AddWithValue("@code", DBNull.Value);
@@ -509,16 +545,27 @@ namespace Patient_Info_and_Billing_System.Doctor
                         rxCmd.Parameters.AddWithValue("@code", medicineCode);
                     }
 
-                    rxCmd.Parameters.AddWithValue("@medicine", dataGridView2.Rows[i].Cells[0].Value.ToString());
-                    rxCmd.Parameters.AddWithValue("@dosage", dataGridView2.Rows[i].Cells[1].Value.ToString());
-                    rxCmd.Parameters.AddWithValue("@frequency", dataGridView2.Rows[i].Cells[2].Value.ToString());
-                    rxCmd.Parameters.AddWithValue("@duration", dataGridView2.Rows[i].Cells[3].Value.ToString());
-                    rxCmd.Parameters.AddWithValue("@instruction", dataGridView2.Rows[i].Cells[4].Value.ToString());
+                    string medName = dataGridView2.Rows[i].Cells[0].Value != null ? dataGridView2.Rows[i].Cells[0].Value.ToString() : "";
+                    string dosage = dataGridView2.Rows[i].Cells[1].Value != null ? dataGridView2.Rows[i].Cells[1].Value.ToString() : "";
+                    string frequency = dataGridView2.Rows[i].Cells[2].Value != null ? dataGridView2.Rows[i].Cells[2].Value.ToString() : "";
+                    string duration = dataGridView2.Rows[i].Cells[3].Value != null ? dataGridView2.Rows[i].Cells[3].Value.ToString() : "";
+                    string instruction = dataGridView2.Rows[i].Cells[4].Value != null ? dataGridView2.Rows[i].Cells[4].Value.ToString() : "";
+
+                    rxCmd.Parameters.AddWithValue("@medicine", medName);
+                    rxCmd.Parameters.AddWithValue("@dosage", dosage);
+                    rxCmd.Parameters.AddWithValue("@frequency", frequency);
+                    rxCmd.Parameters.AddWithValue("@duration", duration);
+                    rxCmd.Parameters.AddWithValue("@instruction", instruction);
                     rxCmd.ExecuteNonQuery();
                 }
 
                 for (int i = 0; i < dataGridView3.Rows.Count; i++)
                 {
+                    if (dataGridView3.Rows[i].IsNewRow)
+                    {
+                        continue;
+                    }
+
                     MySqlCommand labCmd = new MySqlCommand();
                     labCmd.CommandText = "INSERT INTO LabRequestItems (checkup_id, patient_id, test_code, urgency, clinical_indication) " +
                                          "VALUES (@cid, @pid, @code, @urgency, @indication)";
@@ -526,9 +573,14 @@ namespace Patient_Info_and_Billing_System.Doctor
                     labCmd.Transaction = trans;
                     labCmd.Parameters.AddWithValue("@cid", checkupId);
                     labCmd.Parameters.AddWithValue("@pid", selectedPatientId);
-                    labCmd.Parameters.AddWithValue("@code", dataGridView3.Rows[i].Cells[3].Value.ToString());
-                    labCmd.Parameters.AddWithValue("@urgency", dataGridView3.Rows[i].Cells[1].Value.ToString());
-                    labCmd.Parameters.AddWithValue("@indication", dataGridView3.Rows[i].Cells[2].Value.ToString());
+
+                    string testCode = dataGridView3.Rows[i].Cells[3].Value != null ? dataGridView3.Rows[i].Cells[3].Value.ToString() : "";
+                    string urgency = dataGridView3.Rows[i].Cells[1].Value != null ? dataGridView3.Rows[i].Cells[1].Value.ToString() : "";
+                    string indication = dataGridView3.Rows[i].Cells[2].Value != null ? dataGridView3.Rows[i].Cells[2].Value.ToString() : "";
+
+                    labCmd.Parameters.AddWithValue("@code", testCode);
+                    labCmd.Parameters.AddWithValue("@urgency", urgency);
+                    labCmd.Parameters.AddWithValue("@indication", indication);
                     labCmd.ExecuteNonQuery();
                 }
 
@@ -557,7 +609,10 @@ namespace Patient_Info_and_Billing_System.Doctor
                 loaddata();
 
                 // notify ung doctorform para ma refresh ungyng dashboard queue
-                OnCheckupSaved.Invoke();
+                if (OnCheckupSaved != null)
+                {
+                    OnCheckupSaved.Invoke();
+                }
             }
             catch (Exception ex)
             {
@@ -572,6 +627,13 @@ namespace Patient_Info_and_Billing_System.Doctor
                     }
                 }
                 MessageBox.Show("Error saving record: " + ex.Message, "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                if (conn.State == ConnectionState.Open)
+                {
+                    conn.Close();
+                }
             }
 
         }
@@ -839,6 +901,16 @@ namespace Patient_Info_and_Billing_System.Doctor
         }
 
         private void dgvQueue_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
+        }
+
+        private void comboBox2_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
+        
+        private void dataGridView2_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
 
         }

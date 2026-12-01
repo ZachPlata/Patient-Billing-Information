@@ -455,6 +455,7 @@ namespace Patient_Info_and_Billing_System.Doctor
             // 
             // dataGridView2
             // 
+            dataGridView2.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dataGridView2.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dataGridView2.Location = new Point(9, 80);
             dataGridView2.Margin = new Padding(3, 2, 3, 2);
@@ -462,6 +463,7 @@ namespace Patient_Info_and_Billing_System.Doctor
             dataGridView2.RowHeadersWidth = 51;
             dataGridView2.Size = new Size(1026, 129);
             dataGridView2.TabIndex = 0;
+            dataGridView2.CellContentClick += dataGridView2_CellContentClick;
             // 
             // textBox1
             // 
@@ -485,11 +487,13 @@ namespace Patient_Info_and_Billing_System.Doctor
             // comboBox2
             // 
             comboBox2.FormattingEnabled = true;
+            comboBox2.Items.AddRange(new object[] { "Once a day", "Twice a day", "Three times a day", "Four times a day", "As needed", "Every 4, 6, 8, or 12 hours" });
             comboBox2.Location = new Point(324, 39);
             comboBox2.Margin = new Padding(3, 2, 3, 2);
             comboBox2.Name = "comboBox2";
             comboBox2.Size = new Size(155, 27);
             comboBox2.TabIndex = 3;
+            comboBox2.SelectedIndexChanged += comboBox2_SelectedIndexChanged;
             // 
             // textBox6
             // 
@@ -686,6 +690,7 @@ namespace Patient_Info_and_Billing_System.Doctor
             // comboBox3
             // 
             comboBox3.FormattingEnabled = true;
+            comboBox3.Items.AddRange(new object[] { "STAT", "ASAP", "Routine", "Timed" });
             comboBox3.Location = new Point(303, 33);
             comboBox3.Margin = new Padding(3, 2, 3, 2);
             comboBox3.Name = "comboBox3";
@@ -704,6 +709,7 @@ namespace Patient_Info_and_Billing_System.Doctor
             // 
             // dataGridView3
             // 
+            dataGridView3.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dataGridView3.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dataGridView3.Location = new Point(6, 76);
             dataGridView3.Margin = new Padding(3, 2, 3, 2);
