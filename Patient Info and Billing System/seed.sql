@@ -201,7 +201,7 @@ FROM (
 ORDER BY seq.n;
 
 -- ----------------------------------------------------------------------------
--- 3. MedicineCatalog (1,000 rows)
+-- 3. MedicineCatalog (50 rows)
 -- ----------------------------------------------------------------------------
 INSERT INTO `MedicineCatalog` (
   `medicine_code`, `name`, `dosage_unit`, `category`, `unit_price`, `stock_quantity`, `is_active`
@@ -223,15 +223,14 @@ SELECT
   20 + ((seq.n * 13) % 500),
   CASE WHEN seq.n % 20 = 0 THEN 0 ELSE 1 END
 FROM (
-  SELECT a.d + b.d * 10 + c.d * 100 + 1 AS n
+  SELECT a.d + b.d * 10 + 1 AS n
   FROM (SELECT 0 AS d UNION ALL SELECT 1 UNION ALL SELECT 2 UNION ALL SELECT 3 UNION ALL SELECT 4 UNION ALL SELECT 5 UNION ALL SELECT 6 UNION ALL SELECT 7 UNION ALL SELECT 8 UNION ALL SELECT 9) a
-  CROSS JOIN (SELECT 0 AS d UNION ALL SELECT 1 UNION ALL SELECT 2 UNION ALL SELECT 3 UNION ALL SELECT 4 UNION ALL SELECT 5 UNION ALL SELECT 6 UNION ALL SELECT 7 UNION ALL SELECT 8 UNION ALL SELECT 9) b
-  CROSS JOIN (SELECT 0 AS d UNION ALL SELECT 1 UNION ALL SELECT 2 UNION ALL SELECT 3 UNION ALL SELECT 4 UNION ALL SELECT 5 UNION ALL SELECT 6 UNION ALL SELECT 7 UNION ALL SELECT 8 UNION ALL SELECT 9) c
+  CROSS JOIN (SELECT 0 AS d UNION ALL SELECT 1 UNION ALL SELECT 2 UNION ALL SELECT 3 UNION ALL SELECT 4) b
 ) seq
 ORDER BY seq.n;
 
 -- ----------------------------------------------------------------------------
--- 4. LabTestCatalog (1,000 rows)
+-- 4. LabTestCatalog (30 rows)
 -- ----------------------------------------------------------------------------
 INSERT INTO `LabTestCatalog` (
   `test_code`, `test_name`, `category`, `price`, `turnaround_time`, `is_active`
@@ -248,41 +247,38 @@ SELECT
   ELT(((seq.n - 1) % 5) + 1, 'Hematology', 'Clinical Microscopy', 'Chemistry', 'Imaging', 'Cardiology'),
   ROUND(250.00 + ((seq.n * 37) % 3500), 2),
   ELT(((seq.n - 1) % 4) + 1, '2 Hours', '4 Hours', '24 Hours', '48 Hours'),
-  CASE WHEN seq.n % 25 = 0 THEN 0 ELSE 1 END
+  CASE WHEN seq.n % 15 = 0 THEN 0 ELSE 1 END
 FROM (
-  SELECT a.d + b.d * 10 + c.d * 100 + 1 AS n
+  SELECT a.d + b.d * 10 + 1 AS n
   FROM (SELECT 0 AS d UNION ALL SELECT 1 UNION ALL SELECT 2 UNION ALL SELECT 3 UNION ALL SELECT 4 UNION ALL SELECT 5 UNION ALL SELECT 6 UNION ALL SELECT 7 UNION ALL SELECT 8 UNION ALL SELECT 9) a
-  CROSS JOIN (SELECT 0 AS d UNION ALL SELECT 1 UNION ALL SELECT 2 UNION ALL SELECT 3 UNION ALL SELECT 4 UNION ALL SELECT 5 UNION ALL SELECT 6 UNION ALL SELECT 7 UNION ALL SELECT 8 UNION ALL SELECT 9) b
-  CROSS JOIN (SELECT 0 AS d UNION ALL SELECT 1 UNION ALL SELECT 2 UNION ALL SELECT 3 UNION ALL SELECT 4 UNION ALL SELECT 5 UNION ALL SELECT 6 UNION ALL SELECT 7 UNION ALL SELECT 8 UNION ALL SELECT 9) c
+  CROSS JOIN (SELECT 0 AS d UNION ALL SELECT 1 UNION ALL SELECT 2) b
 ) seq
 ORDER BY seq.n;
 
 -- ----------------------------------------------------------------------------
--- 5. DoctorSpecialties (1,000 rows)
+-- 5. DoctorSpecialties (15 rows)
 -- ----------------------------------------------------------------------------
 INSERT INTO `DoctorSpecialties` (
   `specialty_name`, `description`, `is_active`
-)
-SELECT
-  CONCAT(
-    ELT(((seq.n - 1) % 10) + 1,
-      'General Medicine', 'Cardiology', 'Pediatrics', 'Orthopedics', 'Dermatology',
-      'Neurology', 'Internal Medicine', 'OB-GYN', 'ENT', 'Pulmonology'
-    ),
-    ' - Division ', LPAD(seq.n, 4, '0')
-  ),
-  CONCAT('Clinical division #', seq.n, ' for specialized consultation and patient care.'),
-  CASE WHEN seq.n % 20 = 0 THEN 0 ELSE 1 END
-FROM (
-  SELECT a.d + b.d * 10 + c.d * 100 + 1 AS n
-  FROM (SELECT 0 AS d UNION ALL SELECT 1 UNION ALL SELECT 2 UNION ALL SELECT 3 UNION ALL SELECT 4 UNION ALL SELECT 5 UNION ALL SELECT 6 UNION ALL SELECT 7 UNION ALL SELECT 8 UNION ALL SELECT 9) a
-  CROSS JOIN (SELECT 0 AS d UNION ALL SELECT 1 UNION ALL SELECT 2 UNION ALL SELECT 3 UNION ALL SELECT 4 UNION ALL SELECT 5 UNION ALL SELECT 6 UNION ALL SELECT 7 UNION ALL SELECT 8 UNION ALL SELECT 9) b
-  CROSS JOIN (SELECT 0 AS d UNION ALL SELECT 1 UNION ALL SELECT 2 UNION ALL SELECT 3 UNION ALL SELECT 4 UNION ALL SELECT 5 UNION ALL SELECT 6 UNION ALL SELECT 7 UNION ALL SELECT 8 UNION ALL SELECT 9) c
-) seq
-ORDER BY seq.n;
+) VALUES
+  ('General Medicine', 'Primary care, routine checkups, and general adult medicine.', 1),
+  ('Cardiology', 'Diagnosis and treatment of heart and blood vessel conditions.', 1),
+  ('Pediatrics', 'Medical care for infants, children, and adolescents.', 1),
+  ('Orthopedics', 'Treatment of bones, joints, ligaments, tendons, and muscles.', 1),
+  ('Dermatology', 'Diagnosis and management of skin, hair, and nail disorders.', 1),
+  ('Neurology', 'Care for disorders of the brain, spinal cord, and nervous system.', 1),
+  ('Internal Medicine', 'Prevention, diagnosis, and treatment of internal organ diseases.', 1),
+  ('OB-GYN', 'Obstetrics, maternity care, and women''s reproductive health.', 1),
+  ('ENT', 'Ear, nose, throat, and head and neck specialist care.', 1),
+  ('Pulmonology', 'Diagnosis and treatment of respiratory and lung diseases.', 1),
+  ('Ophthalmology', 'Comprehensive eye care, vision exams, and ocular surgery.', 1),
+  ('Psychiatry', 'Mental health assessment, therapy, and medication management.', 1),
+  ('Urology', 'Care for urinary tract and male reproductive system conditions.', 1),
+  ('Nephrology', 'Management of kidney health, hypertension, and renal care.', 1),
+  ('Endocrinology', 'Treatment of diabetes, thyroid, and hormonal disorders.', 1);
 
 -- ----------------------------------------------------------------------------
--- 6. DoctorFeeSchedules (100 rows - 1 per Doctor due to uq_doctor_fee)
+-- 6. DoctorFeeSchedules (50 rows - Doctors 101..150, leaving 151..200 available to add)
 -- ----------------------------------------------------------------------------
 INSERT INTO `DoctorFeeSchedules` (
   `doctor_id`, `standard_fee`, `follow_up_fee`, `schedule_days`
@@ -295,7 +291,7 @@ SELECT
 FROM (
   SELECT a.d + b.d * 10 + 1 AS n
   FROM (SELECT 0 AS d UNION ALL SELECT 1 UNION ALL SELECT 2 UNION ALL SELECT 3 UNION ALL SELECT 4 UNION ALL SELECT 5 UNION ALL SELECT 6 UNION ALL SELECT 7 UNION ALL SELECT 8 UNION ALL SELECT 9) a
-  CROSS JOIN (SELECT 0 AS d UNION ALL SELECT 1 UNION ALL SELECT 2 UNION ALL SELECT 3 UNION ALL SELECT 4 UNION ALL SELECT 5 UNION ALL SELECT 6 UNION ALL SELECT 7 UNION ALL SELECT 8 UNION ALL SELECT 9) b
+  CROSS JOIN (SELECT 0 AS d UNION ALL SELECT 1 UNION ALL SELECT 2 UNION ALL SELECT 3 UNION ALL SELECT 4) b
 ) seq
 ORDER BY seq.n;
 
@@ -493,7 +489,7 @@ INSERT INTO `PrescriptionItems` (
 SELECT
   CONCAT('CHK-', LPAD(seq.n, 4, '0')),
   CONCAT('PAT-', LPAD(seq.n, 4, '0')),
-  CONCAT('MED-', LPAD(seq.n, 4, '0')),
+  CONCAT('MED-', LPAD(((seq.n - 1) % 50) + 1, 4, '0')),
   CONCAT(
     ELT(((seq.n - 1) % 10) + 1,
       'Paracetamol', 'Amoxicillin', 'Ibuprofen', 'Cetirizine', 'Metformin',
@@ -524,7 +520,7 @@ INSERT INTO `LabRequestItems` (
 SELECT
   CONCAT('CHK-', LPAD(seq.n, 4, '0')),
   CONCAT('PAT-', LPAD(seq.n, 4, '0')),
-  CONCAT('LAB-', LPAD(seq.n, 4, '0')),
+  CONCAT('LAB-', LPAD(((seq.n - 1) % 30) + 1, 4, '0')),
   CASE WHEN seq.n % 5 = 0 THEN 'STAT' ELSE 'Routine' END,
   'Baseline diagnostic evaluation',
   ELT(((seq.n - 1) % 4) + 1, 'Pending', 'Processing', 'Completed', 'Cancelled'),
