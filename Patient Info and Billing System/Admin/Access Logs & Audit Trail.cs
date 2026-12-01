@@ -42,10 +42,14 @@ namespace Patient_Info_and_Billing_System.Admin
 
                 conn.Open();
 
-                cmd.CommandText = "SELECT timestamp, staff_id, patient_id, action_taken FROM PatientAccessLogs " +
-                    "WHERE timestamp BETWEEN '" + from + "' AND '" + to + "' " +
-                    "AND (staff_id LIKE '%" + keyword + "%' OR patient_id LIKE '%" + keyword + "%') " +
-                    "ORDER BY timestamp DESC";
+                cmd.CommandText = "SELECT l.timestamp AS 'Timestamp', l.staff_id AS 'Staff ID', u.full_name AS 'Staff Member', " +
+                    "l.patient_id AS 'Patient ID', p.full_name AS 'Patient Name', l.action_taken AS 'Action Taken' " +
+                    "FROM PatientAccessLogs l " +
+                    "LEFT JOIN Users u ON l.staff_id = u.user_id " +
+                    "LEFT JOIN Patients p ON l.patient_id = p.patient_id " +
+                    "WHERE l.timestamp BETWEEN '" + from + "' AND '" + to + "' " +
+                    "AND (l.staff_id LIKE '%" + keyword + "%' OR l.patient_id LIKE '%" + keyword + "%' OR u.full_name LIKE '%" + keyword + "%' OR p.full_name LIKE '%" + keyword + "%') " +
+                    "ORDER BY l.timestamp DESC";
                 cmd.Connection = conn;
                 da.SelectCommand = cmd;
                 da.Fill(ds);
@@ -75,10 +79,13 @@ namespace Patient_Info_and_Billing_System.Admin
 
                 conn.Open();
 
-                cmd.CommandText = "SELECT timestamp, staff_id, event_type, terminal_ip FROM StaffLoginLogs " +
-                    "WHERE timestamp BETWEEN '" + from + "' AND '" + to + "' " +
-                    "AND staff_id LIKE '%" + keyword + "%' " +
-                    "ORDER BY timestamp DESC";
+                cmd.CommandText = "SELECT l.timestamp AS 'Timestamp', l.staff_id AS 'Staff ID', u.full_name AS 'Staff Member', " +
+                    "l.event_type AS 'Event Type', l.terminal_ip AS 'Terminal IP' " +
+                    "FROM StaffLoginLogs l " +
+                    "LEFT JOIN Users u ON l.staff_id = u.user_id " +
+                    "WHERE l.timestamp BETWEEN '" + from + "' AND '" + to + "' " +
+                    "AND (l.staff_id LIKE '%" + keyword + "%' OR u.full_name LIKE '%" + keyword + "%') " +
+                    "ORDER BY l.timestamp DESC";
                 cmd.Connection = conn;
                 da.SelectCommand = cmd;
                 da.Fill(ds);

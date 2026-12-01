@@ -277,7 +277,7 @@ namespace Patient_Info_and_Billing_System
             util_BtnAdd.Name = "util_BtnAdd";
             util_BtnAdd.Size = new Size(300, 52);
             util_BtnAdd.TabIndex = 29;
-            util_BtnAdd.Text = "Register Patient";
+            util_BtnAdd.Text = "Log Item";
             util_BtnAdd.UseVisualStyleBackColor = false;
             util_BtnAdd.Click += util_BtnAdd_Click;
             // 

@@ -786,6 +786,7 @@ namespace Patient_Info_and_Billing_System.Doctor
             dgvQueue.Size = new Size(487, 686);
             dgvQueue.TabIndex = 0;
             dgvQueue.CellClick += dgvQueue_CellClick;
+            dgvQueue.CellContentClick += dgvQueue_CellContentClick;
             // 
             // lblTitle
             // 
@@ -810,7 +811,7 @@ namespace Patient_Info_and_Billing_System.Doctor
             // 
             errorProvider1.ContainerControl = this;
             // 
-            // DocHealthCheckUp
+            // uc_DocHealthCheckUp
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
@@ -825,7 +826,7 @@ namespace Patient_Info_and_Billing_System.Doctor
             Controls.Add(button4);
             Controls.Add(groupBox1);
             Margin = new Padding(3, 2, 3, 2);
-            Name = "DocHealthCheckUp";
+            Name = "uc_DocHealthCheckUp";
             Size = new Size(1585, 860);
             Load += DocHealthCheckUp_Load;
             groupBox1.ResumeLayout(false);

@@ -76,5 +76,10 @@ namespace Patient_Info_and_Billing_System.BillingStaff
             frm.Show();
             this.Close();
         }
+
+        private void btnDrDashboard_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

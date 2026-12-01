@@ -25,6 +25,17 @@ namespace Patient_Info_and_Billing_System.Admin
             comboBox1.Items.Add("Cancelled");
             comboBox1.SelectedIndex = 0;
 
+            dataGridView1.AutoGenerateColumns = false;
+            Column1.DataPropertyName = "bill_id";
+            Column2.DataPropertyName = "patient_id";
+            Column3.DataPropertyName = "full_name";
+            Column4.DataPropertyName = "admission_date";
+            Column5.DataPropertyName = "discharge_date";
+            Column6.DataPropertyName = "billing_status";
+            Column7.DataPropertyName = "total_amount";
+            Column8.DataPropertyName = "due_date";
+            Column9.DataPropertyName = "remaining_balance";
+
             loaddata();
             textBox1.TextChanged += textBox1_TextChanged;
             comboBox1.SelectedIndexChanged += comboBox1_SelectedIndexChanged;
@@ -41,15 +52,19 @@ namespace Patient_Info_and_Billing_System.Admin
 
                 string keyword = textBox1.Text.Trim();
                 string status = comboBox1.Text;
-                string query = "SELECT bill_id, patient_id, billing_status, total_amount, due_date, remaining_balance " +
-                    "FROM BillingRecords WHERE (bill_id LIKE '%" + keyword + "%' OR patient_id LIKE '%" + keyword + "%') ";
+                string query = "SELECT b.bill_id, b.patient_id, p.full_name, a.admission_date, a.discharge_date, " +
+                    "b.billing_status, b.total_amount, b.due_date, b.remaining_balance " +
+                    "FROM BillingRecords b " +
+                    "LEFT JOIN Patients p ON b.patient_id = p.patient_id " +
+                    "LEFT JOIN Admissions a ON b.admission_id = a.admission_id " +
+                    "WHERE (b.bill_id LIKE '%" + keyword + "%' OR b.patient_id LIKE '%" + keyword + "%' OR p.full_name LIKE '%" + keyword + "%') ";
 
                 if (status != "All" && status != "")
                 {
-                    query += "AND billing_status = '" + status + "' ";
+                    query += "AND b.billing_status = '" + status + "' ";
                 }
 
-                query += "ORDER BY created_at DESC";
+                query += "ORDER BY b.created_at DESC";
 
                 conn.Open();
 
@@ -88,10 +103,10 @@ namespace Patient_Info_and_Billing_System.Admin
             }
 
             DataGridViewRow row = dataGridView1.CurrentRow;
-            activeBillId = row.Cells[0].Value.ToString();
-            activePatientId = row.Cells[1].Value.ToString();
-            string status = row.Cells[2].Value.ToString();
-            decimal.TryParse(row.Cells[5].Value.ToString(), out activeBalance);
+            activeBillId = row.Cells["Column1"].Value.ToString();
+            activePatientId = row.Cells["Column2"].Value.ToString();
+            string status = row.Cells["Column6"].Value.ToString();
+            decimal.TryParse(row.Cells["Column9"].Value.ToString(), out activeBalance);
 
             if (status == "Paid" || activeBalance <= 0)
             {

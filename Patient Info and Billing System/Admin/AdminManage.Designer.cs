@@ -383,6 +383,7 @@ namespace Patient_Info_and_Billing_System.Admin
             txt_Password.Name = "txt_Password";
             txt_Password.Size = new Size(434, 23);
             txt_Password.TabIndex = 4;
+            txt_Password.TextChanged += txt_Password_TextChanged;
             // 
             // label2
             // 

@@ -1,3 +1,4 @@
+using MySql.Data.MySqlClient;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -170,6 +171,21 @@ namespace Patient_Info_and_Billing_System.Admin
                 textBox5.Text = row.Cells["email"].Value.ToString();
                 textBox6.Text = row.Cells["contact_number"].Value.ToString();
 
+                MySqlConnection conn = new MySqlConnection(connStr);
+                MySqlCommand cmd = new MySqlCommand();
+                MySqlDataReader dr;
+                conn.Open();
+                cmd.Connection = conn;
+                cmd.CommandText = "SELECT password_hash FROM users WHERE user_id = @userId";
+                cmd.Parameters.AddWithValue("@userId", userId);
+                dr = cmd.ExecuteReader();
+                if (dr.Read())
+                {
+                    txt_Password.Text = dr[0].ToString();
+                }
+                dr.Close();
+                conn.Close();
+
                 string status = row.Cells["status"].Value.ToString();
                 radioButton1.Checked = status == "ACTIVE";
                 radioButton2.Checked = status == "INACTIVE";
@@ -214,6 +230,11 @@ namespace Patient_Info_and_Billing_System.Admin
                 FilterByStatus(userTable, "Admin", selectedStatus);
             }
             hideSpecialtyColumn();
+        }
+
+        private void txt_Password_TextChanged(object sender, EventArgs e)
+        {
+            errorProvider1.SetError(txt_Password, "");
         }
     }
 }

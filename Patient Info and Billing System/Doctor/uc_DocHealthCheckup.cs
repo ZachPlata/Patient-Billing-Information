@@ -105,7 +105,7 @@ namespace Patient_Info_and_Billing_System.Doctor
             {
                 MessageBox.Show("Error loading catalogs: " + ex.Message, "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-           
+
         }
 
         private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
@@ -281,7 +281,7 @@ namespace Patient_Info_and_Billing_System.Doctor
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Error loading patient details: " + ex.Message, "Database Error", MessageBoxButtons.OK, 
+                MessageBox.Show("Error loading patient details: " + ex.Message, "Database Error", MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
             }
             finally
@@ -313,7 +313,7 @@ namespace Patient_Info_and_Billing_System.Doctor
                 MessageBox.Show("Error logging access: " + ex.Message, "Database Error",
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-       
+
         }
 
         private void button1_Click(object sender, EventArgs e)
@@ -405,7 +405,7 @@ namespace Patient_Info_and_Billing_System.Doctor
                 return;
             }
 
-            DialogResult answer = MessageBox.Show("Remove this medicine from the prescription?", "Remove Medicine", 
+            DialogResult answer = MessageBox.Show("Remove this medicine from the prescription?", "Remove Medicine",
                 MessageBoxButtons.YesNo, MessageBoxIcon.Question);
             if (answer == DialogResult.Yes)
             {
@@ -420,7 +420,7 @@ namespace Patient_Info_and_Billing_System.Doctor
                 return;
             }
 
-            DialogResult answer = MessageBox.Show("Remove this laboratory request?", "Remove Lab Request", 
+            DialogResult answer = MessageBox.Show("Remove this laboratory request?", "Remove Lab Request",
                 MessageBoxButtons.YesNo, MessageBoxIcon.Question);
             if (answer == DialogResult.Yes)
             {
@@ -432,14 +432,14 @@ namespace Patient_Info_and_Billing_System.Doctor
         {
             if (string.IsNullOrEmpty(selectedPatientId))
             {
-                MessageBox.Show("Please select a patient from the consultation queue.", "No Patient Selected", 
+                MessageBox.Show("Please select a patient from the consultation queue.", "No Patient Selected",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
             if (!hasVitals)
             {
-                MessageBox.Show("No vitals were found for this patient. Please ask the nurse to record the vitals first.", "Missing Vitals", 
+                MessageBox.Show("No vitals were found for this patient. Please ask the nurse to record the vitals first.", "Missing Vitals",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
@@ -573,7 +573,7 @@ namespace Patient_Info_and_Billing_System.Doctor
                 }
                 MessageBox.Show("Error saving record: " + ex.Message, "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-           
+
         }
 
         private void button5_Click(object sender, EventArgs e)
@@ -834,6 +834,11 @@ namespace Patient_Info_and_Billing_System.Doctor
         }
 
         private void button5_Click_1(object sender, EventArgs e)
+        {
+
+        }
+
+        private void dgvQueue_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
 
         }

@@ -577,10 +577,6 @@ namespace Patient_Info_and_Billing_System.Doctor
             genderCmbBox.TabIndex = 6;
             genderCmbBox.SelectedIndexChanged += genderCmbBox_SelectedIndexChanged_1;
             // 
-            // errorProvider1
-            // 
-            errorProvider1.ContainerControl = this;
-            // 
             // lblAssignedDoctor
             // 
             lblAssignedDoctor.AutoSize = true;
@@ -588,7 +584,7 @@ namespace Patient_Info_and_Billing_System.Doctor
             lblAssignedDoctor.ForeColor = Color.FromArgb(17, 34, 64);
             lblAssignedDoctor.Location = new Point(668, 562);
             lblAssignedDoctor.Name = "lblAssignedDoctor";
-            lblAssignedDoctor.Size = new Size(140, 21);
+            lblAssignedDoctor.Size = new Size(137, 21);
             lblAssignedDoctor.TabIndex = 42;
             lblAssignedDoctor.Text = "Assigned Doctor:";
             // 
@@ -601,6 +597,7 @@ namespace Patient_Info_and_Billing_System.Doctor
             cboAssignedDoctor.Name = "cboAssignedDoctor";
             cboAssignedDoctor.Size = new Size(330, 28);
             cboAssignedDoctor.TabIndex = 43;
+            cboAssignedDoctor.SelectedIndexChanged += cboAssignedDoctor_SelectedIndexChanged;
             // 
             // lblScheduleVisit
             // 
@@ -609,7 +606,7 @@ namespace Patient_Info_and_Billing_System.Doctor
             lblScheduleVisit.ForeColor = Color.FromArgb(17, 34, 64);
             lblScheduleVisit.Location = new Point(668, 600);
             lblScheduleVisit.Name = "lblScheduleVisit";
-            lblScheduleVisit.Size = new Size(140, 21);
+            lblScheduleVisit.Size = new Size(136, 21);
             lblScheduleVisit.TabIndex = 44;
             lblScheduleVisit.Text = "Schedule of Visit:";
             // 
@@ -631,7 +628,7 @@ namespace Patient_Info_and_Billing_System.Doctor
             lblAdmissionRecord.ForeColor = Color.FromArgb(17, 34, 64);
             lblAdmissionRecord.Location = new Point(1124, 600);
             lblAdmissionRecord.Name = "lblAdmissionRecord";
-            lblAdmissionRecord.Size = new Size(220, 21);
+            lblAdmissionRecord.Size = new Size(234, 21);
             lblAdmissionRecord.TabIndex = 46;
             lblAdmissionRecord.Text = "Admission / Discharge Record:";
             // 
@@ -645,6 +642,10 @@ namespace Patient_Info_and_Billing_System.Doctor
             txtAdmissionRecord.ScrollBars = ScrollBars.Vertical;
             txtAdmissionRecord.Size = new Size(435, 223);
             txtAdmissionRecord.TabIndex = 47;
+            // 
+            // errorProvider1
+            // 
+            errorProvider1.ContainerControl = this;
             // 
             // uc_PatientRecords
             // 
