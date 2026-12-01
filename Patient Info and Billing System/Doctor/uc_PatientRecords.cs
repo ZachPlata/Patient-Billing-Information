@@ -340,6 +340,8 @@ namespace Patient_Info_and_Billing_System.Doctor
 
         private void searchBtn_Click(object sender, EventArgs e)
         {
+            loaddata();
+
             if (textBox1.Text.Trim() == "")
             {
                 loaddata();
@@ -555,9 +557,9 @@ namespace Patient_Info_and_Billing_System.Doctor
             }
 
             DialogResult answer;
-            answer = MessageBox.Show("Do you want to save records?", "Saving Records",
+            answer = MessageBox.Show("Do you want to deactivate the records?", "Deactivate Records",
                 MessageBoxButtons.YesNo,
-                MessageBoxIcon.Question);
+                MessageBoxIcon.Warning);
 
             if (answer == DialogResult.No)
             {

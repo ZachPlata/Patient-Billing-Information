@@ -30,12 +30,13 @@ namespace NurseDashBoard
         {
             components = new System.ComponentModel.Container();
             errorProvider1 = new ErrorProvider(components);
-            ((System.ComponentModel.ISupportInitialize)errorProvider1).BeginInit();
             panel1 = new Panel();
             panel2 = new Panel();
             label12 = new Label();
             Allergy_notes = new TextBox();
             panel3 = new Panel();
+            panel5 = new Panel();
+            label15 = new Label();
             textBox1 = new TextBox();
             label14 = new Label();
             RegPat_BtnClr = new Button();
@@ -68,14 +69,17 @@ namespace NurseDashBoard
             label11 = new Label();
             PatReg_KgTxtBox = new TextBox();
             LABEL = new Label();
-            panel5 = new Panel();
-            label15 = new Label();
+            ((System.ComponentModel.ISupportInitialize)errorProvider1).BeginInit();
             panel1.SuspendLayout();
             panel2.SuspendLayout();
             panel3.SuspendLayout();
-            panel4.SuspendLayout();
             panel5.SuspendLayout();
+            panel4.SuspendLayout();
             SuspendLayout();
+            // 
+            // errorProvider1
+            // 
+            errorProvider1.ContainerControl = this;
             // 
             // panel1
             // 
@@ -144,6 +148,26 @@ namespace NurseDashBoard
             panel3.Name = "panel3";
             panel3.Size = new Size(1085, 676);
             panel3.TabIndex = 0;
+            // 
+            // panel5
+            // 
+            panel5.BackColor = SystemColors.Highlight;
+            panel5.Controls.Add(label15);
+            panel5.Location = new Point(28, 25);
+            panel5.Name = "panel5";
+            panel5.Size = new Size(226, 145);
+            panel5.TabIndex = 26;
+            // 
+            // label15
+            // 
+            label15.AutoSize = true;
+            label15.Font = new Font("Segoe UI", 72F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label15.ForeColor = SystemColors.ButtonFace;
+            label15.Location = new Point(28, 11);
+            label15.Name = "label15";
+            label15.Size = new Size(186, 128);
+            label15.TabIndex = 0;
+            label15.Text = "👤";
             // 
             // textBox1
             // 
@@ -306,6 +330,7 @@ namespace NurseDashBoard
             PatReg_ConNoTxtBox.Name = "PatReg_ConNoTxtBox";
             PatReg_ConNoTxtBox.Size = new Size(796, 32);
             PatReg_ConNoTxtBox.TabIndex = 6;
+            PatReg_ConNoTxtBox.TextChanged += PatReg_ConNoTxtBox_TextChanged;
             // 
             // PatReg_ConPerTxtBox
             // 
@@ -482,30 +507,6 @@ namespace NurseDashBoard
             LABEL.TabIndex = 1;
             LABEL.Text = "PATIENT REGISTRATION FORM";
             // 
-            // panel5
-            // 
-            panel5.BackColor = SystemColors.Highlight;
-            panel5.Controls.Add(label15);
-            panel5.Location = new Point(28, 25);
-            panel5.Name = "panel5";
-            panel5.Size = new Size(226, 145);
-            panel5.TabIndex = 26;
-            // 
-            // label15
-            // 
-            label15.AutoSize = true;
-            label15.Font = new Font("Segoe UI", 72F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label15.ForeColor = SystemColors.ButtonFace;
-            label15.Location = new Point(28, 11);
-            label15.Name = "label15";
-            label15.Size = new Size(186, 128);
-            label15.TabIndex = 0;
-            label15.Text = "👤";
-            // 
-            // errorProvider1
-            // 
-            errorProvider1.ContainerControl = this;
-            // 
             // uc_RegistrationPatients
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -514,16 +515,16 @@ namespace NurseDashBoard
             Controls.Add(panel1);
             Name = "uc_RegistrationPatients";
             Size = new Size(1585, 860);
+            ((System.ComponentModel.ISupportInitialize)errorProvider1).EndInit();
             panel1.ResumeLayout(false);
             panel2.ResumeLayout(false);
             panel2.PerformLayout();
             panel3.ResumeLayout(false);
             panel3.PerformLayout();
-            panel4.ResumeLayout(false);
-            panel4.PerformLayout();
             panel5.ResumeLayout(false);
             panel5.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)errorProvider1).EndInit();
+            panel4.ResumeLayout(false);
+            panel4.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }

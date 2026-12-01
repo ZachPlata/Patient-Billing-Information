@@ -39,15 +39,13 @@ namespace NurseDashBoard
 
         private void RegPat_BtnAdd_Click(object sender, EventArgs e)
         {
+            errorProvider1.Clear();
+
             if (string.IsNullOrWhiteSpace(PatReg_NameTxtBox.Text))
             {
                 errorProvider1.SetError(PatReg_NameTxtBox, "Patient name is required.");
                 PatReg_NameTxtBox.Focus();
                 return;
-            }
-            else
-            {
-                errorProvider1.Clear();
             }
 
             if (PatReg_GenderCbox.SelectedIndex == -1)
@@ -56,10 +54,6 @@ namespace NurseDashBoard
                 PatReg_GenderCbox.Focus();
                 return;
             }
-            else
-            {
-                errorProvider1.Clear();
-            }
 
             if (string.IsNullOrWhiteSpace(PatReg_ConNoTxtBox.Text))
             {
@@ -67,9 +61,11 @@ namespace NurseDashBoard
                 PatReg_ConNoTxtBox.Focus();
                 return;
             }
-            else
+            if (!long.TryParse(PatReg_ConNoTxtBox.Text.Trim(), out _))
             {
-                errorProvider1.Clear();
+                errorProvider1.SetError(PatReg_ConNoTxtBox, "Numbers only.");
+                PatReg_ConNoTxtBox.Focus();
+                return;
             }
 
             if (string.IsNullOrWhiteSpace(PatReg_HomeAdTxtBox.Text))
@@ -78,20 +74,12 @@ namespace NurseDashBoard
                 PatReg_HomeAdTxtBox.Focus();
                 return;
             }
-            else
-            {
-                errorProvider1.Clear();
-            }
 
             if (string.IsNullOrWhiteSpace(PatReg_ConPerTxtBox.Text))
             {
                 errorProvider1.SetError(PatReg_ConPerTxtBox, "Emergency contact person is required.");
                 PatReg_ConPerTxtBox.Focus();
                 return;
-            }
-            else
-            {
-                errorProvider1.Clear();
             }
 
             if (string.IsNullOrWhiteSpace(PatReg_ConRelTxtBox.Text))
@@ -100,10 +88,6 @@ namespace NurseDashBoard
                 PatReg_ConRelTxtBox.Focus();
                 return;
             }
-            else
-            {
-                errorProvider1.Clear();
-            }
 
             if (PatReg_BloodTypeComboBox.SelectedIndex == -1 && string.IsNullOrWhiteSpace(PatReg_BloodTypeComboBox.Text))
             {
@@ -111,9 +95,33 @@ namespace NurseDashBoard
                 PatReg_BloodTypeComboBox.Focus();
                 return;
             }
-            else
+
+            if (PatReg_BPTextBox.Text.Trim() != "" && !int.TryParse(PatReg_BPTextBox.Text.Trim(), out _))
             {
-                errorProvider1.Clear();
+                errorProvider1.SetError(PatReg_BPTextBox, "Whole numbers only.");
+                PatReg_BPTextBox.Focus();
+                return;
+            }
+
+            if (textBox2.Text.Trim() != "" && !int.TryParse(textBox2.Text.Trim(), out _))
+            {
+                errorProvider1.SetError(textBox2, "Whole numbers only.");
+                textBox2.Focus();
+                return;
+            }
+
+            if (PatReg_BodyTemTxtBox.Text.Trim() != "" && !decimal.TryParse(PatReg_BodyTemTxtBox.Text.Trim(), out _))
+            {
+                errorProvider1.SetError(PatReg_BodyTemTxtBox, "Numbers only.");
+                PatReg_BodyTemTxtBox.Focus();
+                return;
+            }
+
+            if (PatReg_KgTxtBox.Text.Trim() != "" && !decimal.TryParse(PatReg_KgTxtBox.Text.Trim(), out _))
+            {
+                errorProvider1.SetError(PatReg_KgTxtBox, "Numbers only.");
+                PatReg_KgTxtBox.Focus();
+                return;
             }
 
             DialogResult answer;
@@ -123,7 +131,7 @@ namespace NurseDashBoard
             {
                 return;
             }
- 
+
             string gender = "Other";
             if (PatReg_GenderCbox.SelectedIndex == 0)
             {
@@ -216,16 +224,21 @@ namespace NurseDashBoard
             PatReg_ConRelTxtBox.Clear();
             textBox1.Clear();
 
-            PatReg_BPTxtBox.Clear();       
-            PatReg_BPTextBox.Clear();      
-            PatReg_BodyTemTxtBox.Clear();  
-            textBox2.Clear();              
+            PatReg_BPTxtBox.Clear();
+            PatReg_BPTextBox.Clear();
+            PatReg_BodyTemTxtBox.Clear();
+            textBox2.Clear();
             PatReg_KgTxtBox.Clear();
             Allergy_notes.Clear();
 
             PatReg_GenderCbox.SelectedIndex = -1;
             PatReg_BloodTypeComboBox.SelectedIndex = -1;
             PatReg_Date.Value = DateTime.Now;
+        }
+
+        private void PatReg_ConNoTxtBox_TextChanged(object sender, EventArgs e)
+        {
+
         }
     }
 }
