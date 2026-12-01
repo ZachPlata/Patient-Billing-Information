@@ -130,9 +130,6 @@ namespace Patient_Info_and_Billing_System.Admin
 
         }
 
-
-
-
         private void groupBox2_Enter(object sender, EventArgs e)
         {
 
@@ -168,7 +165,7 @@ namespace Patient_Info_and_Billing_System.Admin
                 txt_Username.Text = row.Cells["username"].Value.ToString();
                 textEmail.Text = row.Cells["email"].Value.ToString();
                 textPNum.Text = row.Cells["contact_number"].Value.ToString();
-                string specialty = row.Cells["specialty"].Value?.ToString() ?? "";
+                string specialty = row.Cells["specialty"].Value.ToString();
                 if (!string.IsNullOrWhiteSpace(specialty) && !cmbSpecialty.Items.Contains(specialty))
                 {
                     cmbSpecialty.Items.Add(specialty);
